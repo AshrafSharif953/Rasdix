@@ -1864,3 +1864,11 @@ EN.update({
 AR.update({
     "prv_out_web": "في النسخة التجريبية الملف المرفوع بيفضل على السيرفر للجلسة دي بس. المصادر الأونلاين اللي بتضيفها (Google Sheets أو SQL أو Shopify) للقراءة فقط، وبنحفظ اسم الإعداد بس، مش الباسورد.",
 })
+
+EN.update({
+    "home_seo": "Sales analysis from an Excel or CSV file: profit, products, customers, a forecast and a ready report. Runs offline on Windows, free for internal use.",
+})
+
+AR.update({
+    "home_seo": "تحليل مبيعات من ملف Excel أو CSV: أرباح ومنتجات وعملاء وتوقعات وتقرير جاهز. بيشتغل أوفلاين على ويندوز، ومجاني للاستخدام الداخلي.",
+})

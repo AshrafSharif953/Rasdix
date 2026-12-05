@@ -1014,3 +1014,7 @@ TR.update({
 TR.update({
     "prv_out_web": "Deneme sürümünde yüklenen dosya sunucuda yalnızca bu oturum için kalır. Eklediğiniz çevrimiçi kaynaklar (Google Sheets, SQL, Shopify) salt okunurdur ve yalnızca ayarın adı saklanır, parola asla.",
 })
+
+TR.update({
+    "home_seo": "Excel veya CSV dosyasından satış analizi: kâr, ürünler, müşteriler, tahmin ve hazır rapor. Windows'ta çevrimdışı çalışır, şirket içi kullanım ücretsiz.",
+})

@@ -1014,3 +1014,7 @@ ES.update({
 ES.update({
     "prv_out_web": "En la versión de prueba, el archivo subido se queda en el servidor solo para esta sesión. Las fuentes en línea que añadas (Google Sheets, SQL, Shopify) son de solo lectura, y solo se guarda el nombre del ajuste, nunca la contraseña.",
 })
+
+ES.update({
+    "home_seo": "Análisis de ventas desde un archivo Excel o CSV: beneficio, productos, clientes, previsión e informe listo. Funciona sin conexión en Windows, gratis para uso interno.",
+})

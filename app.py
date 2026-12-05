@@ -36,7 +36,7 @@ DEMOS = {"demo_store": "sample_store.csv", "demo_messy": "sample_messy.csv", "de
 PAGES = ["home", "data", "upload", "preview", "cleaning", "overview", "sales", "products", "customers", "insights", "compare", "dashboards", "assistant", "shop", "reports", "sources", "settings", "privacy"]
 NEEDS_DATA = set(PAGES) - {"home", "upload", "settings"}
 
-st.set_page_config(page_title="Rasdix | رصدكس", page_icon="static/icon.png", layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="Rasdix | رصدكس — تحليل مبيعات وتقارير Excel", page_icon="static/icon.png", layout="wide", initial_sidebar_state="auto")
 
 
 # ------------------------------------------------------------------ state and helpers
@@ -843,6 +843,7 @@ def page_home():
             st.info(t("wk_new", source=_r.get("label") or _r.get("path"), rows=f"{_r.get('last_import_rows') or 0:,}"))
     st.markdown(f'<div class="bl-hero"><h1>Rasdix | رصدكس</h1><p style="font-size:1.25rem;font-weight:700;margin-bottom:6px">{t("tagline")}</p>'
                 f'<p>{tw("hero_sub")}</p></div>', unsafe_allow_html=True)
+    st.caption(t("home_seo"))     # the words people actually search for, in plain text on the page
     if frame() is not None:
         hero_line(frame())
         five_lines(frame())

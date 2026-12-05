@@ -1009,3 +1009,7 @@ FR.update({
 FR.update({
     "prv_out_web": "En version d'essai, le fichier importé reste sur le serveur pour cette session seulement. Les sources en ligne que vous ajoutez (Google Sheets, SQL, Shopify) sont en lecture seule, et seul le nom du réglage est enregistré, jamais le mot de passe.",
 })
+
+FR.update({
+    "home_seo": "Analyse des ventes depuis un fichier Excel ou CSV : bénéfice, produits, clients, prévision et rapport prêt. Fonctionne hors ligne sous Windows, gratuit pour un usage interne.",
+})
