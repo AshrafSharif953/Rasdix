@@ -25,8 +25,13 @@ MAX_ROWS = 200_000
 TIMEOUT = 20
 ERRORS = ("driver_missing", "net_error", "auth_error", "bad_db", "bad_query", "too_many_rows",
           "timeout", "no_tables", "bad_table", "write_query", "no_password", "keyring_missing")
+# Words that make a statement change something, or reach outside the query. "into" matters on SQL
+# Server, where SELECT ... INTO creates a table: a statement that starts with SELECT is not
+# automatically a read.
 _WRITE = ("insert", "update", "delete", "drop", "alter", "create", "truncate", "grant", "revoke",
-          "attach", "detach", "vacuum", "pragma", "call", "exec", "execute", "merge", "copy")
+          "attach", "detach", "vacuum", "pragma", "call", "exec", "execute", "merge", "copy",
+          "into", "openrowset", "openquery", "opendatasource", "bulk", "reconfigure", "shutdown",
+          "kill", "setuser", "waitfor", "backup", "restore", "dbcc", "sp_")
 
 
 def _bare(query: str) -> str:
@@ -80,6 +85,10 @@ def _engine(url: str):
     opts = {"pool_pre_ping": True, "pool_recycle": 300}
     if url.startswith(("postgresql", "mysql")):
         opts["connect_args"] = {"connect_timeout": 10}
+    elif url.startswith("sqlite"):
+        opts["connect_args"] = {"timeout": TIMEOUT}       # how long a locked file may block a read
+    elif url.startswith("mssql"):
+        opts["connect_args"] = {"timeout": TIMEOUT}       # pyodbc: the query timeout, in seconds
     return create_engine(url, **opts)
 
 
@@ -112,6 +121,10 @@ def _readonly(con, url: str) -> None:
         elif name in ("mysql", "mariadb"):
             con.exec_driver_sql("SET SESSION TRANSACTION READ ONLY")
             con.exec_driver_sql(f"SET SESSION MAX_EXECUTION_TIME = {TIMEOUT * 1000}")
+        elif name == "mssql":
+            # SQL Server has no read-only transaction. The guarantees here are the SELECT-only
+            # check (with SELECT ... INTO refused), the lock timeout below, and a read-only login.
+            con.exec_driver_sql(f"SET LOCK_TIMEOUT {TIMEOUT * 1000}")
     except Exception:
         pass                              # a server that refuses the setting still only gets a SELECT
 

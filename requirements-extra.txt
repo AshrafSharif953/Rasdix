@@ -2,3 +2,4 @@
 #   pip install -r requirements-extra.txt
 psycopg2-binary>=2.9   # PostgreSQL
 pymysql>=1.1           # MySQL / MariaDB
+pyodbc>=5.1           # SQL Server, and it also needs Microsoft's ODBC Driver 18 for SQL Server on the machine

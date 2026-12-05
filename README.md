@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.65.0` · `272 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.65.1` · `276 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -42,7 +42,7 @@ Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https:/
 
 **Read the file**
 - CSV, Excel (multi-sheet), JSON, XML, Parquet, and a local SQLite file.
-- A real database, straight from the app: PostgreSQL, MySQL/MariaDB, SQL Server or a SQLite file. Test the connection, pick a table or a view, see the first rows, then say which column is the date, the revenue, the cost, the customer and the product. A query of your own is there as an advanced option, with a row cap and a time limit.
+- A real database, straight from the app: PostgreSQL, MySQL/MariaDB, SQL Server or a SQLite file. Test the connection, pick a table or a view, see the first rows, then say which column is the date, the revenue, the cost, the customer and the product. A query of your own is there as an advanced option, with a row cap and a time limit. Use a login that can only read: the app sends SELECT statements only and refuses anything that would change data (including SQL Server's SELECT ... INTO), but a read-only user is the guarantee that does not depend on the app.
 - Automatic column detection with a manual mapping fallback for unusual headers. Arabic Windows-1256 files, Arabic-Indic digits, decimal commas and day-first dates are read correctly; when a date could be read two ways the app says so and asks.
 - A data-quality check before anything else: row count, missing values per column, duplicates, date coverage, cost coverage.
 
@@ -146,6 +146,7 @@ His words, and where each one stands:
 - No code signing: SmartScreen warns on first run.
 - PostgreSQL, MySQL and SQL Server have not been run against a real server by the author; the code path, the read-only guard, the row cap and the password handling are covered by tests against SQLite. SQL Server also needs Microsoft's ODBC driver on the machine.
 - The online trial cannot reach a database server. It accepts an uploaded SQLite file instead.
+- The database drivers for the source code are in `requirements-extra.txt` (`pyodbc` for SQL Server, plus Microsoft's ODBC Driver 18 on the machine).
 - No POS integration and no live sync with a shop system; Rasdix reads a file you export.
 - The forecast and the recommendations are statistical estimates, not guarantees.
 - The online demos are trials: nothing is stored, and the data goes to the server.
@@ -166,7 +167,7 @@ His words, and where each one stands:
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 272 tests
+python -m pytest -q                      # 276 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 

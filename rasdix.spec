@@ -23,8 +23,12 @@ for name in os.listdir("data"):
 
 binaries = []
 hiddenimports = []
+# the database drivers are collected too: without them the exe says "driver missing" for every
+# server, which is exactly the kind of bug a user cannot work around. collect_all skips any
+# package that is not installed, so a build without pyodbc still succeeds.
 for pkg in ("streamlit", "plotly", "altair", "pyarrow",
             "reportlab", "openpyxl", "arabic_reshaper", "bidi", "sqlalchemy",
+            "psycopg2", "pymysql", "pyodbc", "keyring",
             "pandas", "numpy", "PIL"):
     try:
         d, b, h = collect_all(pkg)

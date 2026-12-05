@@ -1062,3 +1062,7 @@ ES.update({
     "db_upload_help": "La versión en línea no puede conectarse a tu servidor: sube una copia del archivo y Rasdix la lee aquí sin guardarla.",
     "db_upload_pick": "Elige el archivo .db o .sqlite",
 })
+
+ES.update({
+    "db_safe_help": "Usa un usuario de solo lectura. Rasdix solo envía SELECT y rechaza lo que cambiaría tus datos, pero el usuario de solo lectura es la garantía real.",
+})

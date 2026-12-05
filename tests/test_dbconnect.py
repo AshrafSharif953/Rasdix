@@ -63,8 +63,20 @@ def test_is_select_accepts_reads(q):
     assert dbconnect.is_select(q)
 
 
+def test_select_into_is_refused(shop_db):
+    """A statement that starts with SELECT is not automatically a read: SELECT ... INTO writes."""
+    url = dbconnect.url_from({"dialect": "sqlite", "path": shop_db})
+    df, err = dbconnect.run_query(url, "SELECT * INTO sales_backup FROM sales")
+    assert df is None and err == "write_query"
+    tables, _ = dbconnect.list_tables(url)
+    assert "sales_backup" not in tables
+
+
 @pytest.mark.parametrize("q", ["delete from sales", "DROP TABLE sales", "update sales set revenue = 0",
-                               "insert into sales values (1)", "select 1; drop table sales", ""])
+                               "insert into sales values (1)", "select 1; drop table sales", "",
+                               "SELECT * INTO sales_backup FROM sales",        # SQL Server: creates a table
+                               "select * from openrowset('x','y','z')",
+                               "with t as (select 1) delete from sales"])
 def test_is_select_refuses_writes(q):
     assert not dbconnect.is_select(q)
 

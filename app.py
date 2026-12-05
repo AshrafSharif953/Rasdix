@@ -2183,6 +2183,7 @@ def _db_source_form() -> None:
             st.session_state["db_ok"] = ok
             (st.success if ok else st.error)(t("db_test_ok") if ok else t("src_err_" + err))
     if not st.session_state.get("db_ok"):
+        st.caption(t("db_safe_help"))
         return
     url = d.url_from(parts, pwd)
     tables, terr = d.list_tables(url)

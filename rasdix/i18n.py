@@ -1960,3 +1960,11 @@ AR.update({
     "db_upload_help": "النسخة الأونلاين مش بتفتح اتصال مباشر بالسيرفر بتاعك، فارفع نسخة من ملف القاعدة ورصدكس بيقراها هنا من غير ما يحتفظ بيها.",
     "db_upload_pick": "اختار ملف db. أو sqlite.",
 })
+
+EN.update({
+    "db_safe_help": "Use a login that can only read. Rasdix sends SELECT statements only and refuses anything that would change your data, but a read-only user is the guarantee that does not depend on the app.",
+})
+
+AR.update({
+    "db_safe_help": "استخدم مستخدم للقراءة بس. رصدكس بيبعت استعلامات SELECT بس ويرفض أي حاجة تغيّر بياناتك، لكن المستخدم اللي للقراءة بس هو الضمان اللي مش معتمد على البرنامج.",
+})

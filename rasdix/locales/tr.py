@@ -1062,3 +1062,7 @@ TR.update({
     "db_upload_help": "Çevrimiçi sürüm sunucunuza bağlanamaz; dosyanın bir kopyasını yükleyin, burada saklanmadan okunur.",
     "db_upload_pick": ".db veya .sqlite dosyasını seçin",
 })
+
+TR.update({
+    "db_safe_help": "Yalnızca okuma yetkili bir kullanıcı kullanın. Rasdix yalnızca SELECT gönderir ve verinizi değiştirecek her şeyi reddeder; gerçek güvence salt okunur kullanıcıdır.",
+})
