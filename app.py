@@ -822,6 +822,13 @@ def page_privacy():
     st.write(t("prv_lead"))
     for key in ("prv_off", "prv_store", "prv_out", "prv_lic"):
         st.markdown(f'<div class="bl-card" style="margin-bottom:8px">{t(key)}</div>', unsafe_allow_html=True)
+    base = "https://github.com/AshrafSharif953/Rasdix/blob/main/docs/legal/"
+    ar = lang() == "ar"
+    sfx = "ar" if ar else "en"
+    lbl_t, lbl_p = ("شروط الاستخدام", "سياسة الخصوصية الكاملة") if ar else ("Terms of use", "Full privacy policy")
+    st.markdown(f'<div class="bl-card" style="margin-bottom:8px"><a href="{base}terms.{sfx}.md" target="_blank" rel="noopener">{lbl_t}</a>'
+                f' &nbsp;·&nbsp; <a href="{base}privacy.{sfx}.md" target="_blank" rel="noopener">{lbl_p}</a></div>',
+                unsafe_allow_html=True)
 
 
 def page_home():
