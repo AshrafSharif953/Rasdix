@@ -2217,7 +2217,8 @@ def _db_source_form() -> None:
     label = st.text_input(t("src_label"), key="db_label")
     if st.button(t("src_save"), key="db_save", type="primary"):
         try:
-            rec = sources.add_db(parts, table, query.strip() or None, label, mapping)
+            rec = sources.add_db(parts, table, query.strip() or None, label, mapping,
+                                 needs_password=bool(pwd))
         except ValueError as e:
             st.error(t("src_err_" + str(e)))
             return
@@ -2711,7 +2712,9 @@ def nav_groups() -> list[tuple[str, list[str]]]:
     if kind == "sales" or conf < 0.5:
         analyze += ["sales", "products", "customers"]
     analyze += ["insights", "compare", "dashboards"]
-    more = ["settings", "privacy"] if webmode.is_web() else ["sources", "settings", "privacy"]
+    # sources stays visible online too: the hosted build cannot open a connection to a server,
+    # but it can take an uploaded SQLite file, and that is the only database route it has.
+    more = ["sources", "settings", "privacy"]
     return [("start", ["home", "data"]), ("analyze", analyze), ("act", ["shop", "assistant", "reports"]),
             ("more", more)]
 NAV_ICONS = {p: "" for p in ("home", "data", "upload", "preview", "cleaning", "overview", "sales", "products",
