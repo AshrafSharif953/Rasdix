@@ -84,18 +84,25 @@ def save_project(user: str | None, *, raw: pd.DataFrame | None, mapping: dict | 
 
 
 def _upgrade(data: dict) -> dict:
-    """A project saved by an older version has no `returned` column. Add it here rather than leave
-    every later reader to guard against a missing column."""
+    """Bring a project saved by an older version up to the current meaning of its columns.
+
+    Two things changed and both matter to the totals: returns are no longer counted as cancellations,
+    and there is a `returned` column. A saved frame keeps the `cancelled` column it was stored with,
+    so it is recomputed here from the status column that is still in it. Without this an old project
+    would keep overstating revenue by the value of its returns, silently.
+    """
     from . import schema
     for key in ("raw", "clean"):
         df = data.get(key)
-        if df is None or "returned" in getattr(df, "columns", []):
+        if df is None or "status" not in getattr(df, "columns", []):
             continue
-        if "status" in df.columns:
-            st_ = df["status"].astype("string").str.lower().map(schema._norm)
-            df = df.copy()
-            df["returned"] = st_.map(lambda v: any(schema._norm(w) in str(v) for w in schema.RETURN_WORDS)).fillna(False).astype(bool)
-            data[key] = df
+        df = df.copy()
+        st_ = df["status"].astype("string").str.lower().map(schema._norm)
+        cancel = {schema._norm(w) for w in schema.CANCEL_WORDS}
+        df["cancelled"] = st_.isin(cancel).fillna(False).astype(bool)
+        df["returned"] = st_.map(
+            lambda v: any(schema._norm(w) in str(v) for w in schema.RETURN_WORDS)).fillna(False).astype(bool)
+        data[key] = df
     return data
 
 

@@ -169,6 +169,35 @@ def _attempts_path() -> Path:
     return paths.data_dir() / "login_attempts.json"
 
 
+def _lock_attempts():
+    """One writer at a time. The atomic replace stops a corrupt file, not two readers that both saw
+    four failures and both wrote five, which would let the guessing through."""
+    path = _attempts_path().with_suffix(".lock")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        for _ in range(20):
+            try:
+                fd = os.open(str(path), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.close(fd)
+                return path
+            except FileExistsError:
+                if path.exists() and time.time() - path.stat().st_mtime > 10:
+                    path.unlink()          # a lock left by a crash
+                    continue
+                time.sleep(0.05)
+    except OSError:
+        return None
+    return None
+
+
+def _unlock(path) -> None:
+    try:
+        if path is not None:
+            path.unlink()
+    except OSError:
+        pass
+
+
 def _attempts() -> dict:
     p = _attempts_path()
     try:
@@ -210,6 +239,14 @@ def login(name: str, password: str, path: Path | None = None) -> tuple[str, User
     """
     key = (name or "").strip().lower()
     now = time.time()
+    guard = _lock_attempts()
+    try:
+        return _login_locked(key, name, password, path, now)
+    finally:
+        _unlock(guard)
+
+
+def _login_locked(key: str, name: str, password: str, path: Path | None, now: float) -> tuple[str, User | None]:
     data = _attempts()
     rec = data.get(key) or {"fails": 0, "first": now, "until": 0}
     if rec.get("until") and rec["until"] > now:

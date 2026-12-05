@@ -94,7 +94,9 @@ def _engine(url: str):
     elif url.startswith("mssql"):
         opts["connect_args"] = {"timeout": TIMEOUT}       # pyodbc: the query timeout, in seconds
     engine = create_engine(url, **opts)
-    if url.startswith("mssql"):
+    # the dialect name, not the text of the URL: a URL object or different casing would slip past a
+    # startswith check, and this decides whether a driver-specific attribute is touched at all
+    if getattr(getattr(engine, "dialect", None), "name", "") == "mssql":
         _limit_every_statement(engine)
     return engine
 

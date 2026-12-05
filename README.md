@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.66.2` · `311 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.66.3` · `312 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -169,7 +169,7 @@ Bugs, questions and ideas: [open an issue](https://github.com/AshrafSharif953/Ra
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 311 tests
+python -m pytest -q                      # 312 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 

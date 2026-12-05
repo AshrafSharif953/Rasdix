@@ -268,6 +268,10 @@ def test_only_sql_server_engines_get_the_cursor_limit(monkeypatch):
         def __init__(self, url):
             self.url = url
 
+            class D:
+                name = "mssql" if str(url).startswith("mssql") else "sqlite"
+            self.dialect = D()
+
     seen = []
     import sqlalchemy
     monkeypatch.setattr(sqlalchemy, "create_engine", lambda url, **kw: FakeEngine(url))
@@ -276,3 +280,24 @@ def test_only_sql_server_engines_get_the_cursor_limit(monkeypatch):
     assert seen == []
     dbconnect._engine("mssql+pyodbc://user:pass@host/db?driver=ODBC+Driver+18+for+SQL+Server")
     assert seen and seen[-1].startswith("mssql")
+
+
+def test_an_old_project_is_recounted_not_just_given_a_column(tmp_path, monkeypatch, frame):
+    """A project saved before the fix has returns marked as cancelled, and that is what overstated its
+    revenue. Opening it has to recompute the flag from the status column, not keep the stale one."""
+    import pickle
+    from rasdix import metrics, store
+
+    monkeypatch.setenv("RASDIX_PROJECTS", str(tmp_path))
+    old = frame.copy()
+    old["status"] = ["Returned"] + ["Completed"] * (len(old) - 1)
+    old["cancelled"] = True                 # what the old version stored: the return counted as cancelled
+    old = old.drop(columns=[c for c in ("returned",) if c in old.columns])
+    path = store.path_for("sara")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(pickle.dumps({"raw": old, "clean": old, "mapping": {}, "saved_at": "2026-01-01"}))
+    back = store.load_project("sara")
+    assert bool(back["raw"]["cancelled"].iloc[0]) is False
+    assert bool(back["raw"]["returned"].iloc[0]) is True
+    live = back["raw"][~back["raw"]["cancelled"]]
+    assert len(live) == len(old)               # the return is back in the totals
