@@ -1013,3 +1013,47 @@ FR.update({
 FR.update({
     "home_seo": "Analyse des ventes depuis un fichier Excel ou CSV : bénéfice, produits, clients, prévision et rapport prêt. Fonctionne hors ligne sous Windows, gratuit pour un usage interne.",
 })
+
+FR.update({
+    "src_kind_db": "Base de données (PostgreSQL, MySQL, SQL Server, SQLite)",
+    "src_need_db": "Une base accessible et un compte en lecture seule. Rasdix lit seulement.",
+    "db_kind": "Type de base",
+    "db_port": "Port",
+    "db_host": "Adresse du serveur",
+    "db_name": "Nom de la base",
+    "db_user": "Utilisateur",
+    "db_pass": "Mot de passe",
+    "db_pass_help": "Conservé dans le trousseau du système, jamais dans le fichier du projet.",
+    "db_file": "Chemin du fichier SQLite",
+    "db_test": "Tester la connexion",
+    "db_test_ok": "Connexion réussie. Choisissez une table.",
+    "db_table": "Table ou vue",
+    "db_preview": "{n} premières lignes :",
+    "db_cols": "Quelle colonne est quoi",
+    "db_col_date": "Date",
+    "db_col_revenue": "Chiffre d'affaires",
+    "db_col_cost": "Coût",
+    "db_col_customer": "Client",
+    "db_col_product": "Produit",
+    "db_advanced": "Avancé : ma propre requête",
+    "db_sql_help": "Facultatif. Un SELECT avec plafond de lignes et délai.",
+    "db_sql": "Requête SQL",
+    "db_no_keyring": "Le mot de passe n'a pas pu être enregistré sur cette machine.",
+    "src_err_bad_db": "L'adresse est incomplète.",
+    "src_err_driver_missing": "Le pilote de cette base n'est pas installé.",
+    "src_err_net_error": "Le serveur n'a pas répondu.",
+    "src_err_auth_error": "Utilisateur ou mot de passe refusé.",
+    "src_err_no_password": "Mot de passe enregistré introuvable.",
+    "src_err_timeout": "Le serveur a mis trop de temps.",
+    "src_err_no_tables": "Aucune table visible.",
+    "src_err_too_many_rows": "Trop de lignes : ajoutez un filtre ou LIMIT.",
+    "src_err_bad_table": "Nom de table invalide.",
+    "src_err_write_query": "Seules les requêtes SELECT sont autorisées.",
+    "src_err_bad_query": "La requête n'a pas abouti.",
+})
+
+FR.update({
+    "db_upload_title": "Un fichier de base (SQLite)",
+    "db_upload_help": "La version en ligne ne peut pas se connecter à votre serveur : envoyez une copie du fichier, lue ici sans être conservée.",
+    "db_upload_pick": "Choisissez le fichier .db ou .sqlite",
+})

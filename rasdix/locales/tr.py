@@ -1018,3 +1018,47 @@ TR.update({
 TR.update({
     "home_seo": "Excel veya CSV dosyasından satış analizi: kâr, ürünler, müşteriler, tahmin ve hazır rapor. Windows'ta çevrimdışı çalışır, şirket içi kullanım ücretsiz.",
 })
+
+TR.update({
+    "src_kind_db": "Veritabanı (PostgreSQL, MySQL, SQL Server, SQLite)",
+    "src_need_db": "Erişilebilir bir veritabanı ve salt okunur kullanıcı. Rasdix yalnızca okur.",
+    "db_kind": "Veritabanı türü",
+    "db_port": "Port",
+    "db_host": "Sunucu adresi",
+    "db_name": "Veritabanı adı",
+    "db_user": "Kullanıcı",
+    "db_pass": "Parola",
+    "db_pass_help": "Sistem anahtarlığında saklanır, proje dosyasında asla.",
+    "db_file": "SQLite dosya yolu",
+    "db_test": "Bağlantıyı dene",
+    "db_test_ok": "Bağlandı. Bir tablo seçin.",
+    "db_table": "Tablo veya görünüm",
+    "db_preview": "İlk {n} satır:",
+    "db_cols": "Hangi sütun ne",
+    "db_col_date": "Tarih",
+    "db_col_revenue": "Ciro",
+    "db_col_cost": "Maliyet",
+    "db_col_customer": "Müşteri",
+    "db_col_product": "Ürün",
+    "db_advanced": "Gelişmiş: kendi sorgum",
+    "db_sql_help": "İsteğe bağlı. Satır ve süre sınırı olan bir SELECT.",
+    "db_sql": "SQL sorgusu",
+    "db_no_keyring": "Parola bu makinede saklanamadı.",
+    "src_err_bad_db": "Adres eksik.",
+    "src_err_driver_missing": "Bu veritabanının sürücüsü kurulu değil.",
+    "src_err_net_error": "Sunucu yanıt vermedi.",
+    "src_err_auth_error": "Kullanıcı adı veya parola reddedildi.",
+    "src_err_no_password": "Kayıtlı parola yok.",
+    "src_err_timeout": "Sunucu çok uzun sürdü.",
+    "src_err_no_tables": "Görünür tablo yok.",
+    "src_err_too_many_rows": "Çok fazla satır: filtre veya LIMIT ekleyin.",
+    "src_err_bad_table": "Geçersiz tablo adı.",
+    "src_err_write_query": "Yalnızca SELECT sorgularına izin verilir.",
+    "src_err_bad_query": "Sorgu çalışmadı.",
+})
+
+TR.update({
+    "db_upload_title": "Veritabanı dosyası (SQLite)",
+    "db_upload_help": "Çevrimiçi sürüm sunucunuza bağlanamaz; dosyanın bir kopyasını yükleyin, burada saklanmadan okunur.",
+    "db_upload_pick": ".db veya .sqlite dosyasını seçin",
+})

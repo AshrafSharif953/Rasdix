@@ -19,6 +19,7 @@ from rasdix import icons
 from rasdix import __version__
 from rasdix import anomaly as anom
 from rasdix import imports
+from rasdix import dbconnect
 from rasdix import reconcile
 from rasdix import assistant as asst
 from rasdix import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
@@ -2153,10 +2154,121 @@ def page_reports():
     st.caption(t("rep_note"))
 
 
+def _db_source_form() -> None:
+    """Connect a real database: test it, pick a table, see the rows, map the columns, save it as a source."""
+    d = dbconnect
+    c1, c2 = st.columns([2, 1])
+    dialect = c1.selectbox(t("db_kind"), list(d.DIALECTS), format_func=lambda k: d.LABEL[k], key="db_dialect")
+    parts: dict = {"dialect": dialect}
+    pwd = ""
+    if dialect == "sqlite":
+        parts["path"] = st.text_input(t("db_file"), key="db_file", placeholder="C:\\Users\\you\\Documents\\shop.db")
+    else:
+        parts["port"] = c2.number_input(t("db_port"), min_value=0, max_value=65535,
+                                        value=d.DEFAULT_PORTS[dialect], key="db_port")
+        parts["host"] = st.text_input(t("db_host"), key="db_host", placeholder="db.example.com")
+        c3, c4 = st.columns(2)
+        parts["database"] = c3.text_input(t("db_name"), key="db_name")
+        parts["user"] = c4.text_input(t("db_user"), key="db_user")
+        pwd = st.text_input(t("db_pass"), type="password", key="db_pass", help=t("db_pass_help"))
+    if st.button(t("db_test"), key="db_test"):
+        url = ""
+        try:
+            url = d.url_from(parts, pwd)
+        except ValueError:
+            st.session_state["db_ok"] = False
+            st.error(t("src_err_bad_db"))
+        if url:
+            ok, err = d.test(url)
+            st.session_state["db_ok"] = ok
+            (st.success if ok else st.error)(t("db_test_ok") if ok else t("src_err_" + err))
+    if not st.session_state.get("db_ok"):
+        return
+    url = d.url_from(parts, pwd)
+    tables, terr = d.list_tables(url)
+    table, mapping = "", {}
+    if tables:
+        table = st.selectbox(t("db_table"), tables, key="db_table")
+        dfp, perr = d.preview(url, table)
+        if dfp is None:
+            st.error(t("src_err_" + (perr or "read_error")))
+        else:
+            st.caption(t("db_preview", n=len(dfp)))
+            st.dataframe(dfp, width="stretch", hide_index=True)
+            cols = [str(c) for c in dfp.columns]
+            sug = d.suggest_mapping(cols)
+            st.markdown("**" + t("db_cols") + "**")
+            boxes = st.columns(3)
+            for i, role in enumerate(("date", "revenue", "cost", "customer", "product")):
+                opts = [""] + cols
+                cur = sug.get(role) or ""
+                pick = boxes[i % 3].selectbox(t("db_col_" + role), opts,
+                                              index=opts.index(cur) if cur in opts else 0, key=f"dbmap_{role}")
+                if pick:
+                    mapping[role] = pick
+    else:
+        st.warning(t("src_err_" + (terr or "no_tables")))
+    query = ""
+    with st.expander(t("db_advanced")):
+        st.caption(t("db_sql_help"))
+        query = st.text_area(t("db_sql"), key="db_sql", height=110,
+                             placeholder="SELECT * FROM sales WHERE order_date >= '2026-01-01'")
+    label = st.text_input(t("src_label"), key="db_label")
+    if st.button(t("src_save"), key="db_save", type="primary"):
+        try:
+            rec = sources.add_db(parts, table, query.strip() or None, label, mapping)
+        except ValueError as e:
+            st.error(t("src_err_" + str(e)))
+            return
+        kept = True if dialect == "sqlite" else d.save_password(rec["secret"], pwd)
+        log("source_add", f"db · {rec['label']}")
+        df2, err2 = sources.read_source(rec)          # read it now, so the user sees the result of the save
+        if df2 is not None:
+            set_dataset(df2, [rec["label"]], rec.get("mapping") or None)
+            st.session_state["_src_loaded"] = f"{len(df2):,}"
+        else:
+            st.session_state["_src_error"] = err2 or "read_error"
+        if not kept:
+            st.warning(t("db_no_keyring"))
+        st.rerun()
+
+
+def _web_db_upload() -> None:
+    """Online build: a real database server is out of reach from the hosted app, so take the file itself."""
+    st.subheader(t("db_upload_title"))
+    st.caption(t("db_upload_help"))
+    up = st.file_uploader(t("db_upload_pick"), type=["db", "sqlite", "sqlite3", "dump"], key="db_up")
+    if up is None:
+        return
+    folder = paths.data_dir() / "db_uploads"
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / (Path(up.name).name or "upload.db")
+    target.write_bytes(up.getvalue())
+    url = "sqlite:///" + str(target)
+    tables, err = dbconnect.list_tables(url)
+    if not tables:
+        st.error(t("src_err_" + (err or "no_tables")))
+        return
+    table = st.selectbox(t("db_table"), tables, key="db_up_table")
+    df, perr = dbconnect.preview(url, table, limit=5000)
+    if df is None:
+        st.error(t("src_err_" + (perr or "read_error")))
+        return
+    st.caption(t("db_preview", n=len(df)))
+    st.dataframe(df, width="stretch", hide_index=True)
+    if st.button(t("src_save"), key="db_up_save", type="primary"):
+        set_dataset(df, [Path(up.name).stem], dbconnect.suggest_mapping([str(c) for c in df.columns]) or None)
+        st.session_state["_src_loaded"] = f"{len(df):,}"
+        log("source_read", f"db upload · {len(df):,}")
+        st.rerun()
+
+
 def page_sources():
     if webmode.is_web():
         page_title(t("nav_sources"), PAGE_ICONS.get("nav_sources", "chart"))
         st.info(t("web_local_only"))
+        if require("upload"):
+            _web_db_upload()
         return
     page_title(t("src_title"), PAGE_ICONS.get("src_title", "chart"))
     st.caption(t("src_intro"))
@@ -2178,7 +2290,7 @@ def page_sources():
             if c3.button(t("src_read"), key=f"rd_{rec['id']}", type="primary", width="stretch"):
                 got, df, err = sources.refresh(rec["id"])
                 if df is not None:
-                    set_dataset(df, [rec.get("label") or Path(rec["path"]).name], None)
+                    set_dataset(df, [rec.get("label") or Path(rec["path"]).name], rec.get("mapping") or None)
                     st.session_state["_src_loaded"] = f"{len(df):,}"
                     log("source_read", f"{rec.get('label') or rec.get('path')} · {len(df):,}")
                     st.rerun()
@@ -2248,6 +2360,9 @@ def page_sources():
     st.subheader(t("src_add"))
     kind = st.selectbox(t("src_kind"), list(sources.KINDS), format_func=lambda k: t("src_kind_" + k))
     st.caption(t("src_need_" + kind))
+    if kind == "db":
+        _db_source_form()
+        return
     _picked = ""
     if kind == "file":
         _up = st.file_uploader(t("src_pick"), type=["csv", "xlsx", "tsv", "txt", "json", "xml", "parquet"], key="src_pick_file")

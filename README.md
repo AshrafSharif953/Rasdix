@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.64.1` · `245 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.65.0` · `272 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -42,6 +42,7 @@ Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https:/
 
 **Read the file**
 - CSV, Excel (multi-sheet), JSON, XML, Parquet, and a local SQLite file.
+- A real database, straight from the app: PostgreSQL, MySQL/MariaDB, SQL Server or a SQLite file. Test the connection, pick a table or a view, see the first rows, then say which column is the date, the revenue, the cost, the customer and the product. A query of your own is there as an advanced option, with a row cap and a time limit.
 - Automatic column detection with a manual mapping fallback for unusual headers. Arabic Windows-1256 files, Arabic-Indic digits, decimal commas and day-first dates are read correctly; when a date could be read two ways the app says so and asks.
 - A data-quality check before anything else: row count, missing values per column, duplicates, date coverage, cost coverage.
 
@@ -143,7 +144,8 @@ His words, and where each one stands:
 
 - The Windows exe and installer have not been run on a real Windows desktop by the author. CI builds them and checks the bundle, nothing more.
 - No code signing: SmartScreen warns on first run.
-- SQL sources other than SQLite are untested.
+- PostgreSQL, MySQL and SQL Server have not been run against a real server by the author; the code path, the read-only guard, the row cap and the password handling are covered by tests against SQLite. SQL Server also needs Microsoft's ODBC driver on the machine.
+- The online trial cannot reach a database server. It accepts an uploaded SQLite file instead.
 - No POS integration and no live sync with a shop system; Rasdix reads a file you export.
 - The forecast and the recommendations are statistical estimates, not guarantees.
 - The online demos are trials: nothing is stored, and the data goes to the server.
@@ -164,7 +166,7 @@ His words, and where each one stands:
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 245 tests
+python -m pytest -q                      # 272 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 

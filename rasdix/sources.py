@@ -17,7 +17,7 @@ import pandas as pd
 from . import loader
 from . import paths
 
-KINDS = ("file", "folder", "sqlite", "sheets", "sql", "shopify")
+KINDS = ("file", "folder", "sqlite", "db", "sheets", "sql", "shopify")
 REMOTE = ("sheets", "sql", "shopify")
 EXTS = (".csv", ".xlsx", ".xlsm", ".tsv", ".txt", ".json", ".xml", ".parquet")
 MAX_BYTES = loader.MAX_BYTES
@@ -124,6 +124,54 @@ def _add_remote(kind: str, p: str, q: str, label: str) -> dict:
     return rec
 
 
+def add_db(parts: dict, table: str = "", query: str | None = None, label: str = "",
+           mapping: dict | None = None) -> dict:
+    """A real database. The password is never written here: only the name of its keyring entry is kept."""
+    from . import dbconnect
+    url = dbconnect.url_from(parts, "")          # validates the parts; no secret in the record
+    q = (query or "").strip() or None
+    if q and not dbconnect.is_select(q):
+        raise ValueError("write_query")
+    if not q and not table:
+        raise ValueError("bad_table")
+    shown = dbconnect.redact(url)
+    secret = dbconnect.secret_name(parts)
+    rec = {"id": _id("db", shown, q or table), "kind": "db", "path": shown, "query": q,
+           "parts": dict(parts), "table": table, "mapping": dict(mapping or {}), "secret": secret,
+           "label": (label or "").strip() or f"{dbconnect.LABEL[parts['dialect']]} · {parts.get('database') or parts.get('path') or ''}".strip(" ·"),
+           "added_at": time.strftime("%Y-%m-%d %H:%M"), "last_read": None, "last_rows": None}
+    rows = [r for r in _read() if r.get("id") != rec["id"]]
+    rows.append(rec)
+    _write(rows)
+    return rec
+
+
+def _read_db(rec: dict) -> tuple[pd.DataFrame | None, str | None]:
+    from . import dbconnect
+    parts = dict(rec.get("parts") or {})
+    if not parts.get("dialect"):
+        return None, "bad_kind"
+    try:
+        pwd = "" if parts["dialect"] == "sqlite" else dbconnect.get_password(rec.get("secret") or "")
+        if parts["dialect"] != "sqlite" and not pwd:
+            return None, "no_password"
+        url = dbconnect.url_from(parts, pwd)
+        q = rec.get("query")
+        if q:
+            if not dbconnect.is_select(q):
+                return None, "write_query"
+            df, err = dbconnect.run_query(url, q)
+        else:
+            df, err = dbconnect.preview(url, rec.get("table") or "")
+        if df is None:
+            return None, err or "bad_query"
+        return df, None
+    except ValueError as e:
+        return None, str(e) if str(e) in dbconnect.ERRORS else "bad_query"
+    except Exception:
+        return None, "net_error"
+
+
 def remove(sid: str) -> bool:
     rows = _read()
     keep = [r for r in rows if r.get("id") != sid]
@@ -150,6 +198,8 @@ def read_source(rec: dict) -> tuple[pd.DataFrame | None, str | None]:
     """(frame, error key). Never raises: the page shows the error instead of a stack trace."""
     kind = rec.get("kind")
     target = Path(str(rec.get("path") or ""))
+    if kind == "db":
+        return _read_db(rec)
     if kind in REMOTE:
         return _read_remote(rec)
     try:

@@ -1018,3 +1018,47 @@ ES.update({
 ES.update({
     "home_seo": "Análisis de ventas desde un archivo Excel o CSV: beneficio, productos, clientes, previsión e informe listo. Funciona sin conexión en Windows, gratis para uso interno.",
 })
+
+ES.update({
+    "src_kind_db": "Base de datos (PostgreSQL, MySQL, SQL Server, SQLite)",
+    "src_need_db": "Una base accesible y un usuario de solo lectura. Rasdix solo lee.",
+    "db_kind": "Tipo de base",
+    "db_port": "Puerto",
+    "db_host": "Dirección del servidor",
+    "db_name": "Nombre de la base",
+    "db_user": "Usuario",
+    "db_pass": "Contraseña",
+    "db_pass_help": "Se guarda en el llavero del sistema, nunca en el archivo del proyecto.",
+    "db_file": "Ruta del archivo SQLite",
+    "db_test": "Probar la conexión",
+    "db_test_ok": "Conectado. Elige una tabla.",
+    "db_table": "Tabla o vista",
+    "db_preview": "Primeras {n} filas:",
+    "db_cols": "Qué columna es cuál",
+    "db_col_date": "Fecha",
+    "db_col_revenue": "Ingresos",
+    "db_col_cost": "Coste",
+    "db_col_customer": "Cliente",
+    "db_col_product": "Producto",
+    "db_advanced": "Avanzado: mi propia consulta",
+    "db_sql_help": "Opcional. Un SELECT con límite de filas y tiempo.",
+    "db_sql": "Consulta SQL",
+    "db_no_keyring": "La contraseña no se pudo guardar en este equipo.",
+    "src_err_bad_db": "La dirección está incompleta.",
+    "src_err_driver_missing": "El controlador de esta base no está instalado.",
+    "src_err_net_error": "El servidor no respondió.",
+    "src_err_auth_error": "Usuario o contraseña rechazados.",
+    "src_err_no_password": "No hay contraseña guardada.",
+    "src_err_timeout": "El servidor tardó demasiado.",
+    "src_err_no_tables": "No hay tablas visibles.",
+    "src_err_too_many_rows": "Demasiadas filas: añade un filtro o LIMIT.",
+    "src_err_bad_table": "Nombre de tabla no válido.",
+    "src_err_write_query": "Solo se permiten consultas SELECT.",
+    "src_err_bad_query": "La consulta no se ejecutó.",
+})
+
+ES.update({
+    "db_upload_title": "Un archivo de base de datos (SQLite)",
+    "db_upload_help": "La versión en línea no puede conectarse a tu servidor: sube una copia del archivo y Rasdix la lee aquí sin guardarla.",
+    "db_upload_pick": "Elige el archivo .db o .sqlite",
+})
