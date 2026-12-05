@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.65.1` · `276 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.65.2` · `276 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -150,7 +150,7 @@ His words, and where each one stands:
 - No POS integration and no live sync with a shop system; Rasdix reads a file you export.
 - The forecast and the recommendations are statistical estimates, not guarantees.
 - The online demos are trials: nothing is stored, and the data goes to the server.
-- Bar-click on charts is not wired; use the filters.
+- Clicking a bar opens that product's details on the products page; the other charts are read-only, so use the filters there.
 - Accounts, roles and the audit log separate users inside the app. On a shared machine, anyone with file access can read the files.
 
 ## Privacy
