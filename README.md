@@ -1,141 +1,175 @@
 # Rasdix | رصدكس
 
-**Local-first business analytics for companies of any size. Your data never leaves your machine.**
+**Business analytics that runs on your own machine. Turn a messy sales export into clear answers, and get a report you can hand to someone.**
 
-Rasdix | رصدكس turns a messy sales export (CSV or Excel) into clear answers: what sells, what loses money, which customers matter, what looks wrong, and what next month may look like. No accounts, no cloud, no paid APIs. Everything runs on your own computer.
+Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, costs, customers, branches, payment methods), finds what is wrong with it, cleans it, analyses it, and produces an Arabic or English PDF/Excel report. No cloud account, no paid API, no telemetry. A trial build also runs online in the browser, and says plainly that uploads go to the server and are kept only for the session.
 
-Arabic (Egyptian tone), English, French, Spanish and Turkish UI, dark and light themes, and one-click PDF/Excel/CSV reports.
+Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-A trial build can also run on a server (Streamlit Community Cloud or Hugging Face Spaces) for people who want to look before installing. That build says plainly that uploads go to the server, and it stores nothing. See [docs/DEPLOY.md](docs/DEPLOY.md). The Windows build stays offline.
+`Version 0.61.2` · `194 tests` · `Python 3.10+` · `Licence: PolyForm Internal Use 1.0.0`
+
+![Home page, Arabic](docs/screenshots/home_ar.png)
+
+---
+
+## What it answers
+
+- What did I sell, and what did I actually earn after cost?
+- Which products lose money, and which are quietly fading?
+- Which customers come back, which stopped, and who is worth chasing?
+- Why did revenue change: more units, different prices, new products, lost products?
+- Is this month real growth, or the same customers buying at different prices?
+- What looks wrong in the file: duplicates, missing dates, outliers, one product written three ways?
+- What is next month likely to look like, and how wrong has that guess been before?
+- Did the change I made actually work, on the same customers and the same weekdays?
+
+## Screenshots
+
+| Cleaning studio | Period comparison |
+|---|---|
+| ![Cleaning](docs/screenshots/cleaning_ar.png) | ![Compare two periods](docs/screenshots/compare_ar.png) |
+
+| Overview | Report (Arabic PDF) |
+|---|---|
+| ![Overview](docs/screenshots/overview_ar.png) | ![Arabic PDF report](docs/screenshots/report_ar.png) |
 
 ---
 
 ## Features
 
-- **Upload & mapping** — CSV/Excel upload with automatic column detection and a manual mapping fallback for unusual headers. Arabic Windows-1256 files, Arabic-Indic digits, decimal commas and day-first dates are read correctly; when a file's dates could be read two ways the app says so and lets you pick day/month or month/day.
-- **Cleaning studio** — one-click automatic cleaning with a step-by-step report (spaces, duplicates, undated rows, rows with no revenue, stray negatives, name spellings), an outliers table with keep / cap / median / delete per column, duplicates, bad dates, negative and zero values, text-number coercion, formula-injection neutralization, a full log, and an undoable pipeline. The original file is never modified.
-- **Overview dashboard** — revenue, orders, average basket, growth, top categories, and trend charts with date/store/category filters.
-- **Sales analytics** — by period, weekday, category, and store; contribution and Pareto views.
-- **Peak hours** — busiest hour, quietest hour and four dayparts from an order-time column, plus the single best weekday-and-hour slot.
-- **Products** — margins, loss-makers, thin margins, price changes, fading sellers, and dead stock.
-- **Customers** — segments (RFM-style), top customers, churn risk, and repeat-rate stats.
-- **Insights** — automatic anomaly detection (outages, spikes, cancellations) with plain-language explanations and severity levels.
-- **AI assistant** — a rules-based assistant that answers questions like "why did sales drop in June?" from your actual data. It never guesses: if the data can't answer, it says so. An optional bring-your-own LLM mode exists but is off by default, needs explicit consent, and sends aggregates only.
-- **Forecasting** — simple, honest next-period forecasts with confidence bands and a clear warning when the data is too thin.
-- **Reports** — one-click PDF, Excel, and CSV exports, safe against spreadsheet formula injection. The cleaned file downloads as Excel with a Changes sheet, or as CSV, and the page shows exactly what was changed and the data-health score before and after.
-- **Decision layer** — the five things a manager should look at first, ranked by the money at stake rather than by rule order, each with the amount involved, the reason and the action, plus a one-page decisions PDF.
-- **Decisions** — variance bridge (why revenue changed), what-if scenarios, decision tracker, debt tracker with reminder text, one-page executive brief PDF, data quality check, and a "why this score" breakdown.
-- **Templates for other file types** — an expenses or invoices file gets its own overview (total amount, records, average, month-on-month change, biggest groups by category) instead of a sales dashboard; sales-only pages say so plainly when the file is another kind.
-- **Customization** — 5 complete languages (ar, en, fr, es, tr: every UI string translated, Arabic right-to-left), dark/light, per-page filters, Cairo and Inter fonts.
+**Read the file**
+- CSV, Excel (multi-sheet), JSON, XML, Parquet, and a local SQLite file.
+- Automatic column detection with a manual mapping fallback for unusual headers. Arabic Windows-1256 files, Arabic-Indic digits, decimal commas and day-first dates are read correctly; when a date could be read two ways the app says so and asks.
+- A data-quality check before anything else: row count, missing values per column, duplicates, date coverage, cost coverage.
 
-## Privacy
+**Clean it, with the change log to prove it**
+- One-click automatic pass: trim spaces, drop exact duplicates, drop rows with no usable date or no revenue, fix stray negatives while keeping real returns negative, and unify name spellings.
+- Outliers per column, with a choice for each: keep, cap, replace with the median, or delete.
+- One product written two ways is merged automatically (Arabic letter forms, spaces, capital letters), and two names for the same product in different languages can be joined by hand (`شامبو = Shampoo`).
+- Before/after view, a change log in plain words, and the cleaned file as Excel (with a Changes sheet) or CSV. The original file is never modified.
 
-- 100% local: no telemetry, no tracking, no external calls in the core app. The only network calls are the optional online sources (Google Sheet, SQL server, Shopify) and only when you connect one and press Read.
-- Uploaded files stay in the session; nothing is sent anywhere.
-- Optional LLM mode is opt-in, off by default, and sends aggregated numbers only — never raw rows.
+**Understand it**
+- Overview with revenue, profit, orders, average order, margin, customers, cancellations, a health score with the reasons, and the five things worth looking at first.
+- Sales by period, weekday, category and branch; peak hours and dayparts when the file has an order time.
+- Products: margins, loss-makers, thin margins, price jumps, fading sellers.
+- Customers: segments, repeat rate, churn risk, top customers.
+- Anomalies with a plain explanation of why each one was flagged.
+- A revenue bridge that adds up: volume, price, new products, lost products, with a check that the parts equal the whole.
+- Period comparison over the same customers, the same products and the same weekdays, so an unequal number of Mondays cannot fake a trend.
+- Forecast for the next period with a range and the backtest error behind it, and a plain warning when the history is too short.
+- What-if scenarios, a decision tracker, and receivables with reminder text.
+- An assistant that answers questions from your own data and says so when the data cannot answer.
 
-## Install and run
+**Report it**
+- PDF (Arabic or English) and Excel exports, with customer names maskable.
+- The report states what it left out: rows in another currency, and the share of rows that have a cost, because profit without cost is not profit.
 
+**Currency**
+- One currency at a time, or convert the whole file with rates you type. No rate is ever guessed, and the settings survive a reload.
+
+## Run it
+
+### Windows (offline, the real thing)
+Download from [Releases](https://github.com/AshrafSharif953/Rasdix/releases/latest):
+
+- `Rasdix-Setup-<version>.exe` — installer, no admin rights needed.
+- `Rasdix-windows-<version>.zip` — portable; unzip and run `Rasdix.exe`.
+
+The exe and the installer are built by CI on Windows Server for every version, and CI checks that every module of the app is inside the exe before the release is published. **They have not been run on a real Windows desktop yet**, and they are not code-signed, so Windows SmartScreen will warn on first run.
+
+### Windows from source
+```bat
+git clone https://github.com/AshrafSharif953/Rasdix.git
+cd Rasdix
+setup.bat      :: once: creates .venv and installs requirements
+run.bat        :: starts the app
+```
+
+### Any OS from source
 ```bash
 git clone https://github.com/AshrafSharif953/Rasdix.git
 cd Rasdix
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-**Windows, no command line:** install Python 3.10+ (tick "Add python.exe to PATH"), double-click `setup.bat` once, then `run.bat`. These scripts are written but have not been run on a real Windows machine yet.
+### Online (trial)
+- Streamlit Community Cloud: https://rasdix.streamlit.app/
+- Render: https://rasdix-app.onrender.com/ (free instance, first load can take up to a minute)
 
-Open http://localhost:8501, upload `data/sample_store.csv` (included) or your own file, and explore.
+The online build is for looking, not for real company data: the file goes to the server and is kept only for the session. It saves nothing and needs no account. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
-### Demo data
+## First five minutes
 
-`data/` includes a sample store export with planted problems so you can see every feature fire: a product sold at a loss, thin-margin items, a fading seller, a price jump, a five-day sales outage, a demand spike, and a cancellation wave. `data/sample_messy.csv` exercises the cleaning studio.
+1. Open the app and press **جرّب البيانات التجريبية / Try the demo data**.
+2. **Data Cleaning**: run the automatic pass, look at the change table, open the outlier review, download the cleaned Excel.
+3. **Overview**: read the health score and the five things to look at first.
+4. **Reports**: generate the Arabic PDF and the Excel workbook.
+5. **قارن فترتين / Compare two periods**: pick two windows and see what moved, on the same customers and weekdays.
 
-## Tests
+`data/sample_store.csv` is included with problems planted on purpose: a product sold below cost, thin margins, a fading seller, a price jump, a five-day outage, a demand spike and a cancellation wave. `data/sample_messy.csv` exercises the cleaning studio.
+
+## What the professor asked for
+
+His words, and where each one stands:
+
+| What he asked | Where it is |
+|---|---|
+| Publish it online on a free host | Two live demos: Streamlit Community Cloud and Render. Vercel cannot run a Streamlit app (it needs a Python server that stays up), so the free hosts used are the ones that can. |
+| Say which AI tool built it | Built with Instinct (an AI agent) on Python and Streamlit. The app itself uses no AI: every number is a calculation. An optional model can be connected by the user for wording only, off by default. |
+| Handle data problems like Excel does, by programming not AI | Cleaning studio: missing values, duplicates, bad dates, negatives, outliers with per-column actions, name variants, all deterministic code, one click, with a log. |
+| Export those changes to Excel | Cleaned file as Excel with a Changes sheet, or CSV; plus the full report as Excel. |
+| Focus on online more than Windows | Two online deployments are live; the Windows build is still produced for offline work with real company data. |
+
+## Known limits
+
+- The Windows exe and installer have not been run on a real Windows desktop by the author. CI builds them and checks the bundle, nothing more.
+- No code signing: SmartScreen warns on first run.
+- SQL sources other than SQLite are untested.
+- No POS integration and no live sync with a shop system; Rasdix reads a file you export.
+- The forecast and the recommendations are statistical estimates, not guarantees.
+- The online demos are trials: nothing is stored, and the data goes to the server.
+- Bar-click on charts is not wired; use the filters.
+- Accounts, roles and the audit log separate users inside the app. On a shared machine, anyone with file access can read the files.
+
+## Privacy
+
+- No telemetry, no tracking, no external calls in the core app.
+- Desktop: your file stays on your machine, saved as a local project so a reload does not lose the work.
+- Online: the file goes to the server for the session and is not saved.
+- The optional AI model is opt-in, off by default, sends summary numbers only, and never raw rows.
+
+## Development
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q
+python -m pytest -q                      # 194 tests
+python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
-The test suite (run `python -m pytest -q`, about 170 tests) covers schema detection, cleaning, metrics, anomalies, forecasting, assistant guardrails, report generation, i18n completeness, and formula-injection safety. A page smoke test (`python scripts/apptest_all_pages.py ar en`) opens all 15 pages in both languages and fails on any exception. CI runs both on Windows with the newest pandas before it builds anything, and fails the build if one test fails.
+Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test, and the bundle check, then publishes a release.
 
-## Project structure
+## Licence
 
-```
-app.py                  Streamlit app (12 pages)
-rasdix/                Core library (pure Python, no UI)
-  schema.py             Column detection & mapping
-  loader.py             CSV/Excel loading
-  cleaning.py           Cleaning pipeline + audit log
-  metrics.py            KPIs and aggregations
-  products.py           Product analytics
-  customers.py          Customer segmentation
-  anomaly.py            Anomaly detection
-  forecast.py           Forecasting
-  assistant.py          Rules-based assistant
-  insights.py           Insight engine
-  reports.py            PDF/Excel/CSV export
-  i18n.py               UI strings (ar, en; fr, es, tr in locales/)
-  theme.py, charts.py   Styling and Plotly helpers
-  llm.py                Optional BYO-LLM adapter (off by default)
-scripts/                Sample-data generator and page smoke tests
-tests/                  Pytest suite
-data/                   Sample datasets
-```
-
-## Data sources
-
-File, folder and local SQLite work offline. Three online sources are optional (Sources page):
-
-- **Google Sheet**: a sheet published to the web or shared as "anyone with the link can view". Paste the link.
-- **SQL database**: put the address in an environment variable named `RASDIX_DB_<name>` (never stored by Rasdix) and give a SELECT query. For PostgreSQL or MySQL install the driver from `requirements-extra.txt`. Tested on SQLite only.
-- **Shopify**: shop address plus the name of an environment variable `RASDIX_SHOPIFY_<name>` holding an Admin API token with read access to orders. Tested on recorded sample data, not a live shop. An exported orders CSV also works as a normal file.
-
-Nothing is written back to any source and no password or token is saved.
-
-## Limits (honest ones)
-
-- Forecasts are statistical baselines, not magic; short histories get wide bands.
-- The assistant is rules-based: it is truthful and data-grounded, but it answers known question types, not free-form chat.
-- Very large files (hundreds of thousands of rows) work but may feel slow in some charts; DuckDB is used where it helps.
-
-## License
-
-**PolyForm Internal Use License 1.0.0.** Free to use inside any company, including commercial internal use, and free to change for that purpose. You may not redistribute the software, sell it, or rename it and pass it off as your own. The full terms are in [LICENSE](LICENSE).
-
-Copyright (c) 2026 Ashraf Sharif.
+PolyForm Internal Use 1.0.0. Free to use inside any company, including for commercial work. Not open source: redistributing, reselling, or renaming it is not allowed. See [LICENSE](LICENSE).
 
 ---
 
-# رصدكس | Rasdix
+## بالعربي
 
-**تحليلات أعمال محلية ١٠٠٪ للشركات من أي حجم. بياناتك لا تغادر جهازك أبداً.**
+رصدكس بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات واضحة وتقرير تقدر تسلّمه لحد.
 
-رصدكس يحوّل ملف مبيعات (CSV أو Excel) إلى إجابات واضحة: ماذا يُباع، ماذا يخسر، من هم عملاؤك المهمون، ما الذي يبدو غريباً، وكيف قد يبدو الشهر القادم. بدون حسابات، بدون سحابة، بدون اشتراكات مدفوعة.
+- **بينضّف الملف بضغطة**: مسافات، تكرارات، صفوف من غير تاريخ أو إيراد، أرقام سالبة غلط، قيم متطرفة لكل عمود (تسيبها / تحدّها / تستبدلها بالوسيط / تشيلها)، وأسماء المنتج المكتوبة بأكتر من طريقة بتتوحد — ولو نفس المنتج مكتوب عربي وإنجليزي بتجمعهم بنفسك في سطر واحد.
+- **بيحلّل**: إيراد وربح وهامش وعملاء ومنتجات، ساعات الذروة، أحداث غير عادية، سبب تغيّر الإيراد، توقعات للفترة الجاية بحدود خطأ حقيقية، سيناريوهات، قرارات، ومتابعة.
+- **بيقارن فترتين** على نفس العملاء ونفس المنتجات ونفس أيام الأسبوع.
+- **بيطلّع تقرير** PDF عربي أو إنجليزي، وإكسل فيه صفحة التغييرات، وأسماء العملاء ممكن تتخفى.
+- **بيقول الحقيقة عن الأرقام**: لو فيه صفوف بعملة تانية مش داخلة في الحساب، أو صفوف ملهاش تكلفة، التقرير بيقول كده بالنص.
 
-## التشغيل
+**تشغيل ويندوز**: من صفحة [Releases](https://github.com/AshrafSharif953/Rasdix/releases/latest) نزّل `Rasdix-Setup-<version>.exe` ودوس عليه دبل كليك، أو نزّل الـ zip وفكّه وشغّل `Rasdix.exe`. البرنامج بيشتغل أوفلاين وبيحتفظ بالملف على جهازك.
 
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+**أونلاين للتجربة**: https://rasdix.streamlit.app/ أو https://rasdix-app.onrender.com/ — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ.
 
-افتح http://localhost:8501 وارفع ملف `data/sample_store.csv` المرفق أو ملفك الخاص.
+**الحدود**: نسخة ويندوز لسه ما اتجربتش على جهاز ويندوز حقيقي، والملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 
-## الخصوصية
-
-- كل شيء يعمل محلياً على جهازك: لا تتبع ولا إرسال لأي بيانات.
-- المساعد الذكي قائم على قواعد ويحلل بياناتك الفعلية، ولا يخمّن أبداً: إذا لم تكن البيانات كافية للإجابة يقول لك ذلك بوضوح.
-- وضع الـ LLM الاختياري مغلق افتراضياً، يحتاج موافقتك الصريحة، ويرسل أرقاماً مجمعة فقط.
-
-## المزايا
-
-رفع وتنظيف الملفات، لوحة مؤشرات، تحليل مبيعات ومنتجات وعملاء، كشف المشاكل تلقائياً (انقطاع مبيعات، قفزات، إلغاءات)، توقعات بسيطة وصادقة، تقارير PDF وExcel وCSV بضغطة واحدة، خمس لغات (عربي وإنجليزي وفرنسي وإسباني وتركي)، ووضع ليلي ونهاري.
-
-## الرخصة
-
-**رخصة PolyForm للاستخدام الداخلي 1.0.0.** مجاني للاستخدام جوه أي شركة، بما فيه الاستخدام التجاري الداخلي، ومجاني تعدّله لنفس الغرض. ممنوع توزيع البرنامج أو بيعه أو تغيير اسمه ونسبه لنفسك. الشروط الكاملة في ملف [LICENSE](LICENSE).
-
-حقوق النشر محفوظة لأشرف شريف، 2026.
+الترخيص: PolyForm Internal Use 1.0.0 — مجاني للاستخدام الداخلي في أي شركة، وممنوع إعادة توزيعه أو بيعه.
