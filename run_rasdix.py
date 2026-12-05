@@ -6,6 +6,7 @@ local. No internet, no account, no server. Close the window to stop it.
 from __future__ import annotations
 
 import os
+import shutil
 import socket
 import sys
 import threading
@@ -20,19 +21,28 @@ def root() -> Path:
     return Path(__file__).resolve().parent
 
 
-def data_dir() -> Path:
-    """Saved projects and sources: next to the exe when it is writable, else the user's app data."""
-    home = Path(os.environ.get("LOCALAPPDATA") or Path.home())
-    for base in (Path(sys.executable).parent, home / "Rasdix"):
-        try:
-            base.mkdir(parents=True, exist_ok=True)
-            probe = base / ".write-test"
-            probe.write_text("ok", encoding="utf-8")
-            probe.unlink()
-            return base / "data"
-        except Exception:
-            continue
-    return home / "Rasdix" / "data"
+def old_data_dir() -> Path:
+    """Where versions up to 0.63 kept the saved work: next to the exe, if it was writable."""
+    return Path(sys.executable).parent / "data"
+
+
+def move_old_data(new: Path) -> None:
+    """Bring the saved projects and sources over from next to the exe, once, without overwriting anything."""
+    old = old_data_dir()
+    try:
+        if not old.is_dir() or old.resolve() == new.resolve():
+            return
+        for name in ("projects", "sources.json"):
+            src, dst = old / name, new / name
+            if not src.exists() or dst.exists():
+                continue
+            new.mkdir(parents=True, exist_ok=True)
+            if src.is_dir():
+                shutil.copytree(src, dst)
+            else:
+                shutil.copy2(src, dst)
+    except Exception:
+        pass                     # a read-only folder must never stop the app from starting
 
 
 def free_port(start: int = 8501) -> int:
@@ -65,11 +75,19 @@ def main() -> int:
         sys.stderr = open(os.devnull, "w", encoding="utf-8")
 
     base = root()
-    data = data_dir()
+    from rasdix.paths import data_dir as app_data_dir
+    data = app_data_dir()                 # one folder for everything the app writes, never the program folder
+    move_old_data(data)
     os.environ.setdefault("RASDIX_PROJECTS", str(data / "projects"))
     os.environ.setdefault("RASDIX_SOURCES", str(data / "sources.json"))
     os.environ.setdefault("STREAMLIT_BROWSER_GATHER_USAGE_STATS", "false")
     os.environ.setdefault("STREAMLIT_GLOBAL_DEVELOPMENT_MODE", "false")
+
+    if "--import-due" in sys.argv:
+        # started by the Windows Task Scheduler: do the weekly imports that are due and exit, no window, no browser
+        from rasdix import imports
+        imports.run_due(trigger="task")
+        return 0
 
     port = free_port()
     app = base / "app.py"

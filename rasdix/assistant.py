@@ -308,7 +308,8 @@ def _forecast(frame):
     nxt = res.forecast
     total = float(nxt["forecast"].sum())
     return Answer("forecast", {"freq": res.freq, "periods": len(nxt), "total": total, "lower": float(nxt["lower"].sum()),
-                               "upper": float(nxt["upper"].sum()), "mape": res.mape, "trend": res.trend_pct, "warning": res.warning},
+                               "upper": float(nxt["upper"].sum()), "mape": res.mape, "trend": res.trend_pct, "warning": res.warning,
+                               "season": res.season},
                   table=nxt.assign(period=nxt["period"].dt.strftime("%Y-%m-%d")))
 
 

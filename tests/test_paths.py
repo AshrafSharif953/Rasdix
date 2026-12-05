@@ -110,3 +110,29 @@ def test_a_broken_suggestion_cannot_break_the_cleaning_page(monkeypatch, tmp_pat
     at.run()
     assert not at.exception, at.exception
     assert any(w.key == "names_alias_text" for w in at.text_area)
+
+
+def test_the_exe_keeps_its_work_in_the_same_folder_as_everything_else():
+    """The desktop launcher must not point the projects somewhere other than paths.data_dir()."""
+    import run_rasdix
+    source = Path(run_rasdix.__file__).read_text(encoding="utf-8")
+    assert "from rasdix.paths import data_dir" in source
+    assert "Path(sys.executable).parent, home" not in source, "no second folder next to the exe"
+
+
+def test_old_work_next_to_the_exe_is_moved_over_once(monkeypatch, tmp_path):
+    import run_rasdix
+    exe = tmp_path / "program"
+    (exe / "data" / "projects").mkdir(parents=True)
+    (exe / "data" / "projects" / "default.pickle").write_bytes(b"old")
+    (exe / "data" / "sources.json").write_text('{"sources": []}', encoding="utf-8")
+    monkeypatch.setattr(sys, "executable", str(exe / "Rasdix.exe"))
+    new = tmp_path / "AppData" / "Rasdix"
+
+    run_rasdix.move_old_data(new)
+    assert (new / "projects" / "default.pickle").read_bytes() == b"old"
+    assert (new / "sources.json").exists()
+
+    (new / "projects" / "default.pickle").write_bytes(b"newer")
+    run_rasdix.move_old_data(new)
+    assert (new / "projects" / "default.pickle").read_bytes() == b"newer", "an upgrade must not overwrite newer work"

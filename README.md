@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.63.4` · `212 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.64.0` · `245 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 ![Home page, Arabic](docs/screenshots/home_ar.png)
 
@@ -47,7 +47,11 @@ Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light the
 - Outliers per column, with a choice for each: keep, cap, replace with the median, or delete.
 - One product written two ways is merged automatically (Arabic letter forms, spaces, capital letters).
 - Two names that look like the same product, in one language or across two, are suggested with the reason
-  (near-identical spelling, or the same price and cost). Nothing is merged until you tick the pair.
+  (near-identical spelling, or the same price and cost when only those two names share them). A shared price
+  on its own is never enough, and nothing is merged until you tick the pair.
+- A reconciliation panel before any analysis: rows, revenue, cost and net before and after cleaning, side by
+  side, with the rows removed per reason (duplicates, no date, no revenue, negatives corrected), so the
+  numbers can be checked before they are trusted.
 - Before/after view, a change log in plain words, and the cleaned file as Excel (with a Changes sheet) or CSV. The original file is never modified.
 
 **Understand it**
@@ -59,12 +63,20 @@ Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light the
 - A revenue bridge that adds up: volume, price, new products, lost products, with a check that the parts equal the whole.
 - Period comparison over the same customers, the same products and the same weekdays, so an unequal number of Mondays cannot fake a trend.
 - Forecast for the next period with a range and the backtest error behind it, and a plain warning when the history is too short.
+- Ramadan and the two Eids inside the forecast, worked out offline from the Hijri calendar. They are only
+  used when the data holds at least two seasons and a backtest on the last one beats the plain trend; the
+  page says which of the two happened and why. Hijri dates can be a day off the announced sighting.
 - What-if scenarios, a decision tracker, and receivables with reminder text.
 - An assistant that answers questions from your own data and says so when the data cannot answer.
 
 **Report it**
 - PDF (Arabic or English) and Excel exports, with customer names maskable.
 - The report states what it left out: rows in another currency, and the share of rows that have a cost, because profit without cost is not profit.
+
+**Bring it in on a schedule**
+- A saved source can be imported once a week: Rasdix keeps a dated copy of each import, writes a log line
+  per import, and never replaces the file you are working on. You get a notice and load the new copy when
+  you want it. On Windows the weekly run is a Task Scheduler job (`Rasdix.exe --import-due`).
 
 **Currency**
 - One currency at a time, or convert the whole file with rates you type. No rate is ever guessed, and the settings survive a reload.
@@ -149,7 +161,7 @@ His words, and where each one stands:
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 212 tests
+python -m pytest -q                      # 245 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
@@ -170,6 +182,9 @@ All rights reserved. Free for personal use and internal use inside your company.
 - **بيقارن فترتين** على نفس العملاء ونفس المنتجات ونفس أيام الأسبوع.
 - **بيطلّع تقرير** PDF عربي أو إنجليزي، وإكسل فيه صفحة التغييرات، وأسماء العملاء ممكن تتخفى.
 - **بيقول الحقيقة عن الأرقام**: لو فيه صفوف بعملة تانية مش داخلة في الحساب، أو صفوف ملهاش تكلفة، التقرير بيقول كده بالنص.
+- **بيوريك التسوية قبل التحليل**: الصفوف والإيراد والتكلفة والصافي قبل التنضيف وبعده، جنب بعض، وعدد الصفوف اللي اتشالت ولكل سبب.
+- **بيستورد لوحده كل أسبوع** من نفس المصدر لو فعّلت الخيار: نسخة بتاريخ لكل استيراد، وسجل بكل استيراد، والملف اللي بتشتغل عليه ما بيتغيّرش من غير موافقتك.
+- **رمضان والعيد جوه التوقع**: محسوبين أوفلاين من التقويم الهجري، وبيتستخدموا بس لو البيانات فيها موسمين على الأقل واختبار آخر موسم أثبت إنهم بيحسّنوا التوقع — والصفحة بتقول أي حالة حصلت. التواريخ الهجرية ممكن تفرق يوم عن الرؤية المعلنة.
 
 **تشغيل ويندوز**: من صفحة [Releases](https://github.com/AshrafSharif953/Rasdix/releases/latest) نزّل `Rasdix-Setup-<version>.exe` ودوس عليه دبل كليك، أو نزّل الـ zip وفكّه وشغّل `Rasdix.exe`. البرنامج بيشتغل أوفلاين وبيحتفظ بالملف على جهازك.
 

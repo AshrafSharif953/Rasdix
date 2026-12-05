@@ -222,3 +222,14 @@ def refresh(sid: str) -> tuple[dict | None, pd.DataFrame | None, str | None]:
     rec["last_rows"] = int(len(df)) if df is not None else None
     _write(rows)
     return rec, df, err
+
+
+def set_fields(sid: str, **fields) -> dict | None:
+    """Change fields on a saved source (the weekly switch, when it last imported). Other fields stay as they are."""
+    rows = _read()
+    rec = next((r for r in rows if r.get("id") == sid), None)
+    if rec is None:
+        return None
+    rec.update(fields)
+    _write(rows)
+    return rec

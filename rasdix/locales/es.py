@@ -924,3 +924,93 @@ ES.update({
 ES.update({
     "cmp_revenue": "Ingresos"
 })
+
+ES.update({
+    "rec_title": "Conciliación: antes y después de la limpieza",
+    "rec_intro": "Cada fila que sale de las cifras se cuenta aquí, con su motivo, antes de que corra el análisis.",
+    "rec_what": "Medida",
+    "rec_before": "Antes de limpiar",
+    "rec_after": "Después de limpiar",
+    "rec_analysed": "En el análisis",
+    "rec_rows": "Filas",
+    "rec_revenue": "Ingresos",
+    "rec_cost": "Costo",
+    "rec_net": "Neto (beneficio)",
+    "rec_removed": "Filas eliminadas, por motivo",
+    "rec_reason": "Motivo",
+    "rec_n": "Filas",
+    "rec_r_dups": "Filas duplicadas exactas",
+    "rec_r_dates": "Sin fecha utilizable",
+    "rec_r_revenue": "Sin ingresos",
+    "rec_r_other": "Otras decisiones de limpieza (por ejemplo valores atípicos o negativos eliminados)",
+    "rec_r_currency": "En otra moneda, fuera de las cifras",
+    "rec_cancelled": "{n} filas canceladas siguen en el conteo de filas pero no en ingresos, costo ni neto.",
+    "rec_changed": "Cambiado pero conservado (no eliminado)",
+    "rec_c_negatives": "Valores negativos corregidos",
+    "rec_c_names": "Nombres unificados",
+    "rec_c_trim": "Celdas sin espacios sobrantes",
+    "rec_nothing": "No se eliminó ninguna fila: las cifras antes y después son las mismas filas.",
+    "rec_ok": "Las filas cuadran: {a} antes, {b} eliminadas, {c} después.",
+    "rec_bad": "Las filas no cuadran. No confíe en estas cifras hasta revisarlo.",
+    "rec_not_cleaned": "Aún no se aplicó limpieza. Son los totales del archivo tal cual.",
+    "rec_nocost": "Este archivo no tiene costo"
+})
+
+ES.update({
+    "wk_title": "Importación semanal",
+    "wk_intro": "Active una fuente y Rasdix la vuelve a leer una vez por semana, guarda una copia con fecha y escribe una línea en el registro. Nunca reemplaza los datos con los que trabaja: usted carga la copia nueva.",
+    "wk_on": "Importar cada semana",
+    "wk_last": "Última importación: {when} · {rows} filas{chg}",
+    "wk_next": "Próxima: {date}",
+    "wk_never": "Aún no se ha importado",
+    "wk_load": "Cargar la última importación",
+    "wk_loaded": "Última importación cargada ({rows} filas).",
+    "wk_nocopy": "Aún no hay copia guardada.",
+    "wk_now": "Ejecutar ahora las importaciones pendientes",
+    "wk_ran": "Se ejecutaron {n} importación(es). Vea el registro abajo.",
+    "wk_none_due": "Nada pendiente por ahora.",
+    "wk_log": "Registro de importaciones",
+    "wk_log_empty": "Aún no hay importaciones.",
+    "wk_c_when": "Cuándo",
+    "wk_c_source": "Fuente",
+    "wk_c_how": "Iniciada por",
+    "wk_c_status": "Resultado",
+    "wk_c_rows": "Filas",
+    "wk_c_change": "Cambio",
+    "wk_c_note": "Nota",
+    "wk_how_app": "Al abrir la app",
+    "wk_how_task": "Programación de Windows",
+    "wk_how_manual": "Botón",
+    "wk_ok": "Hecho",
+    "wk_err": "Falló",
+    "wk_task": "Importar también los lunes a las 9:00 aunque Rasdix esté cerrado (Programador de tareas de Windows)",
+    "wk_task_ok": "Hecho.",
+    "wk_task_failed": "Windows rechazó cambiar la programación.",
+    "wk_task_not_windows": "La programación solo existe en Windows.",
+    "wk_task_not_installed": "Instale la app de Windows para usar la programación. Al abrir Rasdix igual se ejecuta una importación atrasada.",
+    "wk_new": "Hay una nueva importación semanal de {source} lista ({rows} filas). Cárguela desde la página Fuentes.",
+    "wk_caught": "La importación semanal se ejecutó al abrir la app: {n}."
+})
+
+ES.update({
+    "act_weekly_on": "activó la importación semanal",
+    "act_weekly_off": "desactivó la importación semanal",
+    "act_weekly_load": "cargó una importación semanal"
+})
+
+ES.update({
+    "fc_season_used": "El ramadán y las dos fiestas forman parte de esta previsión: los datos cubren {n} temporadas y probar la última redujo el error del {plain:.0f}% al {better:.0f}%.",
+    "fc_season_not_better": "Probamos el ramadán y las fiestas con estos datos y no mejoraron la previsión ({plain:.0f}% frente a {better:.0f}%), así que la previsión no las usa.",
+    "fc_season_short": "El ramadán y las fiestas necesitan dos temporadas en los datos para poder probarse; este historial tiene {n}. La previsión usa solo la tendencia.",
+    "fc_season_dates": "Las fechas hégiras se calculan en el dispositivo y pueden variar un día, porque el mes empieza con el avistamiento.",
+})
+
+ES.update({
+    "names_why_price": "mismo precio, y los nombres se parecen",
+    "prv_off_web": "Esta es la versión de prueba en línea: la página se ejecuta en un servidor, así que el archivo que subes se envía allí y se guarda solo para esta sesión. No se escribe nada en disco y nada queda al cerrar la pestaña.",
+    "prv_store_web": "No hay proyecto guardado ni registro en el servidor. La versión de Windows guarda un archivo de proyecto y un registro local en tu equipo, y funciona sin conexión.",
+})
+
+ES.update({
+    "prv_out_web": "En la versión de prueba, el archivo subido se queda en el servidor solo para esta sesión. Las fuentes en línea que añadas (Google Sheets, SQL, Shopify) son de solo lectura, y solo se guarda el nombre del ajuste, nunca la contraseña.",
+})

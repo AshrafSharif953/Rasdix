@@ -18,6 +18,8 @@ import streamlit as st
 from rasdix import icons
 from rasdix import __version__
 from rasdix import anomaly as anom
+from rasdix import imports
+from rasdix import reconcile
 from rasdix import assistant as asst
 from rasdix import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
 from rasdix import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
@@ -295,7 +297,7 @@ def _fx_extras() -> dict:
 def _open_saved(data: dict) -> None:
     """Put a saved project back in the session, settings included."""
     st.session_state["date_order"] = data.get("date_order")
-    set_dataset(data["raw"], data.get("names") or [], data.get("mapping") or None)
+    set_dataset(data["raw"], data.get("names") or [], data.get("mapping") or None, save=False)
     if data.get("clean") is not None:
         st.session_state["clean_frame"] = data["clean"]
         st.session_state["clean_log"] = data.get("clean_log") or []
@@ -305,6 +307,7 @@ def _open_saved(data: dict) -> None:
         if k in ("currencies", "fx_on", "fx_base", "fx_rates", "fx_rates_text", "blank_currency_as") and v is not None:
             st.session_state[k] = v
     st.session_state["_restored"] = True
+    save_now()          # only now, with the saved settings back in the session: an early save loses them
 
 
 def restore_offer() -> None:
@@ -493,7 +496,7 @@ def cached_load(name: str, data: bytes, sheet: str | None):
     return loader.load_bytes(name, data, sheet)
 
 
-def set_dataset(raw: pd.DataFrame, names: list[str], mapping: dict | None = None):
+def set_dataset(raw: pd.DataFrame, names: list[str], mapping: dict | None = None, save: bool = True):
     mapping = mapping or schema.detect_mapping(raw)
     dayfirst = {"dmy": True, "mdy": False}.get(st.session_state.get("date_order"))
     st.session_state.update(raw=raw, mapping=mapping, file_names=names, clean_frame=None, clean_log=[], chat=[])
@@ -510,7 +513,8 @@ def set_dataset(raw: pd.DataFrame, names: list[str], mapping: dict | None = None
     if len(curmap) > 1:                        # several currencies: start on the one most rows use
         st.session_state["currency"] = max(curmap, key=curmap.get)
     st.session_state["_restore_skipped"] = True   # the user has their own file now
-    save_now()
+    if save:                                     # a restore passes save=False and saves after its settings are back
+        save_now()
     log("upload", f"{', '.join(names) or '-'} · {len(raw):,}")
 
 
@@ -820,7 +824,9 @@ def page_privacy():
     if webmode.is_web():
         st.warning(t("web_privacy_line"), icon="⚠️")
     st.write(t("prv_lead"))
-    for key in ("prv_off", "prv_store", "prv_out", "prv_lic"):
+    online = webmode.is_web()
+    for key in ("prv_off_web" if online else "prv_off", "prv_store_web" if online else "prv_store",
+                "prv_out_web" if online else "prv_out", "prv_lic"):
         st.markdown(f'<div class="bl-card" style="margin-bottom:8px">{t(key)}</div>', unsafe_allow_html=True)
     base = "https://github.com/AshrafSharif953/Rasdix/blob/main/docs/legal/"
     ar = lang() == "ar"
@@ -832,6 +838,9 @@ def page_privacy():
 
 
 def page_home():
+    if not webmode.is_web():
+        for _r in imports.unseen():
+            st.info(t("wk_new", source=_r.get("label") or _r.get("path"), rows=f"{_r.get('last_import_rows') or 0:,}"))
     st.markdown(f'<div class="bl-hero"><h1>Rasdix | رصدكس</h1><p style="font-size:1.25rem;font-weight:700;margin-bottom:6px">{t("tagline")}</p>'
                 f'<p>{tw("hero_sub")}</p></div>', unsafe_allow_html=True)
     if frame() is not None:
@@ -1220,6 +1229,7 @@ def page_cleaning():
 
     # 4) what changed, and the cleaned file in both formats
     cur = S("clean_frame") if S("clean_frame") is not None else orig
+    reconcile_panel(expanded=True)
     st.subheader(t("changed_title"))
     st.markdown(t("changed_rows", before=f"{len(orig):,}", after=f"{len(cur):,}"))
     st.caption(t("changed_health", before=h_before, after=cleaning.health_score(cur)[0]))
@@ -1365,11 +1375,58 @@ def template_overview(kind: str, df: pd.DataFrame, raw: pd.DataFrame):
     st.caption(t("tpl_generic_note"))
 
 
+def reconcile_panel(expanded: bool = True):
+    """Totals before cleaning, after cleaning and in the analysis, with every removed row counted under a reason."""
+    orig = S("frame_orig")
+    if orig is None:
+        return
+    cleaned = S("clean_frame")
+    analysed = frame()
+    after = cleaned if cleaned is not None else orig
+    left_out = 0
+    if analysed is not None and not S("fx_on"):
+        left_out = max(len(after) - len(analysed), 0)
+    r = reconcile.build(orig, cleaned, analysed, S("clean_log") or [], currency_left_out=left_out)
+    with st.expander(t("rec_title"), expanded=expanded):
+        st.caption(t("rec_intro"))
+        if not r["cleaned"]:
+            st.caption(t("rec_not_cleaned"))
+
+        def cell(v):
+            return M(v) if v is not None else t("rec_nocost")
+        b, a, n = r["before"], r["after"], r["analysed"]
+        rows = [(t("rec_rows"), f"{b['rows']:,}", f"{a['rows']:,}", f"{n['rows']:,}")]
+        for key in ("revenue", "cost", "net"):
+            rows.append((t("rec_" + key), cell(b[key]), cell(a[key]), cell(n[key])))
+        st.dataframe(pd.DataFrame(rows, columns=[t("rec_what"), t("rec_before"), t("rec_after"), t("rec_analysed")]),
+                     width="stretch", hide_index=True)
+        gone = [(t("rec_r_" + k), f"{c:,}") for k, c in r["removed"]]
+        if left_out:
+            gone.append((t("rec_r_currency"), f"{left_out:,}"))
+        if gone:
+            st.markdown("**" + t("rec_removed") + "**")
+            st.dataframe(pd.DataFrame(gone, columns=[t("rec_reason"), t("rec_n")]), width="stretch", hide_index=True)
+        else:
+            st.caption(t("rec_nothing"))
+        if r["changed"]:
+            st.markdown("**" + t("rec_changed") + "**")
+            st.dataframe(pd.DataFrame([(t("rec_c_" + k), f"{c:,}") for k, c in r["changed"]], columns=[t("rec_reason"), t("rec_n")]),
+                         width="stretch", hide_index=True)
+        if n["cancelled"]:
+            st.caption(t("rec_cancelled", n=f"{n['cancelled']:,}"))
+        removed_total = sum(c for _, c in r["removed"])
+        if r["ok"]:
+            st.success(t("rec_ok", a=f"{b['rows']:,}", b=f"{removed_total + left_out:,}", c=f"{n['rows']:,}"))
+        else:
+            st.error(t("rec_bad"))
+
+
 def page_overview():
     page_title(t("overview_title"), PAGE_ICONS.get("overview_title", "chart"))
     if not need_data():
         return
     currency_notice()
+    reconcile_panel(expanded=True)
     _k, _conf = _kind()
     if _k != "sales" and _conf >= 0.5:
         template_overview(_k, frame(), S("raw"))
@@ -1765,6 +1822,11 @@ def page_insights():
     elif res.warning == "short_history":
         st.caption(t("fc_short"))
     st.caption(t("fc_method"))
+    _note = i18n.season_note(lang(), res.season)
+    if _note:
+        st.caption(_note)
+    if res.season and res.season.get("used"):
+        st.caption(t("fc_season_dates"))
 
 
 def _answer_block(ans: asst.Answer, text: str, key: str):
@@ -2125,6 +2187,27 @@ def page_sources():
                 log("source_remove", rec.get("label") or rec.get("path", ""))
                 sources.remove(rec["id"])
                 st.rerun()
+            w1, w2, w3 = st.columns([4, 4, 2], vertical_alignment="center")
+            on = w1.checkbox(t("wk_on"), value=bool(rec.get("weekly")), key=f"wk_{rec['id']}")
+            if on != bool(rec.get("weekly")):
+                imports.set_weekly(rec["id"], on)
+                log("weekly_on" if on else "weekly_off", rec.get("label") or rec.get("path", ""))
+                st.rerun()
+            if rec.get("last_import"):
+                chg = rec.get("last_import_rows")
+                w2.caption(t("wk_last", when=rec["last_import"], rows=f"{chg or 0:,}", chg="")
+                           + ((" · " + t("wk_next", date=imports.next_due(rec))) if rec.get("weekly") else ""))
+            else:
+                w2.caption(t("wk_never"))
+            if rec.get("last_import_file") and w3.button(t("wk_load"), key=f"wkl_{rec['id']}", width="stretch"):
+                got = imports.load_copy(rec)
+                if got is None:
+                    st.session_state["_src_error"] = "read_error"
+                else:
+                    set_dataset(got, [rec.get("label") or Path(rec["path"]).name], None)
+                    st.session_state["_src_loaded"] = f"{len(got):,}"
+                    log("weekly_load", f"{rec.get('label') or rec.get('path')} · {len(got):,}")
+                    st.rerun()
     else:
         st.caption(t("src_none_loaded") if S("raw") is not None else t("src_none"))
     if S("_src_loaded"):
@@ -2133,6 +2216,34 @@ def page_sources():
     if S("_src_error"):
         st.error(t("src_err_" + S("_src_error")))
         st.session_state["_src_error"] = None
+    if rows:
+        st.subheader(t("wk_title"))
+        st.caption(t("wk_intro"))
+        _tk = st.checkbox(t("wk_task"), value=imports.task_enabled(), key="wk_task_box")
+        if _tk != imports.task_enabled() and st.session_state.get("_wk_task_last") != _tk:
+            st.session_state["_wk_task_last"] = _tk
+            _res = imports.set_task(_tk)
+            (st.success if _res == "ok" else st.warning)(t("wk_task_ok" if _res == "ok" else "wk_task_" + _res))
+        if st.button(t("wk_now"), key="wk_now"):
+            _ran = imports.run_due(trigger="manual")
+            if _ran:
+                st.success(t("wk_ran", n=len(_ran)))
+            else:
+                st.info(t("wk_none_due"))
+        _lg = imports.read_log(20)
+        st.markdown("**" + t("wk_log") + "**")
+        if _lg:
+            def _note(n):
+                return t("src_err_" + n) if n and ("src_err_" + n) in i18n.STRINGS.get(lang(), {}) else (n or "")
+            st.dataframe(pd.DataFrame([{t("wk_c_when"): e.get("when"), t("wk_c_source"): e.get("source"),
+                                        t("wk_c_how"): t("wk_how_" + str(e.get("trigger", "manual"))) if ("wk_how_" + str(e.get("trigger"))) in i18n.STRINGS.get(lang(), {}) else e.get("trigger"),
+                                        t("wk_c_status"): t("wk_ok") if e.get("status") == "ok" else t("wk_err"),
+                                        t("wk_c_rows"): f"{e['rows']:,}" if isinstance(e.get("rows"), int) else "-",
+                                        t("wk_c_change"): f"{e['change']:+,}" if isinstance(e.get("change"), int) else "-",
+                                        t("wk_c_note"): _note(e.get("note"))} for e in _lg]),
+                         width="stretch", hide_index=True)
+        else:
+            st.caption(t("wk_log_empty"))
     st.subheader(t("src_add"))
     kind = st.selectbox(t("src_kind"), list(sources.KINDS), format_func=lambda k: t("src_kind_" + k))
     st.caption(t("src_need_" + kind))
@@ -2499,6 +2610,14 @@ def _pick(g):
 
 def main():
     init_state()
+    if not webmode.is_web() and not S("_wk_checked"):
+        st.session_state["_wk_checked"] = True          # once per session: an import that came due while the app was closed
+        try:
+            _late = imports.run_due(trigger="app")
+        except Exception:
+            _late = []
+        if _late:
+            st.toast(t("wk_caught", n=len(_late)))
     st.session_state["_cur_notice_shown"] = False   # one currency notice per run, whatever tabs render
     st.session_state["_blank_cur_shown"] = False
     if not webmode.is_web() and not current_user() and accounts.has_users():

@@ -1565,6 +1565,11 @@ def render_answer(lang: str, ans, currency: str = "") -> str:
             s += "\n\n" + tr(lang, "fc_accuracy", mape=p["mape"])
         if p.get("warning") == "low_accuracy":
             s += "\n\n" + tr(lang, "fc_low_accuracy")
+        note = season_note(lang, p.get("season"))
+        if note:
+            s += "\n\n" + note
+            if p["season"].get("used"):
+                s += "\n\n" + tr(lang, "fc_season_dates")
         return s
     if k == "no_anomalies":
         return tr(lang, "ans_no_anom")
@@ -1605,7 +1610,7 @@ EN.update({
     "names_sug_pick": "Pairs to merge",
     "names_sug_apply": "Merge the ticked pairs",
     "names_why_close": "near-identical spelling",
-    "names_why_money": "same price and cost",
+    "names_why_money": "same price and cost, and the names look alike",
     "names_none": "Nothing to merge.",
     "names_step": "Name merge",
     "rep_excluded": "{n} row(s) in another currency ({detail}) are not in these numbers. Convert them on the Data Cleaning page to include them.",
@@ -1642,7 +1647,7 @@ AR.update({
     "names_sug_pick": "أزواج للدمج",
     "names_sug_apply": "دمج الأزواج المعلّمة",
     "names_why_close": "الكتابة قريبة جدًا",
-    "names_why_money": "نفس السعر والتكلفة",
+    "names_why_money": "نفس السعر والتكلفة، والأسماء متشابهة",
     "names_none": "مفيش حاجة تتوحد.",
     "names_step": "توحيد الأسماء",
     "rep_excluded": "{n} صف بعملات تانية ({detail}) مش داخلين في الأرقام دي. حوّلهم من صفحة تنضيف البيانات لو عايزهم يتحسبوا.",
@@ -1666,4 +1671,196 @@ EN.update({
 
 AR.update({
     "cmp_revenue": "الإيرادات"
+})
+
+EN.update({
+    "rec_title": "Reconciliation: before and after cleaning",
+    "rec_intro": "Every row that leaves the numbers is counted here, with its reason, before the analysis runs.",
+    "rec_what": "Measure",
+    "rec_before": "Before cleaning",
+    "rec_after": "After cleaning",
+    "rec_analysed": "In the analysis",
+    "rec_rows": "Rows",
+    "rec_revenue": "Revenue",
+    "rec_cost": "Cost",
+    "rec_net": "Net (profit)",
+    "rec_removed": "Rows removed, by reason",
+    "rec_reason": "Reason",
+    "rec_n": "Rows",
+    "rec_r_dups": "Exact duplicate rows",
+    "rec_r_dates": "No usable date",
+    "rec_r_revenue": "No revenue",
+    "rec_r_other": "Other cleaning choices (for example dropped outliers or negatives)",
+    "rec_r_currency": "In another currency, left out of the numbers",
+    "rec_cancelled": "{n} cancelled rows stay in the row count but are not in revenue, cost or net.",
+    "rec_changed": "Changed but kept (not removed)",
+    "rec_c_negatives": "Negative values corrected",
+    "rec_c_names": "Names unified",
+    "rec_c_trim": "Cells trimmed",
+    "rec_nothing": "Nothing was removed: the numbers before and after are the same rows.",
+    "rec_ok": "The rows add up: {a} before, {b} removed, {c} after.",
+    "rec_bad": "The rows do not add up. Do not rely on these numbers until this is checked.",
+    "rec_not_cleaned": "No cleaning was applied yet. These are the file's own totals.",
+    "rec_nocost": "No cost in this file"
+})
+
+AR.update({
+    "rec_title": "التسوية: قبل التنضيف وبعده",
+    "rec_intro": "أي صف بيخرج من الأرقام بيتعدّ هنا ومعاه السبب، قبل ما التحليل يشتغل.",
+    "rec_what": "البند",
+    "rec_before": "قبل التنضيف",
+    "rec_after": "بعد التنضيف",
+    "rec_analysed": "داخل في التحليل",
+    "rec_rows": "الصفوف",
+    "rec_revenue": "الإيراد",
+    "rec_cost": "التكلفة",
+    "rec_net": "الصافي (الربح)",
+    "rec_removed": "الصفوف اللي اتشالت، حسب السبب",
+    "rec_reason": "السبب",
+    "rec_n": "الصفوف",
+    "rec_r_dups": "صفوف مكررة بالظبط",
+    "rec_r_dates": "من غير تاريخ يتقري",
+    "rec_r_revenue": "من غير إيراد",
+    "rec_r_other": "اختيارات تنضيف تانية (زي قيم متطرفة أو سالبة اتشالت)",
+    "rec_r_currency": "بعملة تانية، مستبعدة من الأرقام",
+    "rec_cancelled": "{n} صف ملغي فاضل في عدد الصفوف بس مش داخل في الإيراد ولا التكلفة ولا الصافي.",
+    "rec_changed": "اتغيّر بس فضل موجود (ما اتشالش)",
+    "rec_c_negatives": "قيم سالبة اتصلّحت",
+    "rec_c_names": "أسماء اتوحّدت",
+    "rec_c_trim": "خلايا اتنضفت من المسافات",
+    "rec_nothing": "ما اتشالش أي صف: الأرقام قبل وبعد هي نفس الصفوف.",
+    "rec_ok": "الصفوف مظبوطة: {a} قبل، {b} اتشالوا، {c} بعد.",
+    "rec_bad": "الصفوف مش مظبوطة. متعتمدش على الأرقام دي قبل ما نراجع.",
+    "rec_not_cleaned": "لسه ما اتعملش تنضيف. دي إجماليات الملف زي ما هو.",
+    "rec_nocost": "مفيش تكلفة في الملف ده"
+})
+
+EN.update({
+    "wk_title": "Weekly import",
+    "wk_intro": "Turn a source on and Rasdix re-reads it once a week, keeps a dated copy, and writes one line in the log. It never replaces the data you are working on: you load the new copy yourself.",
+    "wk_on": "Import every week",
+    "wk_last": "Last import: {when} · {rows} rows{chg}",
+    "wk_next": "Next: {date}",
+    "wk_never": "Not imported yet",
+    "wk_load": "Load the latest import",
+    "wk_loaded": "Loaded the latest import ({rows} rows).",
+    "wk_nocopy": "There is no saved copy yet.",
+    "wk_now": "Run the imports that are due now",
+    "wk_ran": "{n} import(s) ran. See the log below.",
+    "wk_none_due": "Nothing is due yet.",
+    "wk_log": "Import log",
+    "wk_log_empty": "No imports yet.",
+    "wk_c_when": "When",
+    "wk_c_source": "Source",
+    "wk_c_how": "Started by",
+    "wk_c_status": "Result",
+    "wk_c_rows": "Rows",
+    "wk_c_change": "Change",
+    "wk_c_note": "Note",
+    "wk_how_app": "Opening the app",
+    "wk_how_task": "Windows schedule",
+    "wk_how_manual": "Button",
+    "wk_ok": "Done",
+    "wk_err": "Failed",
+    "wk_task": "Also import on Mondays at 9:00 even if Rasdix is closed (Windows Task Scheduler)",
+    "wk_task_ok": "Done.",
+    "wk_task_failed": "Windows refused to change the schedule.",
+    "wk_task_not_windows": "The schedule is only available on Windows.",
+    "wk_task_not_installed": "Install the Windows app to use the schedule. Opening Rasdix still runs a late import.",
+    "wk_new": "A new weekly import from {source} is ready ({rows} rows). Load it from the Sources page.",
+    "wk_caught": "Weekly import ran when the app opened: {n}."
+})
+
+AR.update({
+    "wk_title": "الاستيراد الأسبوعي",
+    "wk_intro": "شغّل المصدر ورصدكس هيقراه تاني مرة كل أسبوع، ويحتفظ بنسخة مؤرخة، ويكتب سطر في السجل. مش بيبدّل الداتا اللي شغال عليها أبدًا: إنت اللي بتحمّل النسخة الجديدة.",
+    "wk_on": "استورد كل أسبوع",
+    "wk_last": "آخر استيراد: {when} · {rows} صف{chg}",
+    "wk_next": "الجاي: {date}",
+    "wk_never": "لسه ما اتستوردش",
+    "wk_load": "حمّل آخر استيراد",
+    "wk_loaded": "اتحمّل آخر استيراد ({rows} صف).",
+    "wk_nocopy": "مفيش نسخة محفوظة لسه.",
+    "wk_now": "شغّل الاستيراد المستحق دلوقتي",
+    "wk_ran": "اشتغل {n} استيراد. شوف السجل تحت.",
+    "wk_none_due": "مفيش استيراد مستحق لسه.",
+    "wk_log": "سجل الاستيراد",
+    "wk_log_empty": "مفيش استيراد لسه.",
+    "wk_c_when": "امتى",
+    "wk_c_source": "المصدر",
+    "wk_c_how": "بدأه إزاي",
+    "wk_c_status": "النتيجة",
+    "wk_c_rows": "الصفوف",
+    "wk_c_change": "الفرق",
+    "wk_c_note": "ملاحظة",
+    "wk_how_app": "فتح البرنامج",
+    "wk_how_task": "جدولة ويندوز",
+    "wk_how_manual": "زرار",
+    "wk_ok": "تمام",
+    "wk_err": "فشل",
+    "wk_task": "استورد كمان كل اتنين الساعة 9 الصبح حتى لو رصدكس مقفول (جدولة مهام ويندوز)",
+    "wk_task_ok": "تم.",
+    "wk_task_failed": "ويندوز رفض تغيير الجدولة.",
+    "wk_task_not_windows": "الجدولة متاحة على ويندوز بس.",
+    "wk_task_not_installed": "نزّل نسخة ويندوز عشان الجدولة تشتغل. وفتح رصدكس بيشغّل الاستيراد المتأخر برضه.",
+    "wk_new": "فيه استيراد أسبوعي جديد من {source} جاهز ({rows} صف). حمّله من صفحة المصادر.",
+    "wk_caught": "الاستيراد الأسبوعي اشتغل لما البرنامج اتفتح: {n}."
+})
+
+EN.update({
+    "act_weekly_on": "turned on weekly import",
+    "act_weekly_off": "turned off weekly import",
+    "act_weekly_load": "loaded a weekly import"
+})
+
+AR.update({
+    "act_weekly_on": "شغّل الاستيراد الأسبوعي",
+    "act_weekly_off": "وقّف الاستيراد الأسبوعي",
+    "act_weekly_load": "حمّل استيراد أسبوعي"
+})
+
+EN.update({
+    "fc_season_used": "Ramadan and the Eid holidays are part of this forecast: the data holds {n} seasons, and testing the last one cut the error from {plain:.0f}% to {better:.0f}%.",
+    "fc_season_not_better": "Ramadan and the Eid holidays were tested on this data and did not improve the forecast ({plain:.0f}% against {better:.0f}%), so the forecast leaves them out.",
+    "fc_season_short": "Ramadan and the Eid holidays need two seasons in the data before they can be tested; this history has {n}. The forecast uses the trend only.",
+    "fc_season_dates": "Hijri dates are calculated on the device and can be a day off, because the month starts with the sighting.",
+})
+
+AR.update({
+    "fc_season_used": "رمضان والعيد داخل التوقع: البيانات فيها {n} مواسم، واختبار آخر موسم قلّل الخطأ من {plain:.0f}% لـ{better:.0f}%.",
+    "fc_season_not_better": "جرّبنا رمضان والعيد على البيانات دي وما حسّنوش التوقع ({plain:.0f}% مقابل {better:.0f}%)، فالتوقع مش بيستخدمهم.",
+    "fc_season_short": "رمضان والعيد محتاجين موسمين في البيانات عشان يتقاسوا، والتواريخ دي فيها {n}. التوقع بيستخدم الاتجاه بس.",
+    "fc_season_dates": "تواريخ هجرية محسوبة على الجهاز وممكن تفرق يوم، لأن الشهر بيبدأ بالرؤية.",
+})
+
+
+def season_note(lang: str, season: dict | None) -> str:
+    """One honest sentence about Ramadan/Eid in the forecast, or "" when there is nothing to say."""
+    if not season:
+        return ""
+    n = season.get("seasons", 0)
+    if season.get("used"):
+        return tr(lang, "fc_season_used", n=n, plain=season.get("mape_plain") or 0.0, better=season.get("mape_season") or 0.0)
+    if season.get("reason") == "not_enough_history":
+        return tr(lang, "fc_season_short", n=n)
+    return tr(lang, "fc_season_not_better", plain=season.get("mape_plain") or 0.0, better=season.get("mape_season") or 0.0)
+
+EN.update({
+    "names_why_price": "same price, and the names look alike",
+    "prv_off_web": "This is the online trial: the page runs on a server, so a file you upload is sent to it and kept for this session only. Nothing is written to a disk, and nothing is kept once you close the tab.",
+    "prv_store_web": "There is no saved project and no log on the server. The Windows version saves a project file and a local log on your own machine, and works offline.",
+})
+
+AR.update({
+    "names_why_price": "نفس السعر، والأسماء متشابهة",
+    "prv_off_web": "دي النسخة الأونلاين للتجربة: الصفحة شغالة على سيرفر، فأي ملف ترفعه بيتبعت له وبيتخزن للجلسة دي بس. مفيش أي حاجة بتتكتب على قرص، ومفيش حاجة بتفضل بعد ما تقفل التاب.",
+    "prv_store_web": "مفيش ملف مشروع محفوظ ومفيش سجل على السيرفر. نسخة الويندوز بتحفظ ملف المشروع وسجل محلي على جهازك، وبتشتغل أوفلاين.",
+})
+
+EN.update({
+    "prv_out_web": "On the trial the uploaded file stays on the server for this session only. The online sources you add (Google Sheets, SQL, Shopify) are read-only, and only the name of the setting is stored, never the password.",
+})
+
+AR.update({
+    "prv_out_web": "في النسخة التجريبية الملف المرفوع بيفضل على السيرفر للجلسة دي بس. المصادر الأونلاين اللي بتضيفها (Google Sheets أو SQL أو Shopify) للقراءة فقط، وبنحفظ اسم الإعداد بس، مش الباسورد.",
 })

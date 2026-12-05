@@ -9,6 +9,8 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from . import seasons
+
 
 @dataclass
 class ForecastResult:
@@ -19,9 +21,10 @@ class ForecastResult:
     method: str
     trend_pct: float           # slope as % of mean level per period
     warning: str | None = None
+    season: dict | None = None  # Ramadan/Eid: used, why, and the two backtest errors
 
 
-def _design(idx: pd.DatetimeIndex, t0: int, freq: str, k: int) -> np.ndarray:
+def _design(idx: pd.DatetimeIndex, t0: int, freq: str, k: int, extra: pd.DataFrame | None = None) -> np.ndarray:
     n = len(idx)
     t = np.arange(t0, t0 + n, dtype=float)
     cols = [np.ones(n), t]
@@ -35,11 +38,30 @@ def _design(idx: pd.DatetimeIndex, t0: int, freq: str, k: int) -> np.ndarray:
         mon = idx.month.values
         for m in range(2, 13):
             cols.append((mon == m).astype(float))
+    if extra is not None and len(extra.columns):
+        cols.extend([extra[c].to_numpy(dtype=float) for c in extra.columns])
     return np.column_stack(cols)
 
 
-def _fit_predict(y: pd.Series, horizon: int, freq: str):
-    X = _design(y.index, 0, freq, len(y))
+def _season_columns(idx: pd.DatetimeIndex, freq: str, keep: list[str] | None = None) -> pd.DataFrame:
+    """Ramadan / pre-Eid / Eid share per period.
+
+    Without `keep`, only the columns that actually vary are returned. With `keep`, exactly those columns
+    come back, zero-filled where the period has no such season, so the future design matches the history."""
+    f = seasons.period_flags(idx, freq)
+    if keep is not None:
+        return f.reindex(columns=keep, fill_value=0.0)
+    return f[[c for c in f.columns if len(f) and float(f[c].std(ddof=0)) > 1e-9]]
+
+
+def _mape(actual: np.ndarray, pred: np.ndarray) -> float | None:
+    d = np.where(actual != 0, np.abs(actual - pred) / np.abs(actual), np.nan)
+    return float(np.nanmean(d) * 100) if np.isfinite(d).any() else None
+
+
+def _fit_predict(y: pd.Series, horizon: int, freq: str, extra: pd.DataFrame | None = None,
+                 extra_future: pd.DataFrame | None = None):
+    X = _design(y.index, 0, freq, len(y), extra)
     # recent periods count more: a straight line over a long history misses level shifts and slow cycles
     n = len(y)
     half_life = {"D": 56, "W": 12, "MS": 9}.get(freq, 12)
@@ -54,12 +76,45 @@ def _fit_predict(y: pd.Series, horizon: int, freq: str):
     step = {"D": pd.Timedelta(days=1), "W": pd.Timedelta(weeks=1)}.get(freq)
     fidx = (pd.date_range(y.index[-1] + step, periods=horizon, freq=freq) if step is not None
             else pd.date_range(y.index[-1] + pd.offsets.MonthBegin(1), periods=horizon, freq="MS"))
-    Xf = _design(fidx, len(y), freq, len(y))
+    Xf = _design(fidx, len(y), freq, len(y), extra_future)
     pred = np.clip(Xf @ beta, 0, None)
     # the band widens with distance from the data
     widen = np.sqrt(1 + (np.arange(1, horizon + 1) / max(len(y), 1)))
     band = 1.96 * sigma * widen
     return fidx, pred, np.clip(pred - band, 0, None), pred + band, beta
+
+
+def _season_check(s: pd.Series, freq: str, min_pts: int) -> dict:
+    """Does Ramadan/Eid improve the forecast? Train before the most recent Ramadan, predict that window,
+    and compare with the plain model. Two Ramadans are needed: one to learn the effect, one to test it."""
+    hist = seasons.in_history(s.index[0], s.index[-1])
+    out = {"used": False, "reason": "not_enough_history", "mape_plain": None, "mape_season": None, "seasons": len(hist)}
+    if len(hist) < 2:
+        return out
+    o = hist[-1]
+    w0 = pd.Timestamp(o["ramadan"][0]) - pd.Timedelta(days=14)
+    w1 = pd.Timestamp(o["fitr"][1]) + pd.Timedelta(days=7)
+    test = (s.index >= w0) & (s.index <= w1)
+    if int(test.sum()) < 2:
+        out["reason"] = "window_not_in_data"
+        return out
+    tr, te = s[~test], s[test]
+    if len(tr) < min_pts or len(seasons.in_history(tr.index[0], tr.index[-1])) < 1:
+        out["reason"] = "not_enough_history"
+        return out
+    _, p_plain, *_ = _fit_predict(tr, len(te), freq)
+    ex_tr = _season_columns(tr.index, freq)
+    ex_te = _season_columns(te.index, freq, list(ex_tr.columns))
+    _, p_season, *_ = _fit_predict(tr, len(te), freq, ex_tr, ex_te)
+    mp, ms = _mape(te.to_numpy(), p_plain), _mape(te.to_numpy(), p_season)
+    out.update(mape_plain=mp, mape_season=ms)
+    if mp is None or ms is None:
+        out["reason"] = "no_error"
+    elif ms < mp * 0.90:  # needs a clear win, not a coin flip between two fits
+        out.update(used=True, reason="used")
+    else:
+        out["reason"] = "not_better"
+    return out
 
 
 def forecast_revenue(df: pd.DataFrame, horizon: int | None = None, freq: str | None = None) -> ForecastResult | None:
@@ -81,7 +136,15 @@ def forecast_revenue(df: pd.DataFrame, horizon: int | None = None, freq: str | N
                               pd.DataFrame(columns=["period", "forecast", "lower", "upper"]), freq, None, "none", float("nan"),
                               "not_enough_history")
     horizon = horizon or {"D": 30, "W": 8, "MS": 3}[freq]
-    fidx, pred, lo, hi, beta = _fit_predict(s, horizon, freq)
+    season = _season_check(s, freq, min_pts)
+    ex_hist = ex_fut = None
+    if season["used"]:
+        ex_hist = _season_columns(s.index, freq)
+        step = {"D": pd.Timedelta(days=1), "W": pd.Timedelta(weeks=1)}.get(freq)
+        fut_idx = (pd.date_range(s.index[-1] + step, periods=horizon, freq=freq) if step is not None
+                   else pd.date_range(s.index[-1] + pd.offsets.MonthBegin(1), periods=horizon, freq="MS"))
+        ex_fut = _season_columns(fut_idx, freq, list(ex_hist.columns))
+    fidx, pred, lo, hi, beta = _fit_predict(s, horizon, freq, ex_hist, ex_fut)
     # backtest: hold out the last 20 percent (at least one horizon of up to 8 periods)
     hold = max(min(horizon, len(s) // 5), 3)
     mape = None
@@ -100,4 +163,5 @@ def forecast_revenue(df: pd.DataFrame, horizon: int | None = None, freq: str | N
         warning = "low_accuracy"
     elif len(s) < min_pts * 1.5:
         warning = "short_history"
-    return ForecastResult(hist, fc, freq, mape, "trend+seasonality", trend, warning)
+    method = "trend+seasonality+ramadan" if season["used"] else "trend+seasonality"
+    return ForecastResult(hist, fc, freq, mape, method, trend, warning, season)

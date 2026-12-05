@@ -111,13 +111,27 @@ def apply_aliases(df: pd.DataFrame, column: str, aliases: dict[str, str]) -> tup
     return d, n
 
 
+def _tokens(value: str) -> set[str]:
+    return {w for w in re.split(r"[^0-9a-z\u0600-\u06ff]+", norm(value)) if w}
+
+
+def _related(a: str, b: str) -> bool:
+    """Do two names share something, so a shared price is worth mentioning?"""
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return False
+    if na in nb or nb in na or (_tokens(a) & _tokens(b)):
+        return True
+    return difflib.SequenceMatcher(None, na, nb).ratio() >= 0.55
+
+
 def suggest(df: pd.DataFrame, column: str = "product", limit: int = 10) -> list[dict]:
     """Pairs that look like one product under two names, for the user to confirm.
 
     Two signals only, both of them evidence from the file:
       close  - the two spellings are nearly the same after normalisation (a typo, an extra word);
-      money  - same price and same cost in the same category under two names, which in a retail file is
-               usually the same item entered twice.
+      money  - same price (and same cost when the file has one) in the same category, under two names that
+               also look related, which in a retail file is usually the same item entered twice.
     Nothing is merged here. Each suggestion is a question with the reason attached.
     """
     if column not in df:
@@ -146,16 +160,23 @@ def suggest(df: pd.DataFrame, column: str = "product", limit: int = 10) -> list[
             if difflib.SequenceMatcher(None, na, nb_).ratio() >= 0.86:
                 add(a, b, "close")
 
-    money_cols = [c for c in ("price", "cost") if c in d]
-    if len(money_cols) == 2:
-        g = d[[column, "price", "cost"]].copy()
-        g["_p"] = g["price"].round(2)
-        g["_c"] = g["cost"].round(2)
-        for _key, part in g.groupby(["_p", "_c"]):
+    # A shared price on its own proves nothing: in a retail file dozens of items cost the same. It is only
+    # worth suggesting together with a name that already looks related, so the pair is never noise.
+    if "price" in d:
+        money = d[[column, "price"] + [c for c in ("cost", "category") if c in d]].copy()
+        money["_p"] = money["price"].round(2)
+        money["_c"] = money["cost"].round(2) if "cost" in d else 0.0
+        group_keys = ["_p", "_c"] + (["category"] if "category" in d else [])
+        why = "money" if "cost" in d else "price"
+        for _key, part in money.groupby(group_keys, dropna=False):
             names_here = list(dict.fromkeys(part[column].astype(str)))
             if 2 <= len(names_here) <= 4:
+                # exactly two names on the same price and cost is evidence by itself; a third name on the
+                # same numbers means the numbers identify nothing, so the names have to look related too
+                certain = len(names_here) == 2 and "cost" in d
                 for i, a in enumerate(names_here):
                     for b in names_here[i + 1:]:
-                        add(a, b, "money")
+                        if certain or _related(a, b):
+                            add(a, b, why)
     out.sort(key=lambda r: (r["why"] != "close", -counts.get(r["a"], 0)))
     return out[:limit]

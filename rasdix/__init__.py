@@ -1,2 +1,2 @@
 """Rasdix (رصدكس) - See Your Business Clearly."""
-__version__ = "0.63.4"
+__version__ = "0.64.0"

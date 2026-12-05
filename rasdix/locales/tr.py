@@ -924,3 +924,93 @@ TR.update({
 TR.update({
     "cmp_revenue": "Ciro"
 })
+
+TR.update({
+    "rec_title": "Mutabakat: temizlikten önce ve sonra",
+    "rec_intro": "Rakamlardan çıkan her satır, analizden önce nedeniyle birlikte burada sayılır.",
+    "rec_what": "Ölçü",
+    "rec_before": "Temizlikten önce",
+    "rec_after": "Temizlikten sonra",
+    "rec_analysed": "Analizde",
+    "rec_rows": "Satır",
+    "rec_revenue": "Ciro",
+    "rec_cost": "Maliyet",
+    "rec_net": "Net (kâr)",
+    "rec_removed": "Çıkarılan satırlar, nedene göre",
+    "rec_reason": "Neden",
+    "rec_n": "Satır",
+    "rec_r_dups": "Birebir tekrar eden satırlar",
+    "rec_r_dates": "Kullanılabilir tarih yok",
+    "rec_r_revenue": "Ciro yok",
+    "rec_r_other": "Diğer temizlik seçimleri (örneğin çıkarılan uç veya negatif değerler)",
+    "rec_r_currency": "Başka para biriminde, rakamların dışında",
+    "rec_cancelled": "{n} iptal satırı satır sayısında kalır ama ciro, maliyet ve netin içinde değildir.",
+    "rec_changed": "Değişti ama duruyor (çıkarılmadı)",
+    "rec_c_negatives": "Düzeltilen negatif değerler",
+    "rec_c_names": "Birleştirilen adlar",
+    "rec_c_trim": "Boşlukları silinen hücreler",
+    "rec_nothing": "Hiç satır çıkarılmadı: önce ve sonra aynı satırlardır.",
+    "rec_ok": "Satırlar tutuyor: {a} önce, {b} çıkarıldı, {c} sonra.",
+    "rec_bad": "Satırlar tutmuyor. Kontrol edilene kadar bu rakamlara güvenmeyin.",
+    "rec_not_cleaned": "Henüz temizlik uygulanmadı. Bunlar dosyanın kendi toplamları.",
+    "rec_nocost": "Bu dosyada maliyet yok"
+})
+
+TR.update({
+    "wk_title": "Haftalık içe aktarma",
+    "wk_intro": "Bir kaynağı açın, Rasdix haftada bir yeniden okur, tarihli bir kopya saklar ve günlüğe bir satır yazar. Üzerinde çalıştığınız verinin yerine asla geçmez: yeni kopyayı siz yüklersiniz.",
+    "wk_on": "Her hafta içe aktar",
+    "wk_last": "Son içe aktarma: {when} · {rows} satır{chg}",
+    "wk_next": "Sonraki: {date}",
+    "wk_never": "Henüz içe aktarılmadı",
+    "wk_load": "Son içe aktarmayı yükle",
+    "wk_loaded": "Son içe aktarma yüklendi ({rows} satır).",
+    "wk_nocopy": "Henüz kayıtlı kopya yok.",
+    "wk_now": "Zamanı gelen içe aktarmaları şimdi çalıştır",
+    "wk_ran": "{n} içe aktarma çalıştı. Aşağıdaki günlüğe bakın.",
+    "wk_none_due": "Şimdilik zamanı gelen yok.",
+    "wk_log": "İçe aktarma günlüğü",
+    "wk_log_empty": "Henüz içe aktarma yok.",
+    "wk_c_when": "Ne zaman",
+    "wk_c_source": "Kaynak",
+    "wk_c_how": "Başlatan",
+    "wk_c_status": "Sonuç",
+    "wk_c_rows": "Satır",
+    "wk_c_change": "Fark",
+    "wk_c_note": "Not",
+    "wk_how_app": "Uygulamanın açılması",
+    "wk_how_task": "Windows zamanlaması",
+    "wk_how_manual": "Düğme",
+    "wk_ok": "Tamam",
+    "wk_err": "Başarısız",
+    "wk_task": "Rasdix kapalıyken bile Pazartesi 9:00'da da içe aktar (Windows Görev Zamanlayıcı)",
+    "wk_task_ok": "Tamam.",
+    "wk_task_failed": "Windows zamanlamayı değiştirmeyi reddetti.",
+    "wk_task_not_windows": "Zamanlama yalnızca Windows'ta vardır.",
+    "wk_task_not_installed": "Zamanlamayı kullanmak için Windows uygulamasını kurun. Rasdix'i açmak yine de geciken içe aktarmayı çalıştırır.",
+    "wk_new": "{source} kaynağından yeni bir haftalık içe aktarma hazır ({rows} satır). Kaynaklar sayfasından yükleyin.",
+    "wk_caught": "Haftalık içe aktarma uygulama açılırken çalıştı: {n}."
+})
+
+TR.update({
+    "act_weekly_on": "haftalık içe aktarmayı açtı",
+    "act_weekly_off": "haftalık içe aktarmayı kapattı",
+    "act_weekly_load": "haftalık içe aktarmayı yükledi"
+})
+
+TR.update({
+    "fc_season_used": "Ramazan ve iki bayram bu tahminin içinde: veriler {n} sezon içeriyor ve son sezonu test etmek hatayı %{plain:.0f} seviyesinden %{better:.0f} seviyesine indirdi.",
+    "fc_season_not_better": "Ramazan ve bayramlar bu veride denendi ama tahmini iyileştirmedi (%{plain:.0f} - %{better:.0f}), bu yüzden tahmin bunları kullanmıyor.",
+    "fc_season_short": "Ramazan ve bayramların test edilmesi için veride iki sezon gerekir; bu geçmişte {n} var. Tahmin yalnızca eğilimi kullanıyor.",
+    "fc_season_dates": "Hicri tarihler cihazda hesaplanır ve bir gün oynayabilir, çünkü ay gözlemle başlar.",
+})
+
+TR.update({
+    "names_why_price": "aynı fiyat, adlar da benziyor",
+    "prv_off_web": "Bu çevrimiçi deneme sürümü: sayfa bir sunucuda çalışıyor, yüklediğiniz dosya oraya gönderilir ve yalnızca bu oturum için tutulur. Diske hiçbir şey yazılmaz ve sekmeyi kapattığınızda hiçbir şey kalmaz.",
+    "prv_store_web": "Sunucuda kayıtlı proje ve günlük yok. Windows sürümü proje dosyasını ve yerel günlüğü kendi makinenizde saklar ve çevrimdışı çalışır.",
+})
+
+TR.update({
+    "prv_out_web": "Deneme sürümünde yüklenen dosya sunucuda yalnızca bu oturum için kalır. Eklediğiniz çevrimiçi kaynaklar (Google Sheets, SQL, Shopify) salt okunurdur ve yalnızca ayarın adı saklanır, parola asla.",
+})

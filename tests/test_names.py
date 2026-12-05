@@ -108,3 +108,40 @@ def test_every_key_used_by_the_compare_page_exists():
     for key in ("cmp_revenue", "cmp_same_cust", "cmp_lost", "cmp_new", "cmp_lead", "cmp_week_title", "cmp_cust_title", "cmp_prod_title"):
         assert key in i18n.EN, key
         assert i18n.tr("ar", key) != key, key
+
+
+def _frame(rows, cols):
+    return pd.DataFrame(rows, columns=cols)
+
+
+def test_a_shared_price_alone_never_suggests_a_pair():
+    df = _frame([("تي شيرت قطن", 100.0, 60.0), ("كوب", 100.0, 60.0), ("طبق", 100.0, 60.0)],
+                ["product", "price", "cost"])
+    assert names.suggest(df, "product") == []
+
+
+def test_price_and_cost_with_a_related_name_is_suggested():
+    df = _frame([("شامبو هيربال", 100.0, 60.0, "عناية"), ("شامبو هيربال 400 مل", 100.0, 60.0, "عناية")],
+                ["product", "price", "cost", "category"])
+    sug = names.suggest(df, "product")
+    assert [(s["why"]) for s in sug] == ["money"], sug
+
+
+def test_a_file_without_a_cost_column_still_gets_price_suggestions():
+    df = _frame([("شامبو هيربال", 100.0), ("شامبو هيربال 400 مل", 100.0)], ["product", "price"])
+    sug = names.suggest(df, "product")
+    assert [s["why"] for s in sug] == ["price"], sug
+
+
+def test_a_different_category_keeps_two_names_apart():
+    df = _frame([("شامبو هيربال", 100.0, 60.0, "عناية"), ("شامبو هيربال 400 مل", 100.0, 60.0, "منظفات")],
+                ["product", "price", "cost", "category"])
+    assert names.suggest(df, "product") == []
+
+
+def test_a_crowded_price_group_only_suggests_names_that_look_alike():
+    df = _frame([("شامبو هيربال", 100.0, 60.0, "عناية"), ("شامبو هيربال 400 مل", 100.0, 60.0, "عناية"),
+                 ("كوب", 100.0, 60.0, "عناية"), ("طبق", 100.0, 60.0, "عناية")],
+                ["product", "price", "cost", "category"])
+    sug = names.suggest(df, "product")
+    assert [(s["a"], s["b"], s["why"]) for s in sug] == [("شامبو هيربال", "شامبو هيربال 400 مل", "money")], sug

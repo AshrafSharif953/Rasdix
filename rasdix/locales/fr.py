@@ -919,3 +919,93 @@ FR.update({
 FR.update({
     "cmp_revenue": "Chiffre d'affaires"
 })
+
+FR.update({
+    "rec_title": "Rapprochement : avant et après nettoyage",
+    "rec_intro": "Chaque ligne qui quitte les chiffres est comptée ici, avec sa raison, avant l'analyse.",
+    "rec_what": "Mesure",
+    "rec_before": "Avant nettoyage",
+    "rec_after": "Après nettoyage",
+    "rec_analysed": "Dans l'analyse",
+    "rec_rows": "Lignes",
+    "rec_revenue": "Chiffre d'affaires",
+    "rec_cost": "Coût",
+    "rec_net": "Net (bénéfice)",
+    "rec_removed": "Lignes retirées, par raison",
+    "rec_reason": "Raison",
+    "rec_n": "Lignes",
+    "rec_r_dups": "Lignes en double exact",
+    "rec_r_dates": "Sans date exploitable",
+    "rec_r_revenue": "Sans chiffre d'affaires",
+    "rec_r_other": "Autres choix de nettoyage (valeurs extrêmes ou négatives retirées, par exemple)",
+    "rec_r_currency": "Dans une autre devise, hors des chiffres",
+    "rec_cancelled": "{n} lignes annulées restent dans le nombre de lignes mais pas dans le chiffre d'affaires, le coût ou le net.",
+    "rec_changed": "Modifié mais conservé (non retiré)",
+    "rec_c_negatives": "Valeurs négatives corrigées",
+    "rec_c_names": "Noms unifiés",
+    "rec_c_trim": "Cellules nettoyées des espaces",
+    "rec_nothing": "Aucune ligne retirée : les chiffres avant et après portent sur les mêmes lignes.",
+    "rec_ok": "Les lignes concordent : {a} avant, {b} retirées, {c} après.",
+    "rec_bad": "Les lignes ne concordent pas. Ne vous fiez pas à ces chiffres avant vérification.",
+    "rec_not_cleaned": "Aucun nettoyage appliqué. Ce sont les totaux du fichier tel quel.",
+    "rec_nocost": "Pas de coût dans ce fichier"
+})
+
+FR.update({
+    "wk_title": "Import hebdomadaire",
+    "wk_intro": "Activez une source : Rasdix la relit une fois par semaine, garde une copie datée et écrit une ligne dans le journal. Il ne remplace jamais les données sur lesquelles vous travaillez : vous chargez vous-même la nouvelle copie.",
+    "wk_on": "Importer chaque semaine",
+    "wk_last": "Dernier import : {when} · {rows} lignes{chg}",
+    "wk_next": "Prochain : {date}",
+    "wk_never": "Pas encore importé",
+    "wk_load": "Charger le dernier import",
+    "wk_loaded": "Dernier import chargé ({rows} lignes).",
+    "wk_nocopy": "Aucune copie enregistrée pour l'instant.",
+    "wk_now": "Lancer maintenant les imports dus",
+    "wk_ran": "{n} import(s) exécuté(s). Voir le journal ci-dessous.",
+    "wk_none_due": "Rien n'est dû pour l'instant.",
+    "wk_log": "Journal des imports",
+    "wk_log_empty": "Aucun import pour l'instant.",
+    "wk_c_when": "Quand",
+    "wk_c_source": "Source",
+    "wk_c_how": "Lancé par",
+    "wk_c_status": "Résultat",
+    "wk_c_rows": "Lignes",
+    "wk_c_change": "Écart",
+    "wk_c_note": "Note",
+    "wk_how_app": "Ouverture de l'app",
+    "wk_how_task": "Planification Windows",
+    "wk_how_manual": "Bouton",
+    "wk_ok": "Fait",
+    "wk_err": "Échec",
+    "wk_task": "Importer aussi le lundi à 9 h même si Rasdix est fermé (Planificateur de tâches Windows)",
+    "wk_task_ok": "Fait.",
+    "wk_task_failed": "Windows a refusé de modifier la planification.",
+    "wk_task_not_windows": "La planification n'existe que sous Windows.",
+    "wk_task_not_installed": "Installez l'application Windows pour utiliser la planification. L'ouverture de Rasdix lance quand même un import en retard.",
+    "wk_new": "Un nouvel import hebdomadaire de {source} est prêt ({rows} lignes). Chargez-le depuis la page Sources.",
+    "wk_caught": "L'import hebdomadaire s'est exécuté à l'ouverture de l'app : {n}."
+})
+
+FR.update({
+    "act_weekly_on": "a activé l'import hebdomadaire",
+    "act_weekly_off": "a désactivé l'import hebdomadaire",
+    "act_weekly_load": "a chargé un import hebdomadaire"
+})
+
+FR.update({
+    "fc_season_used": "Le ramadan et les deux Aïd font partie de cette prévision : les données couvrent {n} saisons, et le test de la dernière a réduit l'erreur de {plain:.0f}% à {better:.0f}%.",
+    "fc_season_not_better": "Le ramadan et les Aïd ont été testés sur ces données sans améliorer la prévision ({plain:.0f}% contre {better:.0f}%), donc la prévision les laisse de côté.",
+    "fc_season_short": "Le ramadan et les Aïd demandent deux saisons dans les données avant d'être testés ; cet historique en compte {n}. La prévision suit la tendance seule.",
+    "fc_season_dates": "Les dates hégiriennes sont calculées sur l'appareil et peuvent varier d'un jour, car le mois commence avec l'observation.",
+})
+
+FR.update({
+    "names_why_price": "même prix, et les noms se ressemblent",
+    "prv_off_web": "Ceci est la version d'essai en ligne : la page tourne sur un serveur, donc un fichier importé y est envoyé et gardé pour cette session seulement. Rien n'est écrit sur un disque et rien n'est conservé après la fermeture de l'onglet.",
+    "prv_store_web": "Aucun projet enregistré ni journal sur le serveur. La version Windows enregistre un fichier de projet et un journal local sur votre machine, et fonctionne hors ligne.",
+})
+
+FR.update({
+    "prv_out_web": "En version d'essai, le fichier importé reste sur le serveur pour cette session seulement. Les sources en ligne que vous ajoutez (Google Sheets, SQL, Shopify) sont en lecture seule, et seul le nom du réglage est enregistré, jamais le mot de passe.",
+})

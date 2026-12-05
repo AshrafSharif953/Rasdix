@@ -16,7 +16,7 @@ KEEP_LINES = 5000
 
 ACTIONS = ("sign_in", "sign_out", "upload", "clean", "undo_clean", "export_pdf", "export_xlsx",
            "export_csv", "source_add", "source_read", "source_remove", "user_add", "user_delete",
-           "role_change", "clear_session", "saved_delete")
+           "role_change", "clear_session", "saved_delete", "weekly_on", "weekly_off", "weekly_load")
 
 
 def _file() -> Path:
