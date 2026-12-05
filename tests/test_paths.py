@@ -87,3 +87,26 @@ def test_a_suggestion_the_user_accepts_really_merges():
     merged, changed = names.apply_aliases(df, "product", {names.norm("Shampoo"): "شامبو"})
     assert changed == 1
     assert list(merged["product"]) == ["شامبو", "شامبو", "بلسم"]
+
+
+def test_a_broken_suggestion_cannot_break_the_cleaning_page(monkeypatch, tmp_path):
+    """The suggestion is a bonus. If it ever fails, the cleaning page must still open."""
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("RASDIX_PROJECTS", str(tmp_path / "projects"))
+    monkeypatch.setenv("RASDIX_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("RASDIX_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setattr(names, "suggest", lambda *a, **k: 1 / 0)
+
+    frame = pd.DataFrame({"date": pd.to_datetime(["2026-01-01", "2026-01-02"]),
+                          "product": ["شامبو", "Shampoo"], "qty": [1, 2],
+                          "price": [50.0, 50.0], "cost": [30.0, 30.0]})
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=180)
+    at.run()
+    at.session_state["frame_orig"] = frame
+    at.session_state["raw"] = frame
+    at.session_state["mapping"] = {}
+    at.session_state["nav_radio"] = "cleaning"
+    at.run()
+    assert not at.exception, at.exception
+    assert any(w.key == "names_alias_text" for w in at.text_area)

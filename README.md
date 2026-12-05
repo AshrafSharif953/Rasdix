@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.62.0` · `204 tests` · `Python 3.10+` · `Licence: PolyForm Internal Use 1.0.0`
+`Version 0.62.1` · `205 tests` · `Python 3.10+` · `Licence: PolyForm Internal Use 1.0.0`
 
 ![Home page, Arabic](docs/screenshots/home_ar.png)
 
@@ -149,7 +149,7 @@ His words, and where each one stands:
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 204 tests
+python -m pytest -q                      # 205 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 

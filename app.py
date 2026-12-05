@@ -1105,7 +1105,10 @@ def page_cleaning():
             st.caption(t("names_found", n=f"{len(sus):,}"))
             st.dataframe(pd.DataFrame([{t("names_forms"): " · ".join(s["names"]), t("names_count"): len(s["names"])}
                                        for s in sus]), width="stretch", hide_index=True)
-        sug = names.suggest(nb, "product")
+        try:                                  # a suggestion is a bonus: it must never take the page down
+            sug = names.suggest(nb, "product")
+        except Exception:
+            sug = []
         if sug:
             st.caption(t("names_sug_intro"))
             labels = {f"{s['a']} → {s['b']} ({t('names_why_' + s['why'])})": s for s in sug}

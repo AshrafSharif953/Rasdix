@@ -126,7 +126,7 @@ def suggest(df: pd.DataFrame, column: str = "product", limit: int = 10) -> list[
     if d.empty:
         return []
     counts = d[column].astype(str).value_counts()
-    pool = list(counts.index)[:300]
+    pool = list(counts.index)[:150]          # a page load must stay fast on a big file
     out: list[dict] = []
     seen: set[tuple[str, str]] = set()
 
@@ -137,9 +137,13 @@ def suggest(df: pd.DataFrame, column: str = "product", limit: int = 10) -> list[
         seen.add(key)
         out.append({"a": a, "b": b, "why": why})
 
+    keys = {n: norm(n) for n in pool}
     for i, a in enumerate(pool):
         for b in pool[i + 1:]:
-            if difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.86:
+            na, nb_ = keys[a], keys[b]
+            if abs(len(na) - len(nb_)) > 4:      # too different to be one name; skip the expensive compare
+                continue
+            if difflib.SequenceMatcher(None, na, nb_).ratio() >= 0.86:
                 add(a, b, "close")
 
     money_cols = [c for c in ("price", "cost") if c in d]
