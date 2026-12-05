@@ -51,6 +51,14 @@ for meta in ("streamlit", "plotly", "pandas", "numpy", "altair", "pyarrow"):
     except Exception:
         pass
 
+# Windows needs the version resource in the exe itself, or Properties shows nothing and an update
+# looks identical to the build before it. Generated from rasdix/__init__.py, the same number as the tag.
+import sys as _s1
+_s1.path.insert(0, os.path.abspath("scripts"))
+import make_version_info as _mvi
+VERSION_FILE = _mvi.write(os.path.join(os.path.abspath("build"), "version_info.txt"))
+print("exe version:", _mvi.read_version())
+
 a = Analysis(
     ["run_rasdix.py"],
     pathex=[os.path.abspath(".")],
@@ -75,6 +83,7 @@ exe = EXE(
     upx=False,
     console=False,
     icon="assets/rasdix.ico" if os.path.exists("assets/rasdix.ico") else None,
+    version=VERSION_FILE,
 )
 coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="Rasdix")
 

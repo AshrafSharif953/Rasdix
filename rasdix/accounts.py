@@ -14,7 +14,17 @@ import secrets
 from dataclasses import dataclass
 from pathlib import Path
 
-USERS_PATH = Path(os.environ.get("RASDIX_USERS", Path(__file__).resolve().parents[1] / "data" / "users.json"))
+from . import paths
+
+def _users_path() -> Path:
+    """The accounts file, outside the program folder so an update cannot take it with it."""
+    env = os.environ.get("RASDIX_USERS")
+    if env:
+        return Path(env)
+    return paths.migrate("users.json", paths.data_dir() / "users.json")
+
+
+USERS_PATH = _users_path()
 ROLES = ("admin", "analyst", "viewer")
 ITERATIONS = 200_000
 

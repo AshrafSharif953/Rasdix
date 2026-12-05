@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from . import paths
 from pathlib import Path
 
 KINDS = ("bars", "trend", "donut", "table", "kpi")
@@ -19,7 +20,7 @@ def _dir() -> Path:
     env = os.environ.get("RASDIX_PROJECTS")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parent.parent / "data" / "projects"
+    return paths.migrate("projects", paths.data_dir() / "projects")
 
 
 def _key(user: str | None) -> str:

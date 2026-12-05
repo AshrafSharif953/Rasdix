@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from . import paths
 from pathlib import Path
 
 MAX_BYTES = 5 * 1024 * 1024
@@ -22,7 +23,7 @@ def _file() -> Path:
     env = os.environ.get("RASDIX_AUDIT")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parent.parent / "data" / "audit.jsonl"
+    return paths.migrate("audit.jsonl", paths.data_dir() / "audit.jsonl")
 
 
 def _trim(path: Path) -> bool:

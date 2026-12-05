@@ -1,4 +1,6 @@
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 import pandas as pd
@@ -6,6 +8,9 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+# never write into the real user data folder while testing
+os.environ.setdefault("RASDIX_DATA", tempfile.mkdtemp(prefix="rasdix-tests-"))
 
 from rasdix import schema  # noqa: E402
 

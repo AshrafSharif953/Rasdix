@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.61.2` · `194 tests` · `Python 3.10+` · `Licence: PolyForm Internal Use 1.0.0`
+`Version 0.62.0` · `204 tests` · `Python 3.10+` · `Licence: PolyForm Internal Use 1.0.0`
 
 ![Home page, Arabic](docs/screenshots/home_ar.png)
 
@@ -45,7 +45,9 @@ Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light the
 **Clean it, with the change log to prove it**
 - One-click automatic pass: trim spaces, drop exact duplicates, drop rows with no usable date or no revenue, fix stray negatives while keeping real returns negative, and unify name spellings.
 - Outliers per column, with a choice for each: keep, cap, replace with the median, or delete.
-- One product written two ways is merged automatically (Arabic letter forms, spaces, capital letters), and two names for the same product in different languages can be joined by hand (`شامبو = Shampoo`).
+- One product written two ways is merged automatically (Arabic letter forms, spaces, capital letters).
+- Two names that look like the same product, in one language or across two, are suggested with the reason
+  (near-identical spelling, or the same price and cost). Nothing is merged until you tick the pair.
 - Before/after view, a change log in plain words, and the cleaned file as Excel (with a Changes sheet) or CSV. The original file is never modified.
 
 **Understand it**
@@ -137,6 +139,9 @@ His words, and where each one stands:
 
 - No telemetry, no tracking, no external calls in the core app.
 - Desktop: your file stays on your machine, saved as a local project so a reload does not lose the work.
+  Saved work lives in `%LOCALAPPDATA%\Rasdix` (`~/Library/Application Support/Rasdix` on macOS,
+  `~/.local/share/rasdix` on Linux), not inside the program folder, so installing a new version or
+  removing the app does not take it with it. Set `RASDIX_DATA` to put it somewhere else.
 - Online: the file goes to the server for the session and is not saved.
 - The optional AI model is opt-in, off by default, sends summary numbers only, and never raw rows.
 
@@ -144,7 +149,7 @@ His words, and where each one stands:
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 194 tests
+python -m pytest -q                      # 204 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 

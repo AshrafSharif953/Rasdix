@@ -19,7 +19,7 @@ from rasdix import __version__
 from rasdix import anomaly as anom
 from rasdix import assistant as asst
 from rasdix import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
-from rasdix import accounts, audit, bridge, debt, decisions, fx, health, names, outliers, peak, sources, store, trust, webmode
+from rasdix import accounts, audit, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
 from rasdix import autodash
 from rasdix import dashboards as dash
 from rasdix import products as prod
@@ -148,7 +148,7 @@ def currency_notice():
             st.session_state["_blank_cur_shown"] = True
             st.warning(t("blank_cur_warn", n=f"{_blank:,}"))
             st.selectbox(t("blank_cur_pick"), [""] + sorted(curmap), key="blank_currency_as",
-                         format_func=lambda c: t("blank_cur_leave") if not c else c)
+                         format_func=lambda c: t("blank_cur_leave") if not c else c, on_change=_save_fx)
     if len(curmap) < 2 or S("_cur_notice_shown"):
         return
     st.session_state["_cur_notice_shown"] = True
@@ -170,7 +170,8 @@ def fx_panel(curmap: dict):
     with st.expander(t("fx_title"), expanded=bool(S("fx_on"))):
         st.caption(t("fx_help", base=base))
         default = "\n".join(f"{c} " for c in curmap if c != base)
-        text = st.text_area(t("fx_rates"), value=S("fx_rates_text", default), height=110, key="fx_rates_text")
+        text = st.text_area(t("fx_rates"), value=S("fx_rates_text", default), height=110, key="fx_rates_text",
+                            on_change=_save_fx)
         rates, bad = fx.parse_rates(text)
         st.session_state["fx_rates"] = rates
         st.session_state["fx_base"] = base
@@ -190,6 +191,21 @@ def _pick_currency():
     v = st.session_state.get("currency_pick_radio")
     if v:
         st.session_state["currency"] = v
+    _save_fx()
+
+
+def _save_fx() -> None:
+    """Save the currency settings the moment they change, not only after the next cleaning step.
+
+    Without this, a user who types a rate after uploading loses it on the next visit, and the rows in the
+    other currency quietly drop out of the numbers again.
+    """
+    text = st.session_state.get("fx_rates_text")
+    if text is not None:
+        rates, _bad = fx.parse_rates(text)
+        st.session_state["fx_rates"] = rates
+        st.session_state["fx_base"] = st.session_state.get("currency", "")
+    save_now()
 
 
 def current_user() -> str:
@@ -1089,6 +1105,25 @@ def page_cleaning():
             st.caption(t("names_found", n=f"{len(sus):,}"))
             st.dataframe(pd.DataFrame([{t("names_forms"): " · ".join(s["names"]), t("names_count"): len(s["names"])}
                                        for s in sus]), width="stretch", hide_index=True)
+        sug = names.suggest(nb, "product")
+        if sug:
+            st.caption(t("names_sug_intro"))
+            labels = {f"{s['a']} → {s['b']} ({t('names_why_' + s['why'])})": s for s in sug}
+            pick = st.multiselect(t("names_sug_pick"), list(labels), key="names_sug_pick")
+            if pick and st.button(t("names_sug_apply"), key="names_sug_apply"):
+                merged = nb
+                total = 0
+                for label in pick:
+                    s_ = labels[label]
+                    merged, n = names.apply_aliases(merged, "product", {names.norm(s_["a"]): s_["b"]})
+                    total += n
+                if total:
+                    st.session_state["clean_frame"] = merged
+                    st.session_state["clean_log"] = (S("clean_log") or []) + [f"names:product:{total}"]
+                    save_now()
+                    audit.record("clean_names", project_user(), f"{total}")
+                    st.success(t("names_done", n=f"{total:,}"))
+                    st.rerun()
         st.text_area(t("names_aliases"), key="names_alias_text", height=90, placeholder=t("names_ph"))
         if st.button(t("names_apply"), key="names_apply"):
             merged, n_auto = names.unify(nb, "product")
@@ -2094,7 +2129,7 @@ def page_sources():
     if kind == "file":
         _up = st.file_uploader(t("src_pick"), type=["csv", "xlsx", "tsv", "txt", "json", "xml", "parquet"], key="src_pick_file")
         if _up is not None:
-            _inbox = Path("data") / "inbox"
+            _inbox = paths.data_dir() / "inbox"
             _inbox.mkdir(parents=True, exist_ok=True)
             _dest = _inbox / _up.name
             _dest.write_bytes(_up.getbuffer())

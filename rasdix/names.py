@@ -7,6 +7,7 @@ when they are the same product in two languages (شامبو = Shampoo), which no
 """
 from __future__ import annotations
 
+import difflib
 import re
 import unicodedata
 
@@ -108,3 +109,49 @@ def apply_aliases(df: pd.DataFrame, column: str, aliases: dict[str, str]) -> tup
     if n:
         d.loc[hit, column] = keys[hit].map(aliases)
     return d, n
+
+
+def suggest(df: pd.DataFrame, column: str = "product", limit: int = 10) -> list[dict]:
+    """Pairs that look like one product under two names, for the user to confirm.
+
+    Two signals only, both of them evidence from the file:
+      close  - the two spellings are nearly the same after normalisation (a typo, an extra word);
+      money  - same price and same cost in the same category under two names, which in a retail file is
+               usually the same item entered twice.
+    Nothing is merged here. Each suggestion is a question with the reason attached.
+    """
+    if column not in df:
+        return []
+    d = df[df[column].notna()]
+    if d.empty:
+        return []
+    counts = d[column].astype(str).value_counts()
+    pool = list(counts.index)[:300]
+    out: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+
+    def add(a: str, b: str, why: str) -> None:
+        key = tuple(sorted((norm(a), norm(b))))
+        if key in seen or norm(a) == norm(b):
+            return
+        seen.add(key)
+        out.append({"a": a, "b": b, "why": why})
+
+    for i, a in enumerate(pool):
+        for b in pool[i + 1:]:
+            if difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.86:
+                add(a, b, "close")
+
+    money_cols = [c for c in ("price", "cost") if c in d]
+    if len(money_cols) == 2:
+        g = d[[column, "price", "cost"]].copy()
+        g["_p"] = g["price"].round(2)
+        g["_c"] = g["cost"].round(2)
+        for _key, part in g.groupby(["_p", "_c"]):
+            names_here = list(dict.fromkeys(part[column].astype(str)))
+            if 2 <= len(names_here) <= 4:
+                for i, a in enumerate(names_here):
+                    for b in names_here[i + 1:]:
+                        add(a, b, "money")
+    out.sort(key=lambda r: (r["why"] != "close", -counts.get(r["a"], 0)))
+    return out[:limit]

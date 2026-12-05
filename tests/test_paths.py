@@ -1,0 +1,89 @@
+"""Saved work must survive an update: it lives in the user's folder, and the exe carries its version."""
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from rasdix import audit, names, paths, store  # noqa: E402
+import make_version_info as mvi  # noqa: E402
+
+
+def test_the_folder_can_be_moved_by_one_variable(monkeypatch, tmp_path):
+    monkeypatch.setenv("RASDIX_DATA", str(tmp_path / "mine"))
+    assert paths.data_dir() == tmp_path / "mine"
+
+
+def test_windows_writes_under_localappdata(monkeypatch, tmp_path):
+    monkeypatch.delenv("RASDIX_DATA", raising=False)
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "AppData" / "Local"))
+    assert paths.data_dir() == tmp_path / "AppData" / "Local" / "Rasdix"
+
+
+def test_an_old_install_is_brought_over_once(monkeypatch, tmp_path):
+    old = tmp_path / "program" / "data"
+    old.mkdir(parents=True)
+    (old / "users.json").write_text('{"users": []}', encoding="utf-8")
+    monkeypatch.setattr(paths, "legacy_dir", lambda: old)
+    target = tmp_path / "new" / "users.json"
+
+    assert paths.migrate("users.json", target) == target
+    assert target.read_text(encoding="utf-8") == '{"users": []}'
+
+    target.write_text('{"users": ["newer"]}', encoding="utf-8")
+    paths.migrate("users.json", target)
+    assert "newer" in target.read_text(encoding="utf-8"), "an upgrade must not overwrite newer work"
+
+
+def test_the_saved_project_lands_outside_the_program_folder(monkeypatch, tmp_path):
+    monkeypatch.setenv("RASDIX_PROJECTS", str(tmp_path / "projects"))
+    frame = pd.DataFrame({"date": pd.to_datetime(["2026-01-01"]), "product": ["a"], "qty": [1],
+                          "price": [10.0], "cost": [4.0]})
+    store.save_project("tester", raw=frame, mapping={}, names=[], clean=frame, clean_log=[],
+                       currency="EGP", date_order="DMY", extras={"fx_rates": {"USD": 48.5}})
+    assert (tmp_path / "projects").exists(), "the work went to the user folder, not the program folder"
+    data = store.load_project("tester")
+    assert data["extras"]["fx_rates"]["USD"] == 48.5
+
+
+def test_the_log_follows_the_same_folder(monkeypatch, tmp_path):
+    monkeypatch.setenv("RASDIX_AUDIT", str(tmp_path / "audit.jsonl"))
+    audit.record("test", "tester", "one line")
+    assert (tmp_path / "audit.jsonl").exists()
+
+
+def test_the_exe_carries_a_version_resource():
+    spec = (ROOT / "rasdix.spec").read_text(encoding="utf-8")
+    assert "version=VERSION_FILE" in spec, "EXE() must pass a version, or Properties shows nothing"
+    out = mvi.write(str(ROOT / "build" / "_test_version_info.txt"))
+    text = Path(out).read_text(encoding="utf-8")
+    version = mvi.read_version()
+    assert f"FileVersion', '{version}'" in text
+    assert f"filevers={mvi.quad(version)}" in text
+    assert mvi.quad("0.62.1") == (0, 62, 1, 0)
+    assert mvi.quad(version)[:3] == tuple(int(p) for p in re.findall(r"\d+", version)[:3])
+    Path(out).unlink()
+
+
+def test_suggestions_name_the_reason_and_change_nothing():
+    df = pd.DataFrame({"product": ["شامبو", "Shampoo", "بانادول", "بنادول", "بلسم"],
+                       "price": [50.0, 50.0, 20.0, 20.0, 40.0],
+                       "cost": [30.0, 30.0, 10.0, 10.0, 20.0]})
+    before = df.copy()
+    found = names.suggest(df)
+    assert df.equals(before), "a suggestion must never merge on its own"
+    why = {(f["a"], f["b"]): f["why"] for f in found}
+    assert ("بانادول", "بنادول") in why and why[("بانادول", "بنادول")] == "close"
+    assert why.get(("شامبو", "Shampoo")) == "money", found
+
+
+def test_a_suggestion_the_user_accepts_really_merges():
+    df = pd.DataFrame({"product": ["شامبو", "Shampoo", "بلسم"], "qty": [1, 2, 3]})
+    merged, changed = names.apply_aliases(df, "product", {names.norm("Shampoo"): "شامبو"})
+    assert changed == 1
+    assert list(merged["product"]) == ["شامبو", "شامبو", "بلسم"]

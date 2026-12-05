@@ -15,6 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 from . import loader
+from . import paths
 
 KINDS = ("file", "folder", "sqlite", "sheets", "sql", "shopify")
 REMOTE = ("sheets", "sql", "shopify")
@@ -28,7 +29,7 @@ def _file() -> Path:
     env = os.environ.get("RASDIX_SOURCES")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parent.parent / "data" / "sources.json"
+    return paths.migrate("sources.json", paths.data_dir() / "sources.json")
 
 
 def _read() -> list[dict]:

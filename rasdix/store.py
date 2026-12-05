@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 
 import pandas as pd
+from . import paths
 
 MAX_BYTES = 60 * 1024 * 1024
 FORMAT = 1
@@ -22,7 +23,8 @@ def _dir() -> Path:
     env = os.environ.get("RASDIX_PROJECTS")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parent.parent / "data" / "projects"
+    # outside the program folder: an update or an uninstall must not delete the saved work
+    return paths.migrate("projects", paths.data_dir() / "projects")
 
 
 def _key(user: str | None) -> str:
