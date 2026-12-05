@@ -259,10 +259,20 @@ def secret_name(parts: dict) -> str:
 
 
 def keyring_available() -> bool:
+    """True only when the keychain can actually keep a password. The Windows backend writes to
+    Credential Manager, which works on a home machine with no domain and no extra setup; when the
+    backend is the "fail" one the app says so and keeps the password for the session only."""
     try:
         import keyring
         from keyring.backends.fail import Keyring as Fail
-        return not isinstance(keyring.get_keyring(), Fail)
+        backend = keyring.get_keyring()
+        if isinstance(backend, Fail):
+            return False
+        # a backend that reports it cannot run (locked keychain, no session bus) is not usable either
+        try:
+            return bool(backend.priority > 0)
+        except Exception:
+            return True
     except Exception:
         return False
 

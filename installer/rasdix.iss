@@ -7,6 +7,7 @@
 [Setup]
 AppId={{6C1D6B3E-5A55-4E0B-9B52-0A5D1C000001}
 AppName=Rasdix
+AppVerName=Rasdix {#AppVersion}
 AppVersion={#AppVersion}
 AppPublisher=Rasdix
 DefaultDirName={localappdata}\Programs\Rasdix
@@ -18,7 +19,10 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 DisableProgramGroupPage=yes
-UninstallDisplayName=Rasdix
+UninstallDisplayName=Rasdix {#AppVersion}
+; the app writes only to {localappdata}\Rasdix, never to {app}, so uninstalling removes the program
+; and leaves the saved projects, accounts and sources where they are. Nothing here deletes that folder.
+UninstallDisplayIcon={app}\Rasdix.exe
 LicenseFile=..\LICENSE
 #ifexist "..\assets\rasdix.ico"
 SetupIconFile=..\assets\rasdix.ico

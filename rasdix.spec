@@ -28,7 +28,7 @@ hiddenimports = []
 # package that is not installed, so a build without pyodbc still succeeds.
 for pkg in ("streamlit", "plotly", "altair", "pyarrow",
             "reportlab", "openpyxl", "arabic_reshaper", "bidi", "sqlalchemy",
-            "psycopg2", "pymysql", "pyodbc", "keyring",
+            "psycopg2", "pymysql", "pyodbc", "keyring", "win32ctypes",
             "pandas", "numpy", "PIL"):
     try:
         d, b, h = collect_all(pkg)
@@ -41,6 +41,8 @@ for pkg in ("streamlit", "plotly", "altair", "pyarrow",
 hiddenimports += [
     "streamlit.web.cli", "streamlit.runtime.scriptrunner.magic_funcs",
     "streamlit.web.bootstrap",
+    # the Credential Manager backend is chosen at runtime, so it has to be named here
+    "keyring.backends.Windows", "keyring.backends.fail", "win32ctypes.pywin32",
 ]
 # every module of the app, never a hand-written list (a missing one breaks the first import)
 import sys as _s0
@@ -49,7 +51,10 @@ import check_bundle as _cb0
 # collect_submodules("rasdix") returned nothing in the isolated child (project not on its path),
 # so list the modules straight from the source tree
 hiddenimports += _cb0.required_modules(os.path.abspath("."))
-for meta in ("streamlit", "plotly", "pandas", "numpy", "altair", "pyarrow"):
+# keyring finds its backends through the package metadata, so without it the frozen app falls back to
+# the "no keychain" backend and every database password is silently unsaved on Windows. win32ctypes is
+# the Windows Credential Manager backend and is a separate package.
+for meta in ("streamlit", "plotly", "pandas", "numpy", "altair", "pyarrow", "keyring", "win32ctypes"):
     try:
         datas += copy_metadata(meta)
     except Exception:
