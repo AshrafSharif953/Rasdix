@@ -1,6 +1,9 @@
 """Rasdix (رصدكس) - See Your Business Clearly.
 
 Run with:  streamlit run app.py
+
+The online trial and the Windows build run this same file. Where they differ (saving, the trial
+banner, accounts) it is decided by rasdix/webmode.py, never by a separate copy of the app.
 """
 from __future__ import annotations
 
