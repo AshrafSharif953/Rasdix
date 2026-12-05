@@ -154,7 +154,7 @@ def test_read_db_reads_the_saved_table(shop_db, tmp_path, monkeypatch):
 def test_read_db_asks_for_a_missing_password(shop_db, tmp_path, monkeypatch):
     monkeypatch.setenv("RASDIX_SOURCES", str(tmp_path / "sources.json"))
     rec = sources.add_db({"dialect": "postgresql", "host": "db.example.com", "port": 5432,
-                          "database": "sales", "user": "readonly"}, table="sales")
+                          "database": "sales", "user": "readonly"}, table="sales", needs_password=True)
     monkeypatch.setattr(dbconnect, "get_password", lambda name: None)
     df, err = sources.read_source(rec)
     assert df is None and err == "no_password"

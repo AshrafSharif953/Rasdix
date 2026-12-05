@@ -85,6 +85,10 @@ def _engine(url: str):
     opts = {"pool_pre_ping": True, "pool_recycle": 300}
     if url.startswith(("postgresql", "mysql")):
         opts["connect_args"] = {"connect_timeout": 10}
+        if url.startswith("mysql"):
+            # MAX_EXECUTION_TIME does not stop a query that is only sleeping, so the socket read
+            # timeout is what actually returns control to the page.
+            opts["connect_args"].update({"read_timeout": TIMEOUT, "write_timeout": TIMEOUT})
     elif url.startswith("sqlite"):
         opts["connect_args"] = {"timeout": TIMEOUT}       # how long a locked file may block a read
     elif url.startswith("mssql"):
@@ -156,7 +160,8 @@ def list_tables(url: str) -> tuple[list[str], str]:
                 names = insp.get_table_names(schema=schema) + insp.get_view_names(schema=schema)
             except Exception:
                 continue
-            prefix = "" if schema in (None, "public", "dbo", "main") else f"{schema}."
+            here = getattr(engine.url, "database", None)
+            prefix = "" if schema in (None, "public", "dbo", "main", here) else f"{schema}."
             out.extend(sorted(prefix + n for n in names))
         engine.dispose()
         return sorted(set(out)), ("" if out else "no_tables")
@@ -178,12 +183,31 @@ def columns(url: str, table: str) -> tuple[list[str], str]:
         return [], _reason(exc)
 
 
+def quote_table(url: str, table: str) -> str:
+    """Quote a table name the way the dialect wants it: MySQL and SQL Server do not take double quotes."""
+    parts = [p for p in str(table or "").split(".") if p]
+    if str(url).startswith("mysql"):
+        return ".".join("`" + p + "`" for p in parts)
+    if str(url).startswith("mssql"):
+        return ".".join("[" + p + "]" for p in parts)
+    return ".".join('"' + p + '"' for p in parts)
+
+
+def table_query(url: str, table: str) -> str:
+    """A SELECT of a whole table or view, quoted for its dialect."""
+    return "SELECT * FROM " + quote_table(url, table)
+
+
 def preview(url: str, table: str, limit: int = 10) -> tuple[pd.DataFrame | None, str]:
     """The first rows of a table or view, so the user can see what is inside before mapping columns."""
     if not re.match(r'^[A-Za-z0-9_.]{1,200}$', table or ""):
         return None, "bad_table"
-    quoted = ".".join('"' + p + '"' for p in table.split("."))
-    return run_query(url, f"SELECT * FROM {quoted}", max_rows=limit)
+    quoted = quote_table(url, table)
+    n = max(1, int(limit))
+    # The limit belongs in the statement itself: asking for a capped result and treating "more rows
+    # exist" as an error would refuse to preview every table bigger than the preview.
+    query = f"SELECT TOP {n} * FROM {quoted}" if str(url).startswith("mssql") else f"SELECT * FROM {quoted} LIMIT {n}"
+    return run_query(url, query, max_rows=n)
 
 
 def run_query(url: str, query: str, max_rows: int | None = None) -> tuple[pd.DataFrame | None, str]:

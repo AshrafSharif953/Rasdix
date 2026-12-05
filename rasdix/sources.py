@@ -125,7 +125,7 @@ def _add_remote(kind: str, p: str, q: str, label: str) -> dict:
 
 
 def add_db(parts: dict, table: str = "", query: str | None = None, label: str = "",
-           mapping: dict | None = None) -> dict:
+           mapping: dict | None = None, needs_password: bool = False) -> dict:
     """A real database. The password is never written here: only the name of its keyring entry is kept."""
     from . import dbconnect
     url = dbconnect.url_from(parts, "")          # validates the parts; no secret in the record
@@ -138,6 +138,7 @@ def add_db(parts: dict, table: str = "", query: str | None = None, label: str = 
     secret = dbconnect.secret_name(parts)
     rec = {"id": _id("db", shown, q or table), "kind": "db", "path": shown, "query": q,
            "parts": dict(parts), "table": table, "mapping": dict(mapping or {}), "secret": secret,
+           "needs_password": bool(needs_password) and parts.get("dialect") != "sqlite",
            "label": (label or "").strip() or f"{dbconnect.LABEL[parts['dialect']]} · {parts.get('database') or parts.get('path') or ''}".strip(" ·"),
            "added_at": time.strftime("%Y-%m-%d %H:%M"), "last_read": None, "last_rows": None}
     rows = [r for r in _read() if r.get("id") != rec["id"]]
@@ -152,17 +153,17 @@ def _read_db(rec: dict) -> tuple[pd.DataFrame | None, str | None]:
     if not parts.get("dialect"):
         return None, "bad_kind"
     try:
-        pwd = "" if parts["dialect"] == "sqlite" else dbconnect.get_password(rec.get("secret") or "")
-        if parts["dialect"] != "sqlite" and not pwd:
-            return None, "no_password"
+        pwd = "" if parts["dialect"] == "sqlite" else (dbconnect.get_password(rec.get("secret") or "") or "")
+        if rec.get("needs_password") and not pwd:
+            return None, "no_password"      # the password was given once and the keychain lost it
         url = dbconnect.url_from(parts, pwd)
         q = rec.get("query")
         if q:
             if not dbconnect.is_select(q):
                 return None, "write_query"
             df, err = dbconnect.run_query(url, q)
-        else:
-            df, err = dbconnect.preview(url, rec.get("table") or "")
+        else:                                     # the whole table, under the row cap, not the 10-row preview
+            df, err = dbconnect.run_query(url, dbconnect.table_query(url, rec.get("table") or ""))
         if df is None:
             return None, err or "bad_query"
         return df, None
