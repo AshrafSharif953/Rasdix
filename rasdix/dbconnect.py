@@ -93,7 +93,30 @@ def _engine(url: str):
         opts["connect_args"] = {"timeout": TIMEOUT}       # how long a locked file may block a read
     elif url.startswith("mssql"):
         opts["connect_args"] = {"timeout": TIMEOUT}       # pyodbc: the query timeout, in seconds
-    return create_engine(url, **opts)
+    engine = create_engine(url, **opts)
+    _limit_every_statement(engine)
+    return engine
+
+
+def _limit_every_statement(engine) -> None:
+    """A time limit on every statement, on every engine.
+
+    PostgreSQL and MySQL already have one set on the session. SQL Server has no session-level
+    statement timeout at all, so its limit has to come from the driver: pyodbc exposes
+    `cursor.timeout`, and it is applied here to every cursor the engine opens. Setting it on a
+    driver that has no such attribute is ignored, which keeps the other three engines unchanged.
+    """
+    try:
+        from sqlalchemy import event
+
+        @event.listens_for(engine, "before_cursor_execute")
+        def _cap(conn, cursor, statement, parameters, context, executemany):   # noqa: ANN001
+            try:
+                cursor.timeout = TIMEOUT
+            except Exception:
+                pass
+    except Exception:
+        pass
 
 
 def odbc_drivers() -> list[str]:

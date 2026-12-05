@@ -68,12 +68,14 @@ def test_store_keeps_currency_settings(tmp_path, monkeypatch, frame):
     assert back["extras"]["fx_on"] is True and back["extras"]["fx_rates"] == {"USD": 48.5}
 
 
-def test_store_finds_the_newest_other_project(tmp_path, monkeypatch, frame):
+def test_one_accounts_saved_work_is_not_another_accounts(tmp_path, monkeypatch, frame):
+    """The app used to offer the newest project on the machine to whoever signed in next. A saved
+    project belongs to the account that saved it, so the lookup for someone else's work is gone."""
     monkeypatch.setenv("RASDIX_PROJECTS", str(tmp_path))
     store.save_project("admin", raw=frame)
-    store.save_project("viewer", raw=frame)
-    other = store.latest_project(exclude="viewer")
-    assert other is not None and other[0] == "admin"
+    assert store.info("admin") is not None
+    assert store.info("viewer") is None
+    assert not hasattr(store, "latest_project")
 
 
 def test_excel_report_says_which_rows_were_left_out(frame):

@@ -142,3 +142,42 @@ def test_a_replace_that_is_briefly_locked_is_retried(tmp_path, monkeypatch):
     paths.replace_with_retry(tmp, target)
     assert target.read_text(encoding="utf-8") == "new"
     assert calls["n"] == 3
+
+
+# ---- SQL Server has no session statement timeout, so the driver has to carry it ---------------
+
+def test_every_statement_gets_a_time_limit_from_the_driver():
+    from sqlalchemy import create_engine
+    from rasdix import dbconnect
+
+    engine = create_engine("sqlite://")
+    dbconnect._limit_every_statement(engine)
+
+    class FakeCursor:
+        timeout = 0
+
+    cur = FakeCursor()
+    for listener in engine.dispatch.before_cursor_execute:
+        listener(None, cur, "select 1", None, None, False)
+    assert cur.timeout == dbconnect.TIMEOUT
+
+
+def test_a_cursor_that_cannot_take_a_timeout_is_left_alone():
+    from sqlalchemy import create_engine
+    from rasdix import dbconnect
+
+    engine = create_engine("sqlite://")
+    dbconnect._limit_every_statement(engine)
+
+    class Locked:
+        @property
+        def timeout(self):
+            raise RuntimeError("read-only attribute")
+
+    for listener in engine.dispatch.before_cursor_execute:
+        listener(None, Locked(), "select 1", None, None, False)   # must not raise
+
+
+def test_select_into_is_refused_for_sql_server():
+    assert dbconnect.is_select("SELECT * INTO backup FROM sales") is False
+    assert dbconnect.is_select("select top 10 * from sales") is True

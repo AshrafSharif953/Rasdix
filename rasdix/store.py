@@ -117,35 +117,6 @@ def info(user: str | None) -> dict | None:
     return meta
 
 
-def latest_project(exclude: str | None = None) -> tuple[str, dict] | None:
-    """The newest saved project on this machine, other than this user's own.
-
-    Lets a viewer open work an admin already did here, instead of an empty screen.
-    """
-    d = _dir()
-    if not d.exists():
-        return None
-    skip = _key(exclude) if exclude else ""
-    best: tuple[float, str] | None = None
-    for p in d.glob("*.pickle"):
-        if p.stem == skip:
-            continue
-        try:
-            mtime = p.stat().st_mtime
-        except OSError:
-            continue
-        if best is None or mtime > best[0]:
-            best = (mtime, p.stem)
-    if best is None:
-        return None
-    key = best[1]
-    try:
-        meta = json.loads((d / (key + ".json")).read_text(encoding="utf-8"))
-    except Exception:
-        meta = {}
-    return key, meta
-
-
 def delete_project(user: str | None) -> bool:
     gone = False
     for p in (path_for(user), _meta_path(user)):

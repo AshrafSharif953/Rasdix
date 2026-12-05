@@ -325,9 +325,8 @@ def restore_offer() -> None:
         return
     meta = store.info(project_user())
     if not meta or meta.get("corrupt"):
-        other = store.latest_project(exclude=project_user()) if current_user() else None
-        if other and other[1].get("rows"):
-            _offer_other(*other)
+        # nothing saved for this account: show nothing rather than someone else's work. A saved
+        # project is that account's data, and offering it to whoever signs in next is not separation.
         return
     c1, c2, c3 = st.columns([4, 1, 1], vertical_alignment="center")
     with c1:
@@ -342,21 +341,6 @@ def restore_offer() -> None:
     if c3.button(t("restore_skip"), width="stretch"):
         st.session_state["_restore_skipped"] = True
         st.rerun()
-
-
-def _offer_other(user: str, meta: dict) -> None:
-    """This user has no saved work, but the machine has someone else's: offer it instead of a blank page."""
-    c1, c2 = st.columns([4, 1], vertical_alignment="center")
-    with c1:
-        st.markdown(f"**{t('other_saved_title', user=user)}**")
-        st.caption(t("other_saved_sub", rows=f"{meta.get('rows', 0):,}", when=meta.get("saved_at", "-"),
-                     names=", ".join(meta.get("names") or []) or "-"))
-    with c2:
-        if st.button(t("restore_go"), type="primary", width="stretch", key="other_restore"):
-            data = store.load_project(user)
-            if data:
-                _open_saved(data)
-                st.rerun()
 
 
 def _sign_out():
