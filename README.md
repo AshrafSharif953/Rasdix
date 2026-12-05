@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.63.0` · `212 tests` · `Python 3.10+` · `Licence: MIT`
+`Version 0.63.1` · `212 tests` · `Python 3.10+` · `Licence: MIT`
 
 ![Home page, Arabic](docs/screenshots/home_ar.png)
 

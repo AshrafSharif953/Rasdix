@@ -262,20 +262,34 @@ def detect_currency(df: pd.DataFrame) -> str:
     return ""
 
 
+def _codes_of(col: pd.Series) -> pd.Series:
+    """The currency written in each cell, read once per distinct value instead of once per row.
+
+    A 500,000-row file used to spend most of its time re-reading the same few hundred strings, so the
+    lookup runs on the distinct values and is mapped back.
+    """
+    s = col.astype("string")
+    uniq = [v for v in pd.unique(s.dropna()) if isinstance(v, str)]
+    table = {v: _currency_in(v) for v in uniq}
+    if not any(table.values()):
+        return pd.Series("", index=col.index, dtype=object)
+    return s.map(table).fillna("").astype(object)
+
+
 def _row_currency(df: pd.DataFrame, mapping: dict) -> pd.Series:
     """The currency written on each row: a currency column first, then the money columns ("" when a row says nothing)."""
     src = mapping.get("currency")
     if src and src in df.columns:
-        codes = df[src].astype("string").map(lambda v: _currency_in(str(v)) if isinstance(v, str) else "")
+        codes = _codes_of(df[src])
         if codes.ne("").any():
-            return codes.fillna("").astype(object)
+            return codes
     for key in ("revenue", "price", "cost"):
         src = mapping.get(key)
         if not src or src not in df.columns:
             continue
-        codes = df[src].astype("string").map(lambda v: _currency_in(str(v)) if isinstance(v, str) else "")
+        codes = _codes_of(df[src])
         if codes.ne("").any():
-            return codes.fillna("").astype(object)
+            return codes
     return pd.Series("", index=df.index, dtype=object)
 
 
