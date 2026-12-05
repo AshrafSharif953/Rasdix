@@ -730,7 +730,7 @@ ES.update({
     'prv_off': 'Todo se ejecuta en este equipo. No hay servidor de Rasdix, no hay cuenta con nosotros y nada se sube.',
     'prv_store': 'El trabajo se guarda en un archivo de proyecto local, junto a un registro local de lo que se cargó y cambió. Puedes borrar ambos desde Ajustes.',
     'prv_out': 'Nada sale de este equipo salvo que añadas tú una fuente en línea (Google Sheets, SQL, Shopify). Son de solo lectura y solo se guarda el nombre del ajuste, nunca la contraseña.',
-    'prv_lic': 'Licencia: MIT — libre y de código abierto: úsalo, cámbialo, compártelo e incluso véndelo, manteniendo el aviso de copyright.',
+    'prv_lic': 'Licencia: todos los derechos reservados — gratis para uso personal; copiar, modificar, redistribuir o vender el código requiere permiso escrito.',
 })
 
 ES.update({

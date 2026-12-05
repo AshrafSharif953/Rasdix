@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.63.1` · `212 tests` · `Python 3.10+` · `Licence: MIT`
+`Version 0.63.2` · `212 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 ![Home page, Arabic](docs/screenshots/home_ar.png)
 
@@ -157,7 +157,7 @@ Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, custome
 
 ## Licence
 
-MIT. Free and open source: use it, change it, share it, even sell it, as long as the copyright notice stays with it. No paid version, no licence key, no limits. See [LICENSE](LICENSE).
+All rights reserved. Free for personal use. Copying, modifying, redistributing or selling the code needs written permission from the owner. No paid version, no licence key, no limits. See [LICENSE](LICENSE).
 
 ---
 
@@ -177,4 +177,4 @@ MIT. Free and open source: use it, change it, share it, even sell it, as long as
 
 **الحدود**: نسخة ويندوز لسه ما اتجربتش على جهاز ويندوز حقيقي، والملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 
-الترخيص: MIT — مفتوح المصدر ومجاني بالكامل. استخدمه وعدّله ووزّعه حتى للبيع، بشرط إن إشعار حقوق النشر يفضل معاه.
+الترخيص: كل الحقوق محفوظة — الاستخدام الشخصي مجاني، وممنوع نسخ الكود أو تعديله أو إعادة توزيعه أو بيعه من غير إذن كتابي من صاحبه.
