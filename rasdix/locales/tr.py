@@ -907,3 +907,7 @@ TR.update({
     "rep_cost_cov": "Satırların yalnızca %{pct} kadarında maliyet var. Maliyeti olmayan satırlar sıfır maliyetle sayılır, bu yüzden kâr ve marj gerçekte olduğundan yüksek görünür. Maliyet sütununu ekleyip yeniden yükleyin.",
     "rep_cost_cov_label": "Maliyeti olan satırlar"
 })
+
+TR.update({
+    "cmp_revenue": "Ciro"
+})

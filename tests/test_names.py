@@ -100,3 +100,11 @@ def test_report_warns_when_cost_is_missing(frame):
     full = reports.build_excel(frame, "en", "EGP")
     txt2 = " ".join(" ".join(map(str, r)) for r in pd.read_excel(io.BytesIO(full), sheet_name=0, header=None).astype(str).values.tolist())
     assert "have a cost" not in txt2
+
+
+def test_every_key_used_by_the_compare_page_exists():
+    """A missing key shows its raw name on the page, like 'cmp_revenue' did."""
+    from rasdix import i18n
+    for key in ("cmp_revenue", "cmp_same_cust", "cmp_lost", "cmp_new", "cmp_lead", "cmp_week_title", "cmp_cust_title", "cmp_prod_title"):
+        assert key in i18n.EN, key
+        assert i18n.tr("ar", key) != key, key

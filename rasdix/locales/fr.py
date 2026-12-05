@@ -902,3 +902,7 @@ FR.update({
     "rep_cost_cov": "Seulement {pct}% des lignes ont un coût. Les lignes sans coût sont comptées à coût zéro, donc le bénéfice et la marge affichés sont plus élevés que la réalité. Ajoutez une colonne de coût et importez à nouveau.",
     "rep_cost_cov_label": "Lignes avec un coût"
 })
+
+FR.update({
+    "cmp_revenue": "Chiffre d'affaires"
+})

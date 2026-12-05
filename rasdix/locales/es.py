@@ -907,3 +907,7 @@ ES.update({
     "rep_cost_cov": "Solo el {pct}% de las filas tienen coste. Las filas sin coste se cuentan con coste cero, así que el beneficio y el margen son más altos que la realidad. Añade una columna de coste y vuelve a cargar.",
     "rep_cost_cov_label": "Filas con coste"
 })
+
+ES.update({
+    "cmp_revenue": "Ingresos"
+})
