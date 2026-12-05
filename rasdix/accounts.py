@@ -11,6 +11,7 @@ import hmac
 import json
 import os
 import secrets
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -25,6 +26,9 @@ def _users_path() -> Path:
 
 
 USERS_PATH = _users_path()
+MAX_FAILS = 5                # wrong passwords in a row before a short stop
+FAIL_WINDOW = 15 * 60        # the window those failures are counted in, in seconds
+LOCK_SECONDS = 5 * 60        # how long the stop lasts
 ROLES = ("admin", "analyst", "viewer")
 ITERATIONS = 200_000
 
@@ -152,3 +156,72 @@ def can(role: str | None, action: str) -> bool:
     if not role:
         return True
     return action in PERMISSIONS.get(role, set())
+
+
+# ---- too many wrong passwords ---------------------------------------------------------------
+# Kept in its own small file, not in users.json: a wrong password must not rewrite the accounts
+# file, and a locked account is a session fact, not part of the user record.
+
+def _attempts_path() -> Path:
+    env = os.environ.get("RASDIX_ATTEMPTS")
+    if env:
+        return Path(env)
+    return paths.data_dir() / "login_attempts.json"
+
+
+def _attempts() -> dict:
+    p = _attempts_path()
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_attempts(data: dict) -> None:
+    p = _attempts_path()
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        paths.replace_with_retry(tmp, p)
+    except OSError:
+        pass                     # a machine that cannot write this must still allow a sign-in
+
+
+def locked_for(name: str, now: float | None = None) -> int:
+    """Seconds left on the stop for this name, 0 when it may try now."""
+    rec = _attempts().get((name or "").strip().lower()) or {}
+    until = float(rec.get("until") or 0)
+    now = time.time() if now is None else now
+    return max(0, int(round(until - now)))
+
+
+def login(name: str, password: str, path: Path | None = None) -> tuple[str, User | None]:
+    """Sign in, counting wrong passwords. Returns ('ok'|'bad'|'locked', user).
+
+    Five wrong passwords inside fifteen minutes stop that name for five minutes. The count is per
+    name on this machine: it is not a defence against someone who can copy the files, it stops the
+    obvious guessing at a shared desk.
+    """
+    key = (name or "").strip().lower()
+    now = time.time()
+    data = _attempts()
+    rec = data.get(key) or {"fails": 0, "first": now, "until": 0}
+    if rec.get("until") and rec["until"] > now:
+        return "locked", None
+    user = check_password(name, password, path)
+    if user is not None:
+        data.pop(key, None)      # a good password clears the count
+        _save_attempts(data)
+        return "ok", user
+    if now - float(rec.get("first") or 0) > FAIL_WINDOW:
+        rec = {"fails": 0, "first": now, "until": 0}
+    rec["fails"] = int(rec.get("fails") or 0) + 1
+    if rec["fails"] >= MAX_FAILS:
+        rec["until"] = now + LOCK_SECONDS
+        rec["fails"] = 0
+        rec["first"] = now
+    data[key] = rec
+    _save_attempts(data)
+    return ("locked" if rec.get("until", 0) > now else "bad"), None

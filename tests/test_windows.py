@@ -181,3 +181,51 @@ def test_a_cursor_that_cannot_take_a_timeout_is_left_alone():
 def test_select_into_is_refused_for_sql_server():
     assert dbconnect.is_select("SELECT * INTO backup FROM sales") is False
     assert dbconnect.is_select("select top 10 * from sales") is True
+
+
+# ---- wrong passwords cannot be guessed all night ------------------------------------------------
+
+def test_five_wrong_passwords_stop_the_name_for_five_minutes(tmp_path, monkeypatch):
+    from rasdix import accounts
+
+    monkeypatch.setenv("RASDIX_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("RASDIX_ATTEMPTS", str(tmp_path / "attempts.json"))
+    accounts.create_user("sara", "correct horse battery", "admin")
+    for _ in range(accounts.MAX_FAILS - 1):
+        assert accounts.login("sara", "wrong")[0] == "bad"
+    assert accounts.login("sara", "wrong")[0] == "locked"
+    # even the right password waits: that is what the stop is for
+    assert accounts.login("sara", "correct horse battery")[0] == "locked"
+    assert 0 < accounts.locked_for("sara") <= accounts.LOCK_SECONDS
+
+
+def test_a_good_password_clears_the_count(tmp_path, monkeypatch):
+    from rasdix import accounts
+
+    monkeypatch.setenv("RASDIX_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("RASDIX_ATTEMPTS", str(tmp_path / "attempts.json"))
+    accounts.create_user("omar", "another long password", "analyst")
+    for _ in range(accounts.MAX_FAILS - 1):
+        accounts.login("omar", "nope")
+    status, user = accounts.login("omar", "another long password")
+    assert status == "ok" and user.name == "omar"
+    assert accounts.locked_for("omar") == 0
+    # the counter started again: four more wrong ones are not a lock
+    for _ in range(accounts.MAX_FAILS - 1):
+        assert accounts.login("omar", "nope")[0] == "bad"
+
+
+def test_the_stop_ends_by_itself(tmp_path, monkeypatch):
+    from rasdix import accounts
+
+    monkeypatch.setenv("RASDIX_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("RASDIX_ATTEMPTS", str(tmp_path / "attempts.json"))
+    accounts.create_user("nour", "yet another password", "viewer")
+    for _ in range(accounts.MAX_FAILS):
+        accounts.login("nour", "bad")
+    assert accounts.locked_for("nour") > 0
+    import time as _t
+    real = _t.time
+    monkeypatch.setattr(accounts.time, "time", lambda: real() + accounts.LOCK_SECONDS + 1)
+    status, user = accounts.login("nour", "yet another password")
+    assert status == "ok" and user is not None

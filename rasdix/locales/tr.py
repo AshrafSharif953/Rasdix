@@ -521,6 +521,7 @@ TR.update({
     "auth_pass": "Parola",
     "auth_go": "Giriş yap",
     "auth_bad": "Kullanıcı adı veya parola yanlış.",
+    "auth_locked": "Çok fazla yanlış parola. Yaklaşık {mins} dakika sonra tekrar deneyin.",
     "auth_signout": "Çıkış yap",
     "auth_who": "Giriş yapan",
     "auth_create": "Hesabı oluştur",

@@ -39,8 +39,12 @@ ALIASES = {
                  "العملة", "عملة", "نوع العملة", "كود العملة"],
 }
 
-CANCEL_WORDS = {"cancelled", "canceled", "cancel", "returned", "refunded", "void", "failed", "rejected",
-                "ملغي", "ملغى", "ملغية", "الغاء", "إلغاء", "مرتجع", "مسترجع", "فشل", "مرفوض"}
+# A cancelled order never happened, so it is not revenue. A return did happen and the money came back:
+# its row carries a negative amount and must stay in revenue, or every total is overstated by the
+# value of the returns. The two were one list, and that made revenue too high on any file with returns.
+CANCEL_WORDS = {"cancelled", "canceled", "cancel", "void", "failed", "rejected",
+                "ملغي", "ملغى", "ملغية", "الغاء", "إلغاء", "فشل", "مرفوض"}
+RETURN_WORDS = ("return", "refund", "credit note", "مرتجع", "مرتجعات", "مسترجع", "استرجاع", "ارجاع", "إرجاع", "رد")
 
 
 def _norm(s: str) -> str:
@@ -398,8 +402,11 @@ def standardize(df: pd.DataFrame, mapping: dict[str, str | None], dayfirst: bool
     if status is not None:
         cancel = {_norm(w) for w in CANCEL_WORDS}
         out["cancelled"] = status.isin(cancel).fillna(False).astype(bool)
+        # a return is not a cancellation: it keeps its negative row in the totals
+        out["returned"] = status.map(lambda v: any(_norm(w) in str(v) for w in RETURN_WORDS)).fillna(False).astype(bool)
     else:
         out["cancelled"] = False
+        out["returned"] = False
     if "date" in out:
         out["month"] = out["date"].dt.to_period("M").dt.to_timestamp()
     out["currency"] = _row_currency(df, mapping)

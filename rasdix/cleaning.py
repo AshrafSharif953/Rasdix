@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from . import loader, names
+from . import loader, names, schema
 
 
 @dataclass
@@ -27,7 +27,7 @@ def _canon_text(s: pd.Series) -> pd.Series:
     return s.map(names.norm).astype("string")
 
 
-_RETURN_WORDS = ("return", "refund", "مرتجع", "مرتجعات", "مسترجع", "استرجاع", "ارجاع", "إرجاع", "رد")
+_RETURN_WORDS = schema.RETURN_WORDS      # one list, so cleaning and the totals agree on what a return is
 
 
 def _return_like(df: pd.DataFrame) -> pd.Series:

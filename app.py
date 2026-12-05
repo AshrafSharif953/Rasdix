@@ -384,12 +384,15 @@ def auth_gate():
         name = st.text_input(t("auth_user"))
         pw = st.text_input(t("auth_pass"), type="password")
         if st.form_submit_button(t("auth_go"), type="primary"):
-            u = accounts.check_password(name, pw)
+            status, u = accounts.login(name, pw)
             if u:
                 st.session_state["user"] = u.name
                 log("sign_in")
                 st.rerun()
-            st.error(t("auth_bad"))
+            if status == "locked":
+                st.error(t("auth_locked", mins=max(1, round(accounts.locked_for(name) / 60))))
+            else:
+                st.error(t("auth_bad"))
 
 
 def users_panel():

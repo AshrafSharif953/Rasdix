@@ -519,6 +519,7 @@ FR.update({
     "auth_pass": "Mot de passe",
     "auth_go": "Se connecter",
     "auth_bad": "Nom d'utilisateur ou mot de passe incorrect.",
+    "auth_locked": "Trop de mots de passe incorrects. Réessayez dans environ {mins} minutes.",
     "auth_signout": "Se déconnecter",
     "auth_who": "Connecté en tant que",
     "auth_create": "Créer le compte",

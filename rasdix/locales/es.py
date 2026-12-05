@@ -524,6 +524,7 @@ ES.update({
     "auth_pass": "Contraseña",
     "auth_go": "Entrar",
     "auth_bad": "Usuario o contraseña incorrectos.",
+    "auth_locked": "Demasiadas contraseñas incorrectas. Inténtalo de nuevo en unos {mins} minutos.",
     "auth_signout": "Salir",
     "auth_who": "Sesión de",
     "auth_create": "Crear la cuenta",
