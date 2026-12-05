@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.65.6` · `276 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.65.7` · `276 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -128,23 +128,11 @@ The online build is for looking, not for real company data: the file goes to the
 
 `data/sample_store.csv` is included with problems planted on purpose: a product sold below cost, thin margins, a fading seller, a price jump, a five-day outage, a demand spike and a cancellation wave. `data/sample_messy.csv` exercises the cleaning studio.
 
-## What the professor asked for
-
-His words, and where each one stands:
-
-| What he asked | Where it is |
-|---|---|
-| Publish it online on a free host | Two live demos: Streamlit Community Cloud and Render. Vercel cannot run a Streamlit app (it needs a Python server that stays up), so the free hosts used are the ones that can. |
-| Say which AI tool built it | Built with Instinct (an AI agent) on Python and Streamlit. The app itself uses no AI: every number is a calculation. An optional model can be connected by the user for wording only, off by default. |
-| Handle data problems like Excel does, by programming not AI | Cleaning studio: missing values, duplicates, bad dates, negatives, outliers with per-column actions, name variants, all deterministic code, one click, with a log. |
-| Export those changes to Excel | Cleaned file as Excel with a Changes sheet, or CSV; plus the full report as Excel. |
-| Focus on online more than Windows | Two online deployments are live; the Windows build is still produced for offline work with real company data. |
-
 ## Known limits
 
 - The Windows exe and installer have not been run on a real Windows desktop by the author. CI builds them and checks the bundle, nothing more.
 - No code signing: SmartScreen warns on first run.
-- PostgreSQL, MySQL and SQL Server have not been run against a real server by the author; the code path, the read-only guard, the row cap and the password handling are covered by tests against SQLite. SQL Server also needs Microsoft's ODBC driver on the machine.
+- PostgreSQL 16.2 (50,000 rows) and MariaDB 10.11 (20,000 rows) were run against real local servers: connection, table list, columns, preview, column roles, full read, a manual query, a refused write, a read-only user, the 20-second timeout and the row cap all behaved. SQL Server has not been run against a real server, and it also needs Microsoft's ODBC driver on the machine.
 - The online trial cannot reach a database server. It accepts an uploaded SQLite file instead.
 - Database connections do not force TLS from inside the app: for a server across the internet, use the server's own TLS setting (PostgreSQL `sslmode`, MySQL `require_secure_transport`) or a tunnel. On a local network this does not come up.
 - The online trial runs on a free tier with about 512 MB of memory, so a very large file can fail there while the desktop build handles it.
