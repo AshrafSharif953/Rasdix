@@ -5,6 +5,7 @@ work away. Nothing leaves the machine: it is a file next to the app, not a servi
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import pickle
@@ -28,7 +29,13 @@ def _dir() -> Path:
 
 
 def _key(user: str | None) -> str:
-    clean = re.sub(r"[^A-Za-z0-9_.-]+", "_", (user or "default")).strip("._")[:40]
+    """A file name for one user's saved work. ASCII names are kept as they are; a name with Arabic
+    (or any other non-ASCII) letters would otherwise collapse to nothing and two users would end up
+    sharing one saved project, so the cleaned name carries a short hash of the original."""
+    raw = (user or "default").strip() or "default"
+    clean = re.sub(r"[^A-Za-z0-9_.-]+", "_", raw).strip("._")[:40]
+    if clean != raw:
+        clean = (clean or "user") + "-" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
     return clean or "default"
 
 
@@ -48,7 +55,7 @@ def _write_private(path: Path, data: bytes) -> None:
         os.chmod(tmp, 0o600)
     except OSError:
         pass
-    tmp.replace(path)
+    paths.replace_with_retry(tmp, path)
 
 
 def save_project(user: str | None, *, raw: pd.DataFrame | None, mapping: dict | None = None,

@@ -67,7 +67,7 @@ def _write(users: dict, path: Path | None = None) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(".tmp")
     tmp.write_text(json.dumps(users, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(p)
+    paths.replace_with_retry(tmp, p)
     try:
         os.chmod(p, 0o600)
     except OSError:

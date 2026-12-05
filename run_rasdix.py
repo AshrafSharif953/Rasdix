@@ -11,8 +11,43 @@ import socket
 import sys
 import threading
 import time
+import traceback
 import webbrowser
+from datetime import datetime
 from pathlib import Path
+
+
+def log_file() -> Path:
+    """Where a start-up failure goes. A windowed exe has no console, so without this a crash on a
+    Windows machine is completely silent: the window blinks and nothing else happens."""
+    try:
+        from rasdix.paths import data_dir
+        folder = data_dir() / "logs"
+        folder.mkdir(parents=True, exist_ok=True)
+        return folder / "rasdix.log"
+    except Exception:
+        return Path(os.environ.get("TEMP") or ".") / "rasdix.log"
+
+
+def log(text: str) -> None:
+    try:
+        with open(log_file(), "a", encoding="utf-8") as fh:
+            fh.write(f"{datetime.now():%Y-%m-%d %H:%M:%S}  {text}\n")
+    except OSError:
+        pass
+
+
+def say(text: str) -> None:
+    """Tell the user something on Windows, where a double-clicked exe has nowhere to print."""
+    log(text)
+    if sys.platform.startswith("win"):
+        try:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(None, text, "Rasdix", 0x10)
+        except Exception:
+            pass
+    else:
+        print(text)
 
 
 def root() -> Path:
@@ -76,7 +111,14 @@ def main() -> int:
 
     base = root()
     from rasdix.paths import data_dir as app_data_dir
-    data = app_data_dir()                 # one folder for everything the app writes, never the program folder
+    try:
+        data = app_data_dir()             # one folder for everything the app writes, never the program folder
+        data.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        say("Rasdix cannot use its data folder.\n\n" + str(exc) +
+            "\n\nIf Windows is blocking writes to %LOCALAPPDATA%, fix the permission or set RASDIX_DATA "
+            "to a folder you can write to.")
+        return 1
     move_old_data(data)
     os.environ.setdefault("RASDIX_PROJECTS", str(data / "projects"))
     os.environ.setdefault("RASDIX_SOURCES", str(data / "sources.json"))
@@ -84,10 +126,16 @@ def main() -> int:
     os.environ.setdefault("STREAMLIT_GLOBAL_DEVELOPMENT_MODE", "false")
 
     if "--import-due" in sys.argv:
-        # started by the Windows Task Scheduler: do the weekly imports that are due and exit, no window, no browser
+        # started by the Windows Task Scheduler: do the weekly imports that are due and exit, no window, no browser.
+        # The exit code is what Task Scheduler shows as the last result, so a failure must not exit 0.
         from rasdix import imports
-        imports.run_due(trigger="task")
-        return 0
+        try:
+            done = imports.run_due(trigger="task")
+            log(f"import-due: {len(done)} source(s) imported")
+            return 0
+        except Exception as exc:
+            log("import-due failed: " + repr(exc) + "\n" + traceback.format_exc())
+            return 1
 
     port = free_port()
     app = base / "app.py"
@@ -114,12 +162,9 @@ def main() -> int:
         stcli.main()
     except SystemExit:
         return 0
-    except Exception as exc:  # keep the window open long enough to read the error
-        print("Rasdix could not start:", exc)
-        try:
-            input("Press Enter to close...")
-        except Exception:
-            pass
+    except Exception as exc:  # a windowed exe has no console: the message has to be a dialog plus a log line
+        say("Rasdix could not start: " + str(exc) + "\n\nDetails were written to:\n" + str(log_file()) +
+            "\n\n" + traceback.format_exc(limit=3))
         return 1
     return 0
 

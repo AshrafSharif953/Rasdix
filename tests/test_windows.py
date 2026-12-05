@@ -1,0 +1,144 @@
+"""Windows-only paths that the Linux test machine cannot run: file names, user keys, absolute sources,
+the weekly-task exit code and the two error messages a Windows user actually hits (a missing ODBC
+driver, a server that does not answer). Everything here is decided by ordinary Python, so it runs
+everywhere and would have caught the bug on any machine."""
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from rasdix import dbconnect, imports, paths, sources, store
+
+
+# ---- file names ---------------------------------------------------------------------------------
+
+def test_arabic_name_is_kept_as_it_is():
+    assert paths.safe_name("تقرير المبيعات ٢٠٢٥.csv") == "تقرير المبيعات ٢٠٢٥.csv"
+
+
+@pytest.mark.parametrize("given", ['sales:2025?.csv', 'a<b>c|d.csv', 'x"y.csv', "back\\slash.csv"])
+def test_characters_windows_refuses_are_replaced(given):
+    out = paths.safe_name(given)
+    assert not (set(out) & set('<>:"/\\|?*')), out
+    assert out.endswith(".csv")
+
+
+def test_a_path_sent_as_a_name_becomes_just_the_name():
+    assert paths.safe_name("../../etc/passwd") == "passwd"
+    assert paths.safe_name(r"C:\Users\you\Desktop\sales.xlsx") == "sales.xlsx"
+
+
+def test_a_windows_device_name_is_made_safe():
+    assert paths.safe_name("CON") != "CON"
+    assert paths.safe_name("nul.csv").upper() != "NUL.CSV"
+
+
+def test_a_very_long_name_is_shortened_but_keeps_its_extension():
+    out = paths.safe_name("ا" * 300 + ".xlsx")
+    assert len(out) < 100 and out.endswith(".xlsx")
+
+
+def test_an_empty_name_still_gives_a_file():
+    assert paths.safe_name("") == "file"
+    assert paths.safe_name("...") == "file"
+
+
+# ---- one saved project per user ----------------------------------------------------------------
+
+def test_two_arabic_user_names_do_not_share_one_saved_project():
+    assert store._key("أشرف") != store._key("محمد")
+    assert store._key("أشرف").isascii() and len(store._key("أشرف")) < 60
+
+
+def test_ascii_user_names_keep_their_old_file_name():
+    assert store._key("Ashraf") == "Ashraf"
+    assert store._key(None) == "default"
+
+
+# ---- a saved source is stored as an absolute path ----------------------------------------------
+
+def test_a_relative_source_path_is_saved_absolute(tmp_path, monkeypatch):
+    (tmp_path / "sales.csv").write_text("date,revenue\n2025-01-01,5\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("RASDIX_SOURCES", str(tmp_path / "sources.json"))
+    rec = sources.add("file", "sales.csv")
+    assert Path(rec["path"]).is_absolute()
+    assert Path(rec["path"]) == (tmp_path / "sales.csv").resolve()
+
+
+# ---- the weekly task ---------------------------------------------------------------------------
+
+def test_schtasks_output_that_cannot_be_decoded_is_not_a_failure(monkeypatch):
+    class Done:
+        returncode = 0
+        stdout = "تم إنشاء المهمة بنجاح"
+        stderr = ""
+
+    monkeypatch.setattr(sys, "platform", "win32")
+    monkeypatch.setattr(imports.subprocess, "run", lambda *a, **k: Done())
+    assert imports._schtasks(["/Query", "/TN", imports.TASK_NAME])[0] == 0
+
+
+def test_import_due_exits_non_zero_when_the_import_raises(monkeypatch, tmp_path):
+    """Task Scheduler shows the exit code as the last run result: a crash must not look like success."""
+    monkeypatch.setattr(sys, "argv", ["Rasdix.exe", "--import-due"])
+    monkeypatch.setenv("RASDIX_DATA", str(tmp_path))
+
+    def boom(*a, **k):
+        raise RuntimeError("source exploded")
+
+    monkeypatch.setattr(imports, "run_due", boom)
+    import run_rasdix
+    assert run_rasdix.main() == 1
+    log = (tmp_path / "logs" / "rasdix.log").read_text(encoding="utf-8")
+    assert "import-due failed" in log and "source exploded" in log
+
+
+# ---- the two Windows error messages ------------------------------------------------------------
+
+def test_a_missing_sql_server_odbc_driver_is_not_reported_as_a_bad_query():
+    exc = Exception("('IM002', '[IM002] [Microsoft][ODBC Driver Manager] Data source name not found "
+                    "and no default driver specified')")
+    assert dbconnect._reason(exc) == "driver_missing"
+
+
+def test_a_server_that_does_not_answer_is_a_network_error():
+    exc = Exception("('08001', '[08001] [Microsoft][ODBC Driver 18 for SQL Server]TCP Provider: "
+                    "Error code 0x2749')")
+    assert dbconnect._reason(exc) == "net_error"
+
+
+def test_a_refused_login_is_an_auth_error():
+    exc = Exception("('28000', '[28000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]"
+                    "Login failed for user \\'sa\\'.')")
+    assert dbconnect._reason(exc) == "auth_error"
+
+
+# ---- the data folder ---------------------------------------------------------------------------
+
+def test_writable_reports_the_data_folder_state(tmp_path, monkeypatch):
+    monkeypatch.setenv("RASDIX_DATA", str(tmp_path / "data"))
+    assert paths.writable() is True
+    assert (tmp_path / "data").is_dir()
+
+
+def test_a_replace_that_is_briefly_locked_is_retried(tmp_path, monkeypatch):
+    target = tmp_path / "sources.json"
+    target.write_text("old", encoding="utf-8")
+    tmp = tmp_path / "sources.tmp"
+    tmp.write_text("new", encoding="utf-8")
+    calls = {"n": 0}
+    real = paths.os.replace
+
+    def flaky(src, dst):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise PermissionError("held open by an antivirus scan")
+        return real(src, dst)
+
+    monkeypatch.setattr(paths.os, "replace", flaky)
+    monkeypatch.setattr(paths.time, "sleep", lambda s: None)
+    paths.replace_with_retry(tmp, target)
+    assert target.read_text(encoding="utf-8") == "new"
+    assert calls["n"] == 3

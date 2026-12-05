@@ -59,6 +59,14 @@ def t(key: str, **kw) -> str:
     return i18n.tr(lang(), key, **kw)
 
 
+def data_folder_banner() -> None:
+    """A read-only or locked profile: say it once, instead of failing at the first save."""
+    if "_data_ok" not in st.session_state:
+        st.session_state["_data_ok"] = paths.writable()
+    if not st.session_state["_data_ok"]:
+        st.error(t("data_folder_error", path=str(paths.data_dir())))
+
+
 def tw(key: str, **kw) -> str:
     """On the online copy some lines have to say the file goes to a server, not stay on the device."""
     if webmode.is_web():
@@ -2170,6 +2178,9 @@ def _db_source_form() -> None:
         c3, c4 = st.columns(2)
         parts["database"] = c3.text_input(t("db_name"), key="db_name")
         parts["user"] = c4.text_input(t("db_user"), key="db_user")
+        if dialect == "mssql":
+            _drv = d.odbc_drivers()
+            st.caption(t("db_odbc_found", drivers=", ".join(_drv) if _drv else "-"))
         pwd = st.text_input(t("db_pass"), type="password", key="db_pass", help=t("db_pass_help"))
     if st.button(t("db_test"), key="db_test"):
         url = ""
@@ -2244,7 +2255,7 @@ def _web_db_upload() -> None:
         return
     folder = paths.data_dir() / "db_uploads"
     folder.mkdir(parents=True, exist_ok=True)
-    target = folder / (Path(up.name).name or "upload.db")
+    target = folder / paths.safe_name(up.name or "upload.db")
     target.write_bytes(up.getvalue())
     url = "sqlite:///" + str(target)
     tables, err = dbconnect.list_tables(url)
@@ -2340,6 +2351,7 @@ def page_sources():
         st.subheader(t("wk_title"))
         st.caption(t("wk_intro"))
         _tk = st.checkbox(t("wk_task"), value=imports.task_enabled(), key="wk_task_box")
+        st.caption(t("wk_task_note"))
         if _tk != imports.task_enabled() and st.session_state.get("_wk_task_last") != _tk:
             st.session_state["_wk_task_last"] = _tk
             _res = imports.set_task(_tk)
@@ -2376,7 +2388,7 @@ def page_sources():
         if _up is not None:
             _inbox = paths.data_dir() / "inbox"
             _inbox.mkdir(parents=True, exist_ok=True)
-            _dest = _inbox / _up.name
+            _dest = _inbox / paths.safe_name(_up.name)
             _dest.write_bytes(_up.getbuffer())
             _picked = str(_dest.resolve())
             st.caption(t("src_picked", name=_up.name))
@@ -2735,6 +2747,7 @@ def _pick(g):
 
 def main():
     init_state()
+    data_folder_banner()
     if not webmode.is_web() and not S("_wk_checked"):
         st.session_state["_wk_checked"] = True          # once per session: an import that came due while the app was closed
         try:

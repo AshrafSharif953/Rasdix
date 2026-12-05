@@ -37,12 +37,25 @@ def log_file() -> Path:
 
 
 def record(entry: dict) -> None:
-    """Add one line to the import log, keeping the file to the last MAX_LOG lines."""
+    """Add one line to the import log, keeping the file to about the last MAX_LOG lines.
+
+    Appended rather than rewritten: on Windows the app and the scheduled task can write here at the
+    same time, and a rewrite by one of them would drop the other's line. A log write must never be
+    the reason an import is reported as failed, so every error here is swallowed.
+    """
     path = log_file()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
-    lines.append(json.dumps(entry, ensure_ascii=False))
-    path.write_text("\n".join(lines[-MAX_LOG:]) + "\n", encoding="utf-8")
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        if path.stat().st_size > MAX_LOG * 400:          # roughly twice the lines we keep: trim once
+            lines = path.read_text(encoding="utf-8").splitlines()
+            if len(lines) > MAX_LOG:
+                tmp = path.with_suffix(".jsonl.tmp")
+                tmp.write_text("\n".join(lines[-MAX_LOG:]) + "\n", encoding="utf-8")
+                paths.replace_with_retry(tmp, path)
+    except OSError:
+        pass
 
 
 def read_log(limit: int = 30) -> list[dict]:
@@ -191,9 +204,16 @@ def task_command() -> list[str] | None:
 
 
 def _schtasks(args: list[str]) -> tuple[int, str]:
+    """Run schtasks. Output is decoded leniently on purpose: on an Arabic Windows the tool answers in
+    the OEM code page, and a strict decode raised UnicodeDecodeError, which read as "the task failed"
+    even when it had been created."""
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    p = subprocess.run(["schtasks", *args], capture_output=True, text=True, timeout=30, creationflags=flags)
-    return p.returncode, (p.stdout or p.stderr or "").strip()
+    try:
+        p = subprocess.run(["schtasks", *args], capture_output=True, text=True,
+                           errors="replace", timeout=30, creationflags=flags)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return 1, type(exc).__name__
+    return p.returncode, ((p.stdout or "") + (p.stderr or "")).strip()
 
 
 def task_enabled() -> bool:

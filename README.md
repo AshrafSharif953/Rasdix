@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.65.8` · `276 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.65.9` · `295 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -132,7 +132,7 @@ The online build is for looking, not for real company data: the file goes to the
 
 ## Known limits
 
-- The Windows exe and installer have not been run on a real Windows desktop by the author. CI builds them and checks the bundle, nothing more.
+- The Windows build was run on a real Windows desktop on 2026-12-05: the installer went on and the app opened and worked. Still untested: the code signing, the weekly import task through Task Scheduler, and a real SQL Server connection.
 - No code signing: SmartScreen warns on first run.
 - PostgreSQL 16.2 (50,000 rows) and MariaDB 10.11 (20,000 rows) were run against real local servers: connection, table list, columns, preview, column roles, full read, a manual query, a refused write, a read-only user, the 20-second timeout and the row cap all behaved. SQL Server has not been run against a real server, and it also needs Microsoft's ODBC driver on the machine.
 - The online trial cannot reach a database server. It accepts an uploaded SQLite file instead.
@@ -163,7 +163,7 @@ Bugs, questions and ideas: [open an issue](https://github.com/AshrafSharif953/Ra
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 276 tests
+python -m pytest -q                      # 295 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 

@@ -96,10 +96,25 @@ def _engine(url: str):
     return create_engine(url, **opts)
 
 
+def odbc_drivers() -> list[str]:
+    """The ODBC drivers this machine has. SQL Server needs one installed beside the app."""
+    try:
+        import pyodbc
+        return [str(d) for d in pyodbc.drivers()]
+    except Exception:
+        return []
+
+
 def _reason(exc: Exception) -> str:
     name = type(exc).__name__.lower()
     text = str(exc).lower()
     if isinstance(exc, ModuleNotFoundError) or "no module named" in text:
+        return "driver_missing"
+    # pyodbc with no SQL Server ODBC driver installed: IM002 / "Data source name not found".
+    # Without this the message came out as "bad query", which sends the user looking in the wrong place.
+    if ("im002" in text or "data source name not found" in text or "no default driver" in text
+            or "driver not found" in text or "can't open lib" in text or "file not found" in text
+            and "odbc" in text):
         return "driver_missing"
     if "timeout" in text or "timed out" in text:
         return "timeout"
@@ -107,7 +122,10 @@ def _reason(exc: Exception) -> str:
         return "auth_error"
     if "does not exist" in text or "unknown database" in text or "cannot open" in text or "unable to open" in text:
         return "bad_db"
-    if "could not connect" in text or "connection refused" in text or "could not translate" in text or "name or service" in text:
+    if ("could not connect" in text or "connection refused" in text or "could not translate" in text
+            or "name or service" in text or "08001" in text or "tcp provider" in text
+            or "network-related" in text or "server was not found" in text or "error locating server" in text
+            or "no such host" in text or "getaddrinfo" in text):
         return "net_error"
     if "syntax" in text or "no such table" in text or "invalid object" in text or "column" in text:
         return "bad_query"

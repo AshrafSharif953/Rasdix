@@ -52,7 +52,7 @@ def _write(rows: list[dict]) -> None:
         os.chmod(tmp, 0o600)
     except OSError:
         pass
-    tmp.replace(path)
+    paths.replace_with_retry(tmp, path)
 
 
 def _id(kind: str, path: str, query: str | None) -> str:
@@ -70,7 +70,8 @@ def add(kind: str, path: str, query: str | None = None, label: str = "") -> dict
     p = str(path or "").strip()
     if not p:
         raise ValueError("no_path")
-    target = Path(p).expanduser()
+    # absolute, so the same source still reads when the weekly task starts it from C:\Windows\System32
+    target = Path(p).expanduser().resolve()
     if kind in REMOTE:
         return _add_remote(kind, p, (query or "").strip(), label)
     if kind in ("file", "folder"):
