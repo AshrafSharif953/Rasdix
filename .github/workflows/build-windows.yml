@@ -73,3 +73,6 @@ jobs:
             dist/Rasdix-Setup-${{ steps.ver.outputs.version }}.exe
             dist/Rasdix-windows-${{ steps.ver.outputs.version }}.zip
           make_latest: true
+          # a draft until someone has run the exe and said it works: the download button on the
+          # landing page points at releases/latest, so nothing goes public unseen
+          draft: true

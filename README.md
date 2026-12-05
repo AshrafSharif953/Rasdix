@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.65.7` · `276 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.65.8` · `276 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -35,6 +35,8 @@ Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https:/
 | Overview | Report (Arabic PDF) |
 |---|---|
 | ![Overview](docs/screenshots/overview_ar.png) | ![Arabic PDF report](docs/screenshots/report_ar.png) |
+
+A full report you can open before running anything: [sample Arabic PDF report](docs/sample/rasdix-sample-report-ar.pdf) (built from the demo store, fake data).
 
 ---
 
@@ -143,6 +145,10 @@ The online build is for looking, not for real company data: the file goes to the
 - Clicking a bar opens that product's details on the products page; the other charts are read-only, so use the filters there.
 - Accounts, roles and the audit log separate users inside the app. On a shared machine, anyone with file access can read the files.
 
+## Contact
+
+Bugs, questions and ideas: [open an issue](https://github.com/AshrafSharif953/Rasdix/issues/new). That is the contact route for the project, and answers stay visible to everyone.
+
 ## Privacy
 
 - No telemetry, no tracking, no external calls in the core app.
@@ -161,7 +167,7 @@ python -m pytest -q                      # 276 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
-Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test, and the bundle check, then publishes a release.
+Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test and the bundle check, then uploads the installer to a **draft** release. A draft is not public and the download button does not point at it: someone runs the exe on a real Windows machine first, and the draft is published by hand once it works.
 
 ## Licence
 
