@@ -1141,7 +1141,7 @@ EN.update({
     'prv_off': 'Everything runs on this computer. There is no Rasdix server, no account with us, and nothing is uploaded.',
     'prv_store': 'The work is saved in one project file on this machine, plus a local log of what was loaded and changed. You can delete both from Settings.',
     'prv_out': 'Nothing leaves this machine unless you add an online source yourself (Google Sheets, SQL, Shopify). Those are read-only, and only the name of the setting is stored, never the password.',
-    'prv_lic': 'License: All rights reserved — free for personal use; copying, modifying, redistributing or selling the code needs written permission.',
+    'prv_lic': 'License: All rights reserved — free for personal and internal company use; copying, modifying, redistributing, selling or offering the code as a service needs written permission.',
 })
 
 AR.update({
@@ -1151,7 +1151,7 @@ AR.update({
     'prv_off': 'كل حاجة بتشتغل على الجهاز ده. مفيش سيرفر لرصدكس، مفيش حساب عندنا، ومفيش أي حاجة بتترفع.',
     'prv_store': 'الشغل بيتحفظ في ملف مشروع واحد على الجهاز، وجنبه سجل محلي باللي اتحمّل واتغير. تقدر تمسح الاتنين من الإعدادات.',
     'prv_out': 'مفيش حاجة بتخرج من الجهاز إلا لو انت ضفت مصدر أونلاين بنفسك (Google Sheets أو SQL أو Shopify). المصادر دي للقراءة فقط، وبنحفظ اسم الإعداد بس، مش الباسورد.',
-    'prv_lic': 'الترخيص: كل الحقوق محفوظة — الاستخدام الشخصي مجاني، وممنوع نسخ الكود أو تعديله أو إعادة توزيعه أو بيعه من غير إذن كتابي.',
+    'prv_lic': 'الترخيص: كل الحقوق محفوظة — الاستخدام الشخصي والداخلي في شركتك مجاني، وممنوع نسخ الكود أو تعديله أو إعادة توزيعه أو بيعه أو تقديمه كخدمة من غير إذن كتابي.',
 })
 
 EN.update({

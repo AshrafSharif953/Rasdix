@@ -725,7 +725,7 @@ FR.update({
     'prv_off': "Tout tourne sur cet ordinateur. Pas de serveur Rasdix, pas de compte chez nous, rien n'est envoyé.",
     'prv_store': 'Le travail est enregistré dans un fichier de projet local, avec un journal local des chargements et des modifications. Les deux se suppriment depuis les réglages.',
     'prv_out': 'Rien ne quitte cet ordinateur sauf si vous ajoutez vous-même une source en ligne (Google Sheets, SQL, Shopify). Elles sont en lecture seule et seul le nom du réglage est stocké, jamais le mot de passe.',
-    'prv_lic': 'Licence : tous droits réservés — gratuit pour un usage personnel ; copier, modifier, redistribuer ou vendre le code exige une autorisation écrite.',
+    'prv_lic': 'Licence : tous droits réservés — gratuit pour un usage personnel et interne en entreprise ; copier, modifier, redistribuer, vendre le code ou le proposer comme service exige une autorisation écrite.',
 })
 
 FR.update({

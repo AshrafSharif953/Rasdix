@@ -727,7 +727,7 @@ TR.update({
     'prv_off': 'Her şey bu bilgisayarda çalışır. Rasdix sunucusu yok, bizde hesap yok, hiçbir şey yüklenmez.',
     'prv_store': "Çalışma bu makinede tek bir proje dosyasında ve yüklenen/değişen şeylerin yerel kaydında tutulur. İkisini de Ayarlar'dan silebilirsiniz.",
     'prv_out': 'Siz kendiniz çevrimiçi bir kaynak eklemedikçe (Google Sheets, SQL, Shopify) hiçbir şey bu makineden çıkmaz. Bunlar salt okunurdur ve yalnızca ayarın adı saklanır, parola asla.',
-    'prv_lic': 'Lisans: Tüm hakları saklıdır — kişisel kullanım ücretsiz; kodu kopyalamak, değiştirmek, dağıtmak veya satmak yazılı izin gerektirir.',
+    'prv_lic': 'Lisans: Tüm hakları saklıdır — kişisel ve şirket içi kullanım ücretsiz; kodu kopyalamak, değiştirmek, dağıtmak, satmak veya hizmet olarak sunmak yazılı izin gerektirir.',
 })
 
 TR.update({
