@@ -2252,15 +2252,20 @@ def _web_db_upload() -> None:
         st.error(t("src_err_" + (err or "no_tables")))
         return
     table = st.selectbox(t("db_table"), tables, key="db_up_table")
-    df, perr = dbconnect.preview(url, table, limit=5000)
+    df, perr = dbconnect.preview(url, table)
     if df is None:
         st.error(t("src_err_" + (perr or "read_error")))
         return
     st.caption(t("db_preview", n=len(df)))
     st.dataframe(df, width="stretch", hide_index=True)
     if st.button(t("src_save"), key="db_up_save", type="primary"):
-        set_dataset(df, [Path(up.name).stem], dbconnect.suggest_mapping([str(c) for c in df.columns]) or None)
-        st.session_state["_src_loaded"] = f"{len(df):,}"
+        # the preview is ten rows; what the user came for is the whole table, under the row cap
+        whole, werr = dbconnect.run_query(url, dbconnect.table_query(url, table))
+        if whole is None:
+            st.error(t("src_err_" + (werr or "read_error")))
+            return
+        set_dataset(whole, [Path(up.name).stem], dbconnect.suggest_mapping([str(c) for c in whole.columns]) or None)
+        st.session_state["_src_loaded"] = f"{len(whole):,}"
         log("source_read", f"db upload · {len(df):,}")
         st.rerun()
 
