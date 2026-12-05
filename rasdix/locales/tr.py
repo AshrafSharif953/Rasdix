@@ -727,7 +727,7 @@ TR.update({
     'prv_off': 'Her şey bu bilgisayarda çalışır. Rasdix sunucusu yok, bizde hesap yok, hiçbir şey yüklenmez.',
     'prv_store': "Çalışma bu makinede tek bir proje dosyasında ve yüklenen/değişen şeylerin yerel kaydında tutulur. İkisini de Ayarlar'dan silebilirsiniz.",
     'prv_out': 'Siz kendiniz çevrimiçi bir kaynak eklemedikçe (Google Sheets, SQL, Shopify) hiçbir şey bu makineden çıkmaz. Bunlar salt okunurdur ve yalnızca ayarın adı saklanır, parola asla.',
-    'prv_lic': 'Lisans: PolyForm Internal Use 1.0.0 — şirket içinde ücretsiz kullanım.',
+    'prv_lic': 'Lisans: MIT — özgür ve açık kaynak: kullanın, değiştirin, paylaşın, satın bile; telif bildirimi kalsın yeter.',
 })
 
 TR.update({
@@ -896,6 +896,14 @@ TR.update({
     "names_ph": "شامبو = Shampoo",
     "names_apply": "Bu adları birleştir",
     "names_done": "{n} satır yeniden adlandırıldı.",
+    "bk_title": "Yedekleme ve geri yükleme",
+    "bk_what": "{n} dosya, {size} MB: kayıtlı çalışma, hesaplar, değişiklik günlüğü, kaynaklar ve panolar.",
+    "bk_export": "Yedek indir",
+    "bk_import": "Yedeği geri yükle (.zip)",
+    "bk_done": "{when} tarihli yedekten {n} dosya geri yüklendi.",
+    "bk_skipped": "Bu bilgisayardaki kopya daha yeni olduğu için dokunulmadı: {names}",
+    "bk_bad": "Bu dosya bir Rasdix yedeği değil.",
+    "bk_newer_app": "Bu yedek Rasdix'in daha yeni bir sürümüyle alınmış. Önce uygulamayı güncelleyin.",
     "names_sug_intro": "Dosyada aynı ürün iki adla duruyor gibi. Siz bir çifti işaretlemeden hiçbir şey değişmez.",
     "names_sug_pick": "Birleştirilecek çiftler",
     "names_sug_apply": "İşaretli çiftleri birleştir",

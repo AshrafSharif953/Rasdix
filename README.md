@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.62.1` · `205 tests` · `Python 3.10+` · `Licence: PolyForm Internal Use 1.0.0`
+`Version 0.63.0` · `212 tests` · `Python 3.10+` · `Licence: MIT`
 
 ![Home page, Arabic](docs/screenshots/home_ar.png)
 
@@ -149,7 +149,7 @@ His words, and where each one stands:
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 205 tests
+python -m pytest -q                      # 212 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
@@ -157,7 +157,7 @@ Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, custome
 
 ## Licence
 
-PolyForm Internal Use 1.0.0. Free to use inside any company, including for commercial work. Not open source: redistributing, reselling, or renaming it is not allowed. See [LICENSE](LICENSE).
+MIT. Free and open source: use it, change it, share it, even sell it, as long as the copyright notice stays with it. No paid version, no licence key, no limits. See [LICENSE](LICENSE).
 
 ---
 
@@ -177,4 +177,4 @@ PolyForm Internal Use 1.0.0. Free to use inside any company, including for comme
 
 **الحدود**: نسخة ويندوز لسه ما اتجربتش على جهاز ويندوز حقيقي، والملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 
-الترخيص: PolyForm Internal Use 1.0.0 — مجاني للاستخدام الداخلي في أي شركة، وممنوع إعادة توزيعه أو بيعه.
+الترخيص: MIT — مفتوح المصدر ومجاني بالكامل. استخدمه وعدّله ووزّعه حتى للبيع، بشرط إن إشعار حقوق النشر يفضل معاه.

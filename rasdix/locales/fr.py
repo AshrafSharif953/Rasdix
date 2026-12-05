@@ -725,7 +725,7 @@ FR.update({
     'prv_off': "Tout tourne sur cet ordinateur. Pas de serveur Rasdix, pas de compte chez nous, rien n'est envoyé.",
     'prv_store': 'Le travail est enregistré dans un fichier de projet local, avec un journal local des chargements et des modifications. Les deux se suppriment depuis les réglages.',
     'prv_out': 'Rien ne quitte cet ordinateur sauf si vous ajoutez vous-même une source en ligne (Google Sheets, SQL, Shopify). Elles sont en lecture seule et seul le nom du réglage est stocké, jamais le mot de passe.',
-    'prv_lic': 'Licence : PolyForm Internal Use 1.0.0 — usage gratuit dans votre entreprise.',
+    'prv_lic': 'Licence : MIT — libre et open source : utilisez-le, modifiez-le, partagez-le, vendez-le même, en gardant la mention de copyright.',
 })
 
 FR.update({
@@ -891,6 +891,14 @@ FR.update({
     "names_ph": "شامبو = Shampoo",
     "names_apply": "Fusionner ces noms",
     "names_done": "{n} ligne(s) renommée(s).",
+    "bk_title": "Sauvegarde et restauration",
+    "bk_what": "{n} fichiers, {size} Mo : le travail enregistré, les comptes, le journal des modifications, les sources et les tableaux de bord.",
+    "bk_export": "Télécharger une sauvegarde",
+    "bk_import": "Restaurer une sauvegarde (.zip)",
+    "bk_done": "{n} fichier(s) restaurés depuis une sauvegarde faite le {when}.",
+    "bk_skipped": "Laissés tels quels car la copie sur cet ordinateur est plus récente : {names}",
+    "bk_bad": "Ce fichier n'est pas une sauvegarde Rasdix.",
+    "bk_newer_app": "Cette sauvegarde vient d'une version plus récente de Rasdix. Mettez l'app à jour d'abord.",
     "names_sug_intro": "Le fichier semble contenir le même produit sous deux noms. Rien ne change tant que vous ne cochez pas une paire.",
     "names_sug_pick": "Paires à fusionner",
     "names_sug_apply": "Fusionner les paires cochées",

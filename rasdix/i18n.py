@@ -1141,7 +1141,7 @@ EN.update({
     'prv_off': 'Everything runs on this computer. There is no Rasdix server, no account with us, and nothing is uploaded.',
     'prv_store': 'The work is saved in one project file on this machine, plus a local log of what was loaded and changed. You can delete both from Settings.',
     'prv_out': 'Nothing leaves this machine unless you add an online source yourself (Google Sheets, SQL, Shopify). Those are read-only, and only the name of the setting is stored, never the password.',
-    'prv_lic': 'License: PolyForm Internal Use 1.0.0 — free to use inside your own company.',
+    'prv_lic': 'License: MIT — free and open source: use it, change it, share it, even sell it, keeping the copyright notice.',
 })
 
 AR.update({
@@ -1151,7 +1151,7 @@ AR.update({
     'prv_off': 'كل حاجة بتشتغل على الجهاز ده. مفيش سيرفر لرصدكس، مفيش حساب عندنا، ومفيش أي حاجة بتترفع.',
     'prv_store': 'الشغل بيتحفظ في ملف مشروع واحد على الجهاز، وجنبه سجل محلي باللي اتحمّل واتغير. تقدر تمسح الاتنين من الإعدادات.',
     'prv_out': 'مفيش حاجة بتخرج من الجهاز إلا لو انت ضفت مصدر أونلاين بنفسك (Google Sheets أو SQL أو Shopify). المصادر دي للقراءة فقط، وبنحفظ اسم الإعداد بس، مش الباسورد.',
-    'prv_lic': 'الترخيص: PolyForm Internal Use 1.0.0 — مجاني للاستخدام جوه شركتك.',
+    'prv_lic': 'الترخيص: MIT — مفتوح المصدر ومجاني بالكامل. استخدمه وعدّله ووزّعه حتى للبيع، بشرط إن إشعار حقوق النشر يفضل معاه.',
 })
 
 EN.update({
@@ -1593,6 +1593,14 @@ EN.update({
     "names_ph": "شامبو = Shampoo",
     "names_apply": "Merge these names",
     "names_done": "{n} row(s) renamed.",
+    "bk_title": "Backup and restore",
+    "bk_what": "{n} files, {size} MB: the saved work, the accounts, the change log, the saved sources and the dashboards.",
+    "bk_export": "Download a backup",
+    "bk_import": "Put a backup back (a .zip file)",
+    "bk_done": "{n} file(s) restored from a backup made {when}.",
+    "bk_skipped": "Left alone because the copy on this machine is newer: {names}",
+    "bk_bad": "This is not a Rasdix backup file.",
+    "bk_newer_app": "This backup was made by a newer version of Rasdix. Update the app first.",
     "names_sug_intro": "The file looks like it holds the same product under two names. Nothing changes until you tick a pair.",
     "names_sug_pick": "Pairs to merge",
     "names_sug_apply": "Merge the ticked pairs",
@@ -1622,6 +1630,14 @@ AR.update({
     "names_ph": "شامبو = Shampoo",
     "names_apply": "وحّد الأسماء دي",
     "names_done": "اتغير اسم {n} صف.",
+    "bk_title": "نسخة احتياطية واستعادة",
+    "bk_what": "{n} ملف، {size} ميجا: الشغل المحفوظ، والحسابات، وسجل التغييرات، والمصادر، واللوحات.",
+    "bk_export": "نزّل نسخة احتياطية",
+    "bk_import": "رجّع نسخة احتياطية (ملف zip)",
+    "bk_done": "اترجّع {n} ملف من نسخة اتعملت في {when}.",
+    "bk_skipped": "سبناهم زي ما هما لأن اللي على الجهاز أحدث منهم: {names}",
+    "bk_bad": "الملف ده مش نسخة احتياطية من رصدكس.",
+    "bk_newer_app": "النسخة دي اتعملت بإصدار أحدث من رصدكس. حدّث البرنامج الأول.",
     "names_sug_intro": "الملف فيه أسماء ممكن تكون لنفس المنتج. مفيش حاجة بتتغير غير اللي هتعلّم عليه.",
     "names_sug_pick": "أزواج للدمج",
     "names_sug_apply": "دمج الأزواج المعلّمة",

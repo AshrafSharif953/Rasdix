@@ -8,6 +8,7 @@ banner, accounts) it is decided by rasdix/webmode.py, never by a separate copy o
 from __future__ import annotations
 
 import os
+import time
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,7 @@ from rasdix import __version__
 from rasdix import anomaly as anom
 from rasdix import assistant as asst
 from rasdix import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
-from rasdix import accounts, audit, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
+from rasdix import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
 from rasdix import autodash
 from rasdix import dashboards as dash
 from rasdix import products as prod
@@ -2264,12 +2265,36 @@ def page_dashboards():
             st.caption(str(exc)[:80])
 
 
+def backup_panel():
+    """Keep a copy of everything Rasdix saved, and put it back on a new machine."""
+    with st.expander(t("bk_title")):
+        info = backup.summary()
+        st.caption(t("bk_what", n=f"{info['files']:,}", size=f"{info['bytes'] / 1024 / 1024:.1f}"))
+        st.download_button(t("bk_export"), data=backup.export_bytes(),
+                           file_name=f"rasdix-backup-{time.strftime('%Y%m%d-%H%M')}.zip",
+                           mime="application/zip", width="stretch")
+        up = st.file_uploader(t("bk_import"), type=["zip"], key="bk_upload")
+        if up is not None:
+            res = backup.restore_bytes(up.getvalue())
+            if res["error"] == "not_a_backup":
+                st.error(t("bk_bad"))
+            elif res["error"] == "newer_format":
+                st.error(t("bk_newer_app"))
+            else:
+                st.success(t("bk_done", n=f"{len(res['restored']):,}", when=res["made_at"] or "-"))
+                if res["skipped_newer"]:
+                    st.warning(t("bk_skipped", names=", ".join(res["skipped_newer"][:6])))
+                if res["restored"]:
+                    audit.record("restore_backup", project_user(), f"{len(res['restored'])}")
+
+
 def page_settings():
     page_title(t("settings_title"), PAGE_ICONS.get("settings_title", "chart"))
     c1, c2, c3 = st.columns(3)
     c1.caption("🌙 " + t("dark_where"))
     c2.text_input(t("currency"), key="currency", help=t("currency_help"))
     c3.markdown(f"{t('version')}: `{__version__}`")
+    backup_panel()
     st.subheader(t("llm_title"))
     st.caption(t("llm_help"))
     st.toggle(t("llm_polish"), key="llm_on")

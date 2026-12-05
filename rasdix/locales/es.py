@@ -730,7 +730,7 @@ ES.update({
     'prv_off': 'Todo se ejecuta en este equipo. No hay servidor de Rasdix, no hay cuenta con nosotros y nada se sube.',
     'prv_store': 'El trabajo se guarda en un archivo de proyecto local, junto a un registro local de lo que se cargó y cambió. Puedes borrar ambos desde Ajustes.',
     'prv_out': 'Nada sale de este equipo salvo que añadas tú una fuente en línea (Google Sheets, SQL, Shopify). Son de solo lectura y solo se guarda el nombre del ajuste, nunca la contraseña.',
-    'prv_lic': 'Licencia: PolyForm Internal Use 1.0.0 — uso gratuito dentro de tu empresa.',
+    'prv_lic': 'Licencia: MIT — libre y de código abierto: úsalo, cámbialo, compártelo e incluso véndelo, manteniendo el aviso de copyright.',
 })
 
 ES.update({
@@ -896,6 +896,14 @@ ES.update({
     "names_ph": "شامبو = Shampoo",
     "names_apply": "Unir estos nombres",
     "names_done": "Se renombraron {n} fila(s).",
+    "bk_title": "Copia de seguridad y restauración",
+    "bk_what": "{n} archivos, {size} MB: el trabajo guardado, las cuentas, el registro de cambios, las fuentes y los paneles.",
+    "bk_export": "Descargar una copia de seguridad",
+    "bk_import": "Restaurar una copia (.zip)",
+    "bk_done": "{n} archivo(s) restaurados de una copia hecha el {when}.",
+    "bk_skipped": "Sin tocar porque la copia de este equipo es más reciente: {names}",
+    "bk_bad": "Este archivo no es una copia de seguridad de Rasdix.",
+    "bk_newer_app": "Esta copia se hizo con una versión más nueva de Rasdix. Actualiza la app primero.",
     "names_sug_intro": "El archivo parece tener el mismo producto con dos nombres. Nada cambia hasta que marques un par.",
     "names_sug_pick": "Pares para unir",
     "names_sug_apply": "Unir los pares marcados",
