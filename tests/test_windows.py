@@ -229,3 +229,50 @@ def test_the_stop_ends_by_itself(tmp_path, monkeypatch):
     monkeypatch.setattr(accounts.time, "time", lambda: real() + accounts.LOCK_SECONDS + 1)
     status, user = accounts.login("nour", "yet another password")
     assert status == "ok" and user is not None
+
+
+# ---- an old saved project gets the new column instead of breaking -----------------------------
+
+def test_a_project_saved_before_the_returned_column_still_opens(tmp_path, monkeypatch, frame):
+    import pickle
+    from rasdix import store
+
+    monkeypatch.setenv("RASDIX_PROJECTS", str(tmp_path))
+    old = frame.copy()
+    old["status"] = ["Returned"] + ["Completed"] * (len(old) - 1)
+    old = old.drop(columns=[c for c in ("returned",) if c in old.columns])
+    path = store.path_for("sara")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(pickle.dumps({"raw": old, "clean": old, "mapping": {}, "saved_at": "2026-01-01"}))
+    back = store.load_project("sara")
+    assert back is not None
+    assert "returned" in back["raw"].columns
+    assert bool(back["raw"]["returned"].iloc[0]) is True
+    assert bool(back["raw"]["returned"].iloc[1]) is False
+
+
+def test_a_short_arabic_fragment_is_not_treated_as_a_return():
+    """'رد' on its own matched مورد and تردد. The longer words still count."""
+    from rasdix import schema
+
+    assert "رد" not in schema.RETURN_WORDS
+    for word in ("مرتجع", "مسترجع", "استرجاع", "مردود"):
+        assert word in schema.RETURN_WORDS
+
+
+def test_only_sql_server_engines_get_the_cursor_limit(monkeypatch):
+    """Setting `timeout` on a psycopg2 or sqlite cursor means something else, so it is not touched."""
+    from rasdix import dbconnect
+
+    class FakeEngine:
+        def __init__(self, url):
+            self.url = url
+
+    seen = []
+    import sqlalchemy
+    monkeypatch.setattr(sqlalchemy, "create_engine", lambda url, **kw: FakeEngine(url))
+    monkeypatch.setattr(dbconnect, "_limit_every_statement", lambda engine: seen.append(str(engine.url)))
+    dbconnect._engine("sqlite://")
+    assert seen == []
+    dbconnect._engine("mssql+pyodbc://user:pass@host/db?driver=ODBC+Driver+18+for+SQL+Server")
+    assert seen and seen[-1].startswith("mssql")

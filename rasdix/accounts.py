@@ -184,6 +184,10 @@ def _save_attempts(data: dict) -> None:
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        try:
+            os.chmod(tmp, 0o600)
+        except OSError:
+            pass
         paths.replace_with_retry(tmp, p)
     except OSError:
         pass                     # a machine that cannot write this must still allow a sign-in
@@ -217,6 +221,11 @@ def login(name: str, password: str, path: Path | None = None) -> tuple[str, User
         return "ok", user
     if now - float(rec.get("first") or 0) > FAIL_WINDOW:
         rec = {"fails": 0, "first": now, "until": 0}
+    # drop entries that no longer matter, so the file cannot grow for ever
+    stale = [k for k, v in data.items()
+             if not (v.get("until") or 0) > now and now - float(v.get("first") or 0) > FAIL_WINDOW]
+    for k in stale:
+        data.pop(k, None)
     rec["fails"] = int(rec.get("fails") or 0) + 1
     if rec["fails"] >= MAX_FAILS:
         rec["until"] = now + LOCK_SECONDS

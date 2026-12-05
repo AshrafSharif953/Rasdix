@@ -94,17 +94,19 @@ def _engine(url: str):
     elif url.startswith("mssql"):
         opts["connect_args"] = {"timeout": TIMEOUT}       # pyodbc: the query timeout, in seconds
     engine = create_engine(url, **opts)
-    _limit_every_statement(engine)
+    if url.startswith("mssql"):
+        _limit_every_statement(engine)
     return engine
 
 
 def _limit_every_statement(engine) -> None:
-    """A time limit on every statement, on every engine.
+    """A time limit on every statement on a SQL Server engine.
 
     PostgreSQL and MySQL already have one set on the session. SQL Server has no session-level
     statement timeout at all, so its limit has to come from the driver: pyodbc exposes
-    `cursor.timeout`, and it is applied here to every cursor the engine opens. Setting it on a
-    driver that has no such attribute is ignored, which keeps the other three engines unchanged.
+    `cursor.timeout`, and it is applied here to every cursor the engine opens. The other three
+    engines are left alone: `timeout` means something different to their drivers, and touching it
+    could change how they behave.
     """
     try:
         from sqlalchemy import event

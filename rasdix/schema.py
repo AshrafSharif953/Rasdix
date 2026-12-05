@@ -44,7 +44,8 @@ ALIASES = {
 # value of the returns. The two were one list, and that made revenue too high on any file with returns.
 CANCEL_WORDS = {"cancelled", "canceled", "cancel", "void", "failed", "rejected",
                 "ملغي", "ملغى", "ملغية", "الغاء", "إلغاء", "فشل", "مرفوض"}
-RETURN_WORDS = ("return", "refund", "credit note", "مرتجع", "مرتجعات", "مسترجع", "استرجاع", "ارجاع", "إرجاع", "رد")
+# no bare "رد" here: as a substring it matches مورد and تردد, which are not returns
+RETURN_WORDS = ("return", "refund", "credit note", "مرتجع", "مرتجعات", "مسترجع", "استرجاع", "ارجاع", "إرجاع", "مردود")
 
 
 def _norm(s: str) -> str:

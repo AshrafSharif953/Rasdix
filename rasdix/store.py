@@ -83,6 +83,22 @@ def save_project(user: str | None, *, raw: pd.DataFrame | None, mapping: dict | 
     return path
 
 
+def _upgrade(data: dict) -> dict:
+    """A project saved by an older version has no `returned` column. Add it here rather than leave
+    every later reader to guard against a missing column."""
+    from . import schema
+    for key in ("raw", "clean"):
+        df = data.get(key)
+        if df is None or "returned" in getattr(df, "columns", []):
+            continue
+        if "status" in df.columns:
+            st_ = df["status"].astype("string").str.lower().map(schema._norm)
+            df = df.copy()
+            df["returned"] = st_.map(lambda v: any(schema._norm(w) in str(v) for w in schema.RETURN_WORDS)).fillna(False).astype(bool)
+            data[key] = df
+    return data
+
+
 def load_project(user: str | None) -> dict | None:
     """The saved work, or None when there is none or the file cannot be read."""
     path = path_for(user)
@@ -94,7 +110,7 @@ def load_project(user: str | None) -> dict | None:
         return None
     if not isinstance(data, dict) or not isinstance(data.get("raw"), pd.DataFrame):
         return None
-    return data
+    return _upgrade(data)
 
 
 def info(user: str | None) -> dict | None:
