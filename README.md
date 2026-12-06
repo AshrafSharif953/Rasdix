@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.66.9` · `375 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.66.9` · `375 tests` · `Python 3.10+` · `Licence: MIT`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -199,9 +199,21 @@ python scripts/apptest_all_pages.py ar en # every page renders in both languages
 
 Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test and the bundle check, then uploads the installer to a **draft** release. A draft is not public and the download button does not point at it: someone runs the exe on a real Windows machine first, and the draft is published by hand once it works.
 
+## The open counter
+
+The app sends one anonymous request when it starts, so the number of opens is a real number and not a guess. The request carries the app version in the user agent and nothing else: no file name, no file content, no customer, no name, no device id, no cookie, and no IP address is kept by us. It is sent once per run in a background thread, it is never retried in the same run, and every failure is swallowed, so the app behaves exactly the same with no internet or with the counter service down. The in-app privacy page says the same thing in all five languages.
+
+It points at a free counter service (`https://abacus.jasoncameron.dev/hit/rasdix/opens`); the number is read from `https://abacus.jasoncameron.dev/get/rasdix/opens`. To turn it off, or to point it somewhere you control:
+
+```
+set RASDIX_OPEN_COUNTER=off          # nothing is sent at all
+set RASDIX_OPEN_COUNTER_URL=         # an empty url also turns it off
+set RASDIX_OPEN_COUNTER_URL=https://your-own-endpoint/hit
+```
+
 ## Licence
 
-All rights reserved. Free for personal use and internal use inside your company. Copying, modifying, redistributing, selling or offering the code as a service needs written permission from the owner. No paid version, no licence key, no limits. See [LICENSE](LICENSE), [Terms of use](docs/legal/terms.en.md) and [Privacy policy](docs/legal/privacy.en.md).
+MIT. Free to use, copy, modify and distribute, including commercially, as long as the copyright notice stays with it. No paid version, no licence key, no limits. See [LICENSE](LICENSE), [Terms of use](docs/legal/terms.en.md) and [Privacy policy](docs/legal/privacy.en.md).
 
 ---
 
@@ -224,4 +236,4 @@ All rights reserved. Free for personal use and internal use inside your company.
 
 **الحدود**: نسخة ويندوز لسه ما اتجربتش على جهاز ويندوز حقيقي، والملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 
-الترخيص: كل الحقوق محفوظة — الاستخدام الشخصي والداخلي في شركتك مجاني، وممنوع نسخ الكود أو تعديله أو إعادة توزيعه أو بيعه أو تقديمه كخدمة من غير إذن كتابي من صاحبه. التفاصيل: [الترخيص](LICENSE)، [شروط الاستخدام](docs/legal/terms.ar.md)، [سياسة الخصوصية](docs/legal/privacy.ar.md).
+الترخيص: MIT — حر في الاستخدام والنسخ والتعديل والتوزيع، حتى التجاري، بشرط إن إشعار حقوق النشر يفضل مع الكود. مفيش نسخة مدفوعة ولا مفتاح ترخيص ولا حدود. التفاصيل: [الترخيص](LICENSE)، [شروط الاستخدام](docs/legal/terms.ar.md)، [سياسة الخصوصية](docs/legal/privacy.ar.md).

@@ -749,7 +749,7 @@ TR.update({
     'prv_store': "Çalışma bu makinede tek bir proje dosyasında ve yüklenen/değişen şeylerin yerel kaydında tutulur. İkisini de Ayarlar'dan silebilirsiniz.",
     'prv_out': 'Siz kendiniz çevrimiçi bir kaynak eklemedikçe (Google Sheets, SQL, Shopify) hiçbir şey bu makineden çıkmaz. Bunlar salt okunurdur ve yalnızca ayarın adı saklanır, parola asla.',
     'prv_count': 'Anonim açılış sayacı: uygulama açılırken, yalnızca açıldığını sayan tek bir istek gönderir. İstekte uygulama sürümü dışında hiçbir şey yoktur: dosya adı, dosya içeriği, müşteri, isim veya cihaz kimliği yoktur ve hiçbir IP adresi saklamayız. Uygulama internetsiz de aynı şekilde çalışır ve sayaç kapatılabilir.',
-    'prv_lic': 'Lisans: Tüm hakları saklıdır — kişisel ve şirket içi kullanım ücretsiz; kodu kopyalamak, değiştirmek, dağıtmak, satmak veya hizmet olarak sunmak yazılı izin gerektirir.',
+    "prv_lic": "Lisans: MIT. Telif bildirimi kodla birlikte kaldığı sürece kullanmak, kopyalamak, değiştirmek ve dağıtmak, ticari olarak da serbesttir.",
 })
 
 TR.update({

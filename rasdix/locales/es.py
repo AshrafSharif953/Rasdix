@@ -752,7 +752,7 @@ ES.update({
     'prv_store': 'El trabajo se guarda en un archivo de proyecto local, junto a un registro local de lo que se cargó y cambió. Puedes borrar ambos desde Ajustes.',
     'prv_out': 'Nada sale de este equipo salvo que añadas tú una fuente en línea (Google Sheets, SQL, Shopify). Son de solo lectura y solo se guarda el nombre del ajuste, nunca la contraseña.',
     'prv_count': 'Contador de aperturas anónimo: al arrancar, la aplicación envía una sola petición que solo cuenta que se abrió. Lleva la versión de la aplicación y nada más: ni nombre de archivo, ni contenido, ni cliente, ni nombre, ni identificador de dispositivo, y no guardamos ninguna dirección IP. La aplicación funciona igual sin internet, y el contador se puede desactivar.',
-    'prv_lic': 'Licencia: todos los derechos reservados — gratis para uso personal e interno en la empresa; copiar, modificar, redistribuir, vender el código u ofrecerlo como servicio requiere permiso escrito.',
+    "prv_lic": "Licencia: MIT. Libre de usar, copiar, modificar y distribuir, incluso comercialmente, siempre que el aviso de derechos de autor siga con el código.",
 })
 
 ES.update({

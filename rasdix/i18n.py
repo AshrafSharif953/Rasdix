@@ -1184,7 +1184,7 @@ EN.update({
     'prv_store': 'The work is saved in one project file on this machine, plus a local log of what was loaded and changed. You can delete both from Settings.',
     'prv_out': 'Nothing leaves this machine unless you add an online source yourself (Google Sheets, SQL, Shopify). Those are read-only, and only the name of the setting is stored, never the password.',
     'prv_count': 'Anonymous open counter: when the app starts it sends one request, which only counts that it was opened. The request carries the app version and nothing else - no file name, no file content, no customer, no name, no device id, and we keep no IP address. The app works the same with no internet, and the counter can be switched off.',
-    'prv_lic': 'License: All rights reserved — free for personal and internal company use; copying, modifying, redistributing, selling or offering the code as a service needs written permission.',
+    'prv_lic': 'License: MIT. Free to use, copy, modify and distribute, including commercially, as long as the copyright notice stays with the code.',
 })
 
 AR.update({
@@ -1195,7 +1195,7 @@ AR.update({
     'prv_store': 'الشغل بيتحفظ في ملف مشروع واحد على الجهاز، وجنبه سجل محلي باللي اتحمّل واتغير. تقدر تمسح الاتنين من الإعدادات.',
     'prv_out': 'مفيش حاجة بتخرج من الجهاز إلا لو انت ضفت مصدر أونلاين بنفسك (Google Sheets أو SQL أو Shopify). المصادر دي للقراءة فقط، وبنحفظ اسم الإعداد بس، مش الباسورد.',
     'prv_count': 'عدّاد فتح مجهول: أول ما التطبيق يشتغل بيبعت طلب واحد بيعدّ إنه اتفتح بس. الطلب مفيهوش غير رقم النسخة، ومفيش فيه اسم ملف ولا محتوى ولا اسم عميل ولا اسمك ولا معرّف جهاز، وإحنا مش بنحفظ أي IP. التطبيق شغال زي ما هو من غير إنترنت، والعدّاد ينفع يتقفل.',
-    'prv_lic': 'الترخيص: كل الحقوق محفوظة — الاستخدام الشخصي والداخلي في شركتك مجاني، وممنوع نسخ الكود أو تعديله أو إعادة توزيعه أو بيعه أو تقديمه كخدمة من غير إذن كتابي.',
+    'prv_lic': 'الترخيص: MIT — حر في الاستخدام والنسخ والتعديل والتوزيع، حتى التجاري، بشرط إن إشعار حقوق النشر يفضل مع الكود.',
 })
 
 EN.update({
