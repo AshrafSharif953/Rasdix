@@ -24,7 +24,7 @@ A free code-signing certificate for the Waznoun Windows build, issued to SignPat
 - Build workflow: https://github.com/AshrafSharif953/Waznoun/blob/main/.github/workflows/build-windows.yml
 - Documentation: https://github.com/AshrafSharif953/Waznoun/blob/main/README.md (English and Arabic), `docs/USER_GUIDE.en.md`, `docs/USER_GUIDE.ar.md`, `docs/ARCHITECTURE.md`
 - Landing page: https://ashrafsharif953.github.io/Waznoun/
-- Optional hosted trial: https://rasdix-app.onrender.com/
+- Optional hosted trial: https://waznoun-app.onrender.com/
 
 ## How each condition is met
 
