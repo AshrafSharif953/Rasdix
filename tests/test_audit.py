@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from waznoun import audit
+from kemti import audit
 
 
 @pytest.fixture(autouse=True)
 def tmp_audit(tmp_path, monkeypatch):
-    monkeypatch.setenv("WAZNOUN_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("KEMTI_AUDIT", str(tmp_path / "audit.jsonl"))
     return tmp_path / "audit.jsonl"
 
 

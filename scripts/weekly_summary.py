@@ -6,8 +6,8 @@ Writes three files into --out: weekly_summary_<date>.txt (the text to read or fo
 (the one-page decisions sheet) and alerts_<date>.txt (only when something needs attention). The exit code is 0 when
 nothing is red, 2 when at least one alert is red, so Windows Task Scheduler or cron can act on it.
 
-Sending the text by email is optional and only happens when WAZNOUN_SMTP_HOST, WAZNOUN_SMTP_USER, WAZNOUN_SMTP_PASSWORD
-and WAZNOUN_MAIL_TO are set in the environment (nothing is ever stored by Waznoun). Without them, you get files only.
+Sending the text by email is optional and only happens when KEMTI_SMTP_HOST, KEMTI_SMTP_USER, KEMTI_SMTP_PASSWORD
+and KEMTI_MAIL_TO are set in the environment (nothing is ever stored by KEMTI). Without them, you get files only.
 """
 from __future__ import annotations
 
@@ -23,8 +23,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd  # noqa: E402
 
-from waznoun import bridge, brief, decisions, health, i18n, loader, schema, uilabels  # noqa: E402
-from waznoun.console import utf8_console  # noqa: E402
+from kemti import bridge, brief, decisions, health, i18n, loader, schema, uilabels  # noqa: E402
+from kemti.console import utf8_console  # noqa: E402
 
 BIDI = dict.fromkeys(map(ord, "\u2066\u2067\u2068\u2069\u200e\u200f"))
 
@@ -44,7 +44,7 @@ def load_frame(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, str]:
 def build(frame: pd.DataFrame, raw: pd.DataFrame, lang: str, currency: str, name: str) -> tuple[str, list[dict]]:
     """Return the summary text and the list of alerts (decision items at red level)."""
     tr = lambda k, **kw: i18n.tr(lang, k, **kw)  # noqa: E731
-    lines = [f"Waznoun | وَزْنون - {name}", dt.date.today().isoformat(), ""]
+    lines = [f"KEMTI - {name}", dt.date.today().isoformat(), ""]
     b = bridge.bridge(frame)
     if b and b["prev_rev"]:
         pct = b["total"] / b["prev_rev"] * 100
@@ -74,23 +74,23 @@ def build(frame: pd.DataFrame, raw: pd.DataFrame, lang: str, currency: str, name
 
 def maybe_mail(subject: str, body: str, pdf: Path) -> bool:
     env = os.environ
-    need = ("WAZNOUN_SMTP_HOST", "WAZNOUN_SMTP_USER", "WAZNOUN_SMTP_PASSWORD", "WAZNOUN_MAIL_TO")
+    need = ("KEMTI_SMTP_HOST", "KEMTI_SMTP_USER", "KEMTI_SMTP_PASSWORD", "KEMTI_MAIL_TO")
     if not all(env.get(k) for k in need):
         return False
     msg = EmailMessage()
-    msg["Subject"], msg["From"], msg["To"] = subject, env["WAZNOUN_SMTP_USER"], env["WAZNOUN_MAIL_TO"]
+    msg["Subject"], msg["From"], msg["To"] = subject, env["KEMTI_SMTP_USER"], env["KEMTI_MAIL_TO"]
     msg.set_content(body)
     msg.add_attachment(pdf.read_bytes(), maintype="application", subtype="pdf", filename=pdf.name)
-    with smtplib.SMTP(env["WAZNOUN_SMTP_HOST"], int(env.get("WAZNOUN_SMTP_PORT", "587")), timeout=30) as s:
+    with smtplib.SMTP(env["KEMTI_SMTP_HOST"], int(env.get("KEMTI_SMTP_PORT", "587")), timeout=30) as s:
         s.starttls()
-        s.login(env["WAZNOUN_SMTP_USER"], env["WAZNOUN_SMTP_PASSWORD"])
+        s.login(env["KEMTI_SMTP_USER"], env["KEMTI_SMTP_PASSWORD"])
         s.send_message(msg)
     return True
 
 
 def main(argv=None) -> int:
     utf8_console()
-    ap = argparse.ArgumentParser(description="Waznoun weekly summary and alerts")
+    ap = argparse.ArgumentParser(description="KEMTI weekly summary and alerts")
     ap.add_argument("file", type=Path)
     ap.add_argument("--lang", default="ar", choices=list(i18n.LANG_NAMES))
     ap.add_argument("--out", type=Path, default=Path("reports"))
@@ -111,7 +111,7 @@ def main(argv=None) -> int:
     if alerts:
         lines = [i18n.render_decision(a.lang, it, cur) for it in alerts]
         (a.out / f"alerts_{day}.txt").write_text("\n".join(lines).translate(BIDI) + "\n", encoding="utf-8")
-    sent = maybe_mail(f"Waznoun weekly summary {day}", text, pdf)
+    sent = maybe_mail(f"KEMTI weekly summary {day}", text, pdf)
     print(text)
     print(f"\nfiles in {a.out}" + (" (email sent)" if sent else ""))
     return 2 if alerts else 0

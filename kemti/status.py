@@ -10,8 +10,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-from waznoun import i18n
-from waznoun import metrics as mt
+from kemti import i18n
+from kemti import metrics as mt
 
 
 def _money(v, currency: str, lang: str) -> str:

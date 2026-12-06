@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from waznoun import dbconnect, imports, paths, sources, store
+from kemti import dbconnect, imports, paths, sources, store
 
 
 # ---- file names ---------------------------------------------------------------------------------
@@ -61,7 +61,7 @@ def test_ascii_user_names_keep_their_old_file_name():
 def test_a_relative_source_path_is_saved_absolute(tmp_path, monkeypatch):
     (tmp_path / "sales.csv").write_text("date,revenue\n2025-01-01,5\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("WAZNOUN_SOURCES", str(tmp_path / "sources.json"))
+    monkeypatch.setenv("KEMTI_SOURCES", str(tmp_path / "sources.json"))
     rec = sources.add("file", "sales.csv")
     assert Path(rec["path"]).is_absolute()
     assert Path(rec["path"]) == (tmp_path / "sales.csv").resolve()
@@ -82,16 +82,16 @@ def test_schtasks_output_that_cannot_be_decoded_is_not_a_failure(monkeypatch):
 
 def test_import_due_exits_non_zero_when_the_import_raises(monkeypatch, tmp_path):
     """Task Scheduler shows the exit code as the last run result: a crash must not look like success."""
-    monkeypatch.setattr(sys, "argv", ["Waznoun.exe", "--import-due"])
-    monkeypatch.setenv("WAZNOUN_DATA", str(tmp_path))
+    monkeypatch.setattr(sys, "argv", ["KEMTI.exe", "--import-due"])
+    monkeypatch.setenv("KEMTI_DATA", str(tmp_path))
 
     def boom(*a, **k):
         raise RuntimeError("source exploded")
 
     monkeypatch.setattr(imports, "run_due", boom)
-    import run_waznoun
-    assert run_waznoun.main() == 1
-    log = (tmp_path / "logs" / "waznoun.log").read_text(encoding="utf-8")
+    import run_kemti
+    assert run_kemti.main() == 1
+    log = (tmp_path / "logs" / "kemti.log").read_text(encoding="utf-8")
     assert "import-due failed" in log and "source exploded" in log
 
 
@@ -118,7 +118,7 @@ def test_a_refused_login_is_an_auth_error():
 # ---- the data folder ---------------------------------------------------------------------------
 
 def test_writable_reports_the_data_folder_state(tmp_path, monkeypatch):
-    monkeypatch.setenv("WAZNOUN_DATA", str(tmp_path / "data"))
+    monkeypatch.setenv("KEMTI_DATA", str(tmp_path / "data"))
     assert paths.writable() is True
     assert (tmp_path / "data").is_dir()
 
@@ -148,7 +148,7 @@ def test_a_replace_that_is_briefly_locked_is_retried(tmp_path, monkeypatch):
 
 def test_every_statement_gets_a_time_limit_from_the_driver():
     from sqlalchemy import create_engine
-    from waznoun import dbconnect
+    from kemti import dbconnect
 
     engine = create_engine("sqlite://")
     dbconnect._limit_every_statement(engine)
@@ -164,7 +164,7 @@ def test_every_statement_gets_a_time_limit_from_the_driver():
 
 def test_a_cursor_that_cannot_take_a_timeout_is_left_alone():
     from sqlalchemy import create_engine
-    from waznoun import dbconnect
+    from kemti import dbconnect
 
     engine = create_engine("sqlite://")
     dbconnect._limit_every_statement(engine)
@@ -186,10 +186,10 @@ def test_select_into_is_refused_for_sql_server():
 # ---- wrong passwords cannot be guessed all night ------------------------------------------------
 
 def test_five_wrong_passwords_stop_the_name_for_five_minutes(tmp_path, monkeypatch):
-    from waznoun import accounts
+    from kemti import accounts
 
-    monkeypatch.setenv("WAZNOUN_USERS", str(tmp_path / "users.json"))
-    monkeypatch.setenv("WAZNOUN_ATTEMPTS", str(tmp_path / "attempts.json"))
+    monkeypatch.setenv("KEMTI_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("KEMTI_ATTEMPTS", str(tmp_path / "attempts.json"))
     accounts.create_user("sara", "correct horse battery", "admin")
     for _ in range(accounts.MAX_FAILS - 1):
         assert accounts.login("sara", "wrong")[0] == "bad"
@@ -200,10 +200,10 @@ def test_five_wrong_passwords_stop_the_name_for_five_minutes(tmp_path, monkeypat
 
 
 def test_a_good_password_clears_the_count(tmp_path, monkeypatch):
-    from waznoun import accounts
+    from kemti import accounts
 
-    monkeypatch.setenv("WAZNOUN_USERS", str(tmp_path / "users.json"))
-    monkeypatch.setenv("WAZNOUN_ATTEMPTS", str(tmp_path / "attempts.json"))
+    monkeypatch.setenv("KEMTI_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("KEMTI_ATTEMPTS", str(tmp_path / "attempts.json"))
     accounts.create_user("omar", "another long password", "analyst")
     for _ in range(accounts.MAX_FAILS - 1):
         accounts.login("omar", "nope")
@@ -216,10 +216,10 @@ def test_a_good_password_clears_the_count(tmp_path, monkeypatch):
 
 
 def test_the_stop_ends_by_itself(tmp_path, monkeypatch):
-    from waznoun import accounts
+    from kemti import accounts
 
-    monkeypatch.setenv("WAZNOUN_USERS", str(tmp_path / "users.json"))
-    monkeypatch.setenv("WAZNOUN_ATTEMPTS", str(tmp_path / "attempts.json"))
+    monkeypatch.setenv("KEMTI_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("KEMTI_ATTEMPTS", str(tmp_path / "attempts.json"))
     accounts.create_user("nour", "yet another password", "viewer")
     for _ in range(accounts.MAX_FAILS):
         accounts.login("nour", "bad")
@@ -235,9 +235,9 @@ def test_the_stop_ends_by_itself(tmp_path, monkeypatch):
 
 def test_a_project_saved_before_the_returned_column_still_opens(tmp_path, monkeypatch, frame):
     import pickle
-    from waznoun import store
+    from kemti import store
 
-    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path))
+    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path))
     old = frame.copy()
     old["status"] = ["Returned"] + ["Completed"] * (len(old) - 1)
     old = old.drop(columns=[c for c in ("returned",) if c in old.columns])
@@ -253,7 +253,7 @@ def test_a_project_saved_before_the_returned_column_still_opens(tmp_path, monkey
 
 def test_a_short_arabic_fragment_is_not_treated_as_a_return():
     """'رد' on its own matched مورد and تردد. The longer words still count."""
-    from waznoun import schema
+    from kemti import schema
 
     assert "رد" not in schema.RETURN_WORDS
     for word in ("مرتجع", "مسترجع", "استرجاع", "مردود"):
@@ -262,7 +262,7 @@ def test_a_short_arabic_fragment_is_not_treated_as_a_return():
 
 def test_only_sql_server_engines_get_the_cursor_limit(monkeypatch):
     """Setting `timeout` on a psycopg2 or sqlite cursor means something else, so it is not touched."""
-    from waznoun import dbconnect
+    from kemti import dbconnect
 
     class FakeEngine:
         def __init__(self, url):
@@ -286,9 +286,9 @@ def test_an_old_project_is_recounted_not_just_given_a_column(tmp_path, monkeypat
     """A project saved before the fix has returns marked as cancelled, and that is what overstated its
     revenue. Opening it has to recompute the flag from the status column, not keep the stale one."""
     import pickle
-    from waznoun import metrics, store
+    from kemti import metrics, store
 
-    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path))
+    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path))
     old = frame.copy()
     old["status"] = ["Returned"] + ["Completed"] * (len(old) - 1)
     old["cancelled"] = True                 # what the old version stored: the return counted as cancelled

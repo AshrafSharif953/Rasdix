@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from waznoun import cleaning, customers, loader, schema
+from kemti import cleaning, customers, loader, schema
 
 
 def test_accounting_parentheses_are_negative():
@@ -39,7 +39,7 @@ def _series(n=210, season=0.3, noise=0.05, seed=3):
 
 
 def test_forecast_weekly_pattern_error_is_bounded():
-    from waznoun import forecast
+    from kemti import forecast
     full = _series(240)
     tr, te = full.iloc[:210], full.iloc[210:]
     r = forecast.forecast_revenue(tr, horizon=30, freq="D")
@@ -49,7 +49,7 @@ def test_forecast_weekly_pattern_error_is_bounded():
 
 
 def test_forecast_survives_missing_days_and_an_outage():
-    from waznoun import forecast
+    from kemti import forecast
     d = _series(210)
     d = d[~d["date"].between("2025-04-01", "2025-04-21")].sample(frac=0.9, random_state=1).sort_values("date")
     r = forecast.forecast_revenue(d, horizon=30, freq="D")

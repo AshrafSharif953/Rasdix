@@ -12,7 +12,7 @@ from typing import Any, Callable
 import numpy as np
 import pandas as pd
 
-from waznoun import i18n
+from kemti import i18n
 
 
 @dataclass

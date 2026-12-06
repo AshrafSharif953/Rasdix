@@ -98,7 +98,7 @@ def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business
     story += [Spacer(1, 10), para(T("brief_note"), sm)]
     buf = io.BytesIO()
     SimpleDocTemplate(buf, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.6 * cm, bottomMargin=1.4 * cm,
-                      title=T("brief_title"), author="Waznoun").build(story)
+                      title=T("brief_title"), author="KEMTI").build(story)
     return buf.getvalue()
 
 
@@ -139,7 +139,7 @@ def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw:
         text = clean(text)
         return P(_rtl_wrap(text, style, W) if rtl else escape(str(text)), style)
 
-    brand = T("app_name") if rtl else "Waznoun"
+    brand = T("app_name") if rtl else "KEMTI"
     story = [para(T("dec_title"), h1), para(brand + "  -  " + T("dec_sub"), sm)]
     if excluded:                      # the same line the full report carries
         story.append(note_paragraph(excluded, warn, rtl, W))
@@ -153,5 +153,5 @@ def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw:
     story += [Spacer(1, 12), para(T("tpl_generic_note"), sm)]
     buf = io.BytesIO()
     SimpleDocTemplate(buf, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.6 * cm, bottomMargin=1.4 * cm,
-                      title=T("dec_pdf"), author="Waznoun").build(story)
+                      title=T("dec_pdf"), author="KEMTI").build(story)
     return buf.getvalue()

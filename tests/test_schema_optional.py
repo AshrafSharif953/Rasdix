@@ -6,7 +6,7 @@ read them the same way in English and Arabic.
 import numpy as np
 import pandas as pd
 
-from waznoun import cleaning, schema
+from kemti import cleaning, schema
 
 
 def _frame(n=12, **extra):
@@ -106,7 +106,7 @@ def test_cleaning_flags_negative_stock():
 
 
 def test_every_issue_key_is_translated_in_all_five_languages():
-    from waznoun import i18n
+    from kemti import i18n
     keys = ["discount_negative", "discount_above_revenue", "stock_negative"]
     missing = {}
     for lang, table in i18n.STRINGS.items():

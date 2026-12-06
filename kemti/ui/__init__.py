@@ -43,7 +43,7 @@ def privacy(c: Ctx) -> None:
     for key in ("prv_off_web" if online else "prv_off", "prv_store_web" if online else "prv_store",
                 "prv_out_web" if online else "prv_out", "prv_count", "prv_lic"):
         st.markdown(f'<div class="bl-card" style="margin-bottom:8px">{t(key)}</div>', unsafe_allow_html=True)
-    base = "https://github.com/AshrafSharif953/Waznoun/blob/main/docs/legal/"
+    base = "https://github.com/AshrafSharif953/KEMTI/blob/main/docs/legal/"
     ar = lang() == "ar"
     sfx = "ar" if ar else "en"
     lbl_t, lbl_p = ("شروط الاستخدام", "سياسة الخصوصية الكاملة") if ar else ("Terms of use", "Full privacy policy")
@@ -89,19 +89,19 @@ def reports_page(c: Ctx) -> None:
         with st.spinner(t("creating")):
             st.session_state["rep_brief"] = brief.build_brief(df, rl, cur, biz, excluded=excluded_note(df, rl))
     if S("rep_brief"):
-        st.download_button(t("dl_brief"), S("rep_brief"), "waznoun_brief.pdf", "application/pdf", width="stretch")
+        st.download_button(t("dl_brief"), S("rep_brief"), "kemti_brief.pdf", "application/pdf", width="stretch")
     if st.button(t("dec_pdf"), width="stretch"):
         with st.spinner(t("creating")):
             st.session_state["rep_dec"] = brief.build_decisions(df, rl, cur, S("raw"), excluded=excluded_note(df, rl))
     if S("rep_dec"):
-        st.download_button(t("dec_pdf"), S("rep_dec"), "waznoun_decisions.pdf", "application/pdf", width="stretch")
+        st.download_button(t("dec_pdf"), S("rep_dec"), "kemti_decisions.pdf", "application/pdf", width="stretch")
     d1, d2, d3 = st.columns(3)
     if S("rep_pdf"):
-        d1.download_button(t("dl_pdf"), S("rep_pdf"), "waznoun_report.pdf", "application/pdf", width="stretch")
+        d1.download_button(t("dl_pdf"), S("rep_pdf"), "kemti_report.pdf", "application/pdf", width="stretch")
     if S("rep_xlsx"):
-        d2.download_button(t("dl_xlsx"), S("rep_xlsx"), "waznoun_report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
+        d2.download_button(t("dl_xlsx"), S("rep_xlsx"), "kemti_report.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
     if S("rep_csv"):
-        d3.download_button(t("dl_csv"), S("rep_csv"), "waznoun_data.csv", "text/csv", width="stretch")
+        d3.download_button(t("dl_csv"), S("rep_csv"), "kemti_data.csv", "text/csv", width="stretch")
     if S("rep_pdf") or S("rep_xlsx") or S("rep_csv"):
         st.success(t("report_ready"))
     st.caption(t("rep_note"))

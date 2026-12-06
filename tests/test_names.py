@@ -1,7 +1,7 @@
 """One product, one name: spellings that are the same word must not split a product in two."""
 import pandas as pd
 
-from waznoun import cleaning, names, reports, store
+from kemti import cleaning, names, reports, store
 
 
 def test_norm_makes_arabic_spellings_equal():
@@ -60,7 +60,7 @@ def test_auto_clean_merges_a_split_product(messy):
 
 
 def test_store_keeps_currency_settings(tmp_path, monkeypatch, frame):
-    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path))
+    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path))
     extras = {"fx_on": True, "fx_base": "EGP", "fx_rates": {"USD": 48.5}, "blank_currency_as": "EGP"}
     store.save_project("sara", raw=frame, currency="EGP", extras=extras)
     back = store.load_project("sara")
@@ -71,7 +71,7 @@ def test_store_keeps_currency_settings(tmp_path, monkeypatch, frame):
 def test_one_accounts_saved_work_is_not_another_accounts(tmp_path, monkeypatch, frame):
     """The app used to offer the newest project on the machine to whoever signed in next. A saved
     project belongs to the account that saved it, so the lookup for someone else's work is gone."""
-    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path))
+    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path))
     store.save_project("admin", raw=frame)
     assert store.info("admin") is not None
     assert store.info("viewer") is None
@@ -106,7 +106,7 @@ def test_report_warns_when_cost_is_missing(frame):
 
 def test_every_key_used_by_the_compare_page_exists():
     """A missing key shows its raw name on the page, like 'cmp_revenue' did."""
-    from waznoun import i18n
+    from kemti import i18n
     for key in ("cmp_revenue", "cmp_same_cust", "cmp_lost", "cmp_new", "cmp_lead", "cmp_week_title", "cmp_cust_title", "cmp_prod_title"):
         assert key in i18n.EN, key
         assert i18n.tr("ar", key) != key, key

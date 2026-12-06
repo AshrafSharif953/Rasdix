@@ -1,6 +1,6 @@
 # Architecture
 
-Waznoun | وَزْنون is deliberately simple: a pure-Python core library (`waznoun/`) plus a thin Streamlit UI (`app.py`).
+KEMTI is deliberately simple: a pure-Python core library (`kemti/`) plus a thin Streamlit UI (`app.py`).
 
 ## Layers
 

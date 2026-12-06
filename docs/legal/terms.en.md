@@ -1,14 +1,14 @@
-# Terms of use — Waznoun
+# Terms of use — KEMTI
 
 Last updated: 5 December 2026
 
 ## In short
 
-Waznoun is a free program (for personal use and internal use in your company) that reads your sales file and turns it into numbers and reports. We do not charge you, we do not sell your data, and we are not responsible for the decisions you take from the numbers. Your file stays yours.
+KEMTI is a free program (for personal use and internal use in your company) that reads your sales file and turns it into numbers and reports. We do not charge you, we do not sell your data, and we are not responsible for the decisions you take from the numbers. Your file stays yours.
 
 ## 1. Who we are
 
-Waznoun is owned by Ashraf Sharif. There is no registered company behind it and no paid support team.
+KEMTI is owned by Ashraf Sharif. There is no registered company behind it and no paid support team.
 
 ## 2. Licence
 
@@ -35,7 +35,7 @@ The software is provided "as is", without warranty of any kind. We do not promis
 
 ## 6. Your own copy
 
-The work Waznoun saves lives in your user data folder. Keeping a backup of it is your job (Settings has a button that makes one). We cannot recover data lost from your machine.
+The work KEMTI saves lives in your user data folder. Keeping a backup of it is your job (Settings has a button that makes one). We cannot recover data lost from your machine.
 
 ## 7. Changes
 

@@ -8,7 +8,7 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 PAGES = ["home", "data", "upload", "preview", "cleaning", "overview", "sales", "products", "customers", "insights", "compare", "assistant", "shop", "reports", "sources", "settings"]
 bad = 0
 for lang in sys.argv[1:] or ["ar"]:
-    os.environ["WAZNOUN_LANG"] = lang
+    os.environ["KEMTI_LANG"] = lang
     at = AppTest.from_file(APP, default_timeout=120)
     at.run()
     for b in at.button:

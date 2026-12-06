@@ -5,10 +5,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "run_waznoun.py"
-      - "waznoun.spec"
+      - "run_kemti.py"
+      - "kemti.spec"
       - "app.py"
-      - "waznoun/**"
+      - "kemti/**"
       - "requirements.txt"
       - "installer/**"
       - ".github/workflows/build-windows.yml"
@@ -35,43 +35,43 @@ jobs:
           python -m pytest -q
           python scripts/apptest_all_pages.py ar en
       - name: Build
-        run: pyinstaller waznoun.spec --noconfirm --clean
-      - name: Bundle check (every waznoun module is inside the exe)
-        run: python scripts/check_bundle.py dist/Waznoun/Waznoun.exe
+        run: pyinstaller kemti.spec --noconfirm --clean
+      - name: Bundle check (every kemti module is inside the exe)
+        run: python scripts/check_bundle.py dist/KEMTI/KEMTI.exe
       - name: Version
         id: ver
         shell: pwsh
         run: |
-          $v = (Select-String -Path waznoun/__init__.py -Pattern '__version__ = "([^"]+)"').Matches[0].Groups[1].Value
+          $v = (Select-String -Path kemti/__init__.py -Pattern '__version__ = "([^"]+)"').Matches[0].Groups[1].Value
           "version=$v" >> $env:GITHUB_OUTPUT
       - name: Zip
-        run: Compress-Archive -Path dist/Waznoun/* -DestinationPath dist/Waznoun-windows-${{ steps.ver.outputs.version }}.zip -Force
+        run: Compress-Archive -Path dist/KEMTI/* -DestinationPath dist/KEMTI-windows-${{ steps.ver.outputs.version }}.zip -Force
       - name: Installer (Inno Setup)
         shell: pwsh
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
-          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" installer/waznoun.iss
-          if (-not (Test-Path "dist/Waznoun-Setup-${{ steps.ver.outputs.version }}.exe")) { throw "installer not built" }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" installer/kemti.iss
+          if (-not (Test-Path "dist/KEMTI-Setup-${{ steps.ver.outputs.version }}.exe")) { throw "installer not built" }
       - uses: actions/upload-artifact@v4
         with:
-          name: Waznoun-windows
+          name: KEMTI-windows
           path: |
-            dist/Waznoun-Setup-${{ steps.ver.outputs.version }}.exe
-            dist/Waznoun-windows-${{ steps.ver.outputs.version }}.zip
+            dist/KEMTI-Setup-${{ steps.ver.outputs.version }}.exe
+            dist/KEMTI-windows-${{ steps.ver.outputs.version }}.zip
           if-no-files-found: error
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
-          name: Waznoun ${{ steps.ver.outputs.version }} for Windows
+          name: KEMTI ${{ steps.ver.outputs.version }} for Windows
           body: |
-            وَزْنون ${{ steps.ver.outputs.version }} لويندوز.
-            حمّل Waznoun-Setup-${{ steps.ver.outputs.version }}.exe ودوس عليه دبل كليك لتنصيب البرنامج (بدون صلاحيات أدمن). البرنامج بيشتغل على جهازك بدون إنترنت.
-            لو مش عايز تنصّب: حمّل الـ zip، فكه، وشغّل Waznoun.exe.
+            KEMTI ${{ steps.ver.outputs.version }} لويندوز.
+            حمّل KEMTI-Setup-${{ steps.ver.outputs.version }}.exe ودوس عليه دبل كليك لتنصيب البرنامج (بدون صلاحيات أدمن). البرنامج بيشتغل على جهازك بدون إنترنت.
+            لو مش عايز تنصّب: حمّل الـ zip، فكه، وشغّل KEMTI.exe.
           files: |
-            dist/Waznoun-Setup-${{ steps.ver.outputs.version }}.exe
-            dist/Waznoun-windows-${{ steps.ver.outputs.version }}.zip
+            dist/KEMTI-Setup-${{ steps.ver.outputs.version }}.exe
+            dist/KEMTI-windows-${{ steps.ver.outputs.version }}.zip
           make_latest: true
           # a draft until someone has run the exe and said it works: the download button on the
           # landing page points at releases/latest, so nothing goes public unseen

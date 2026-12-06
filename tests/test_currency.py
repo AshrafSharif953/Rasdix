@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from waznoun import schema
+from kemti import schema
 
 
 def _mixed_file(rows=1200):

@@ -1,7 +1,7 @@
-"""Write the Windows version resource PyInstaller attaches to Waznoun.exe.
+"""Write the Windows version resource PyInstaller attaches to KEMTI.exe.
 
 Without it the exe has an empty Properties tab: no version, no product name, and Windows cannot tell
-an old build from a new one. The number comes from waznoun/__init__.py, the same one the release tag uses.
+an old build from a new one. The number comes from kemti/__init__.py, the same one the release tag uses.
 """
 from __future__ import annotations
 
@@ -24,13 +24,13 @@ TEMPLATE = """VSVersionInfo(
   kids=[
     StringFileInfo([
       StringTable('040904B0', [
-        StringStruct('CompanyName', 'Waznoun'),
-        StringStruct('FileDescription', 'Waznoun - See Your Business Clearly'),
+        StringStruct('CompanyName', 'KEMTI'),
+        StringStruct('FileDescription', 'KEMTI - See Your Business Clearly'),
         StringStruct('FileVersion', '{version}'),
-        StringStruct('InternalName', 'Waznoun'),
+        StringStruct('InternalName', 'KEMTI'),
         StringStruct('LegalCopyright', 'Copyright (c) 2026 Ashraf Sharif - MIT License'),
-        StringStruct('OriginalFilename', 'Waznoun.exe'),
-        StringStruct('ProductName', 'Waznoun'),
+        StringStruct('OriginalFilename', 'KEMTI.exe'),
+        StringStruct('ProductName', 'KEMTI'),
         StringStruct('ProductVersion', '{version}')
       ])
     ]),
@@ -41,12 +41,12 @@ TEMPLATE = """VSVersionInfo(
 
 
 def read_version() -> str:
-    """The version written in waznoun/__init__.py, read as text so no package import is needed."""
-    path = os.path.join(ROOT, "waznoun", "__init__.py")
+    """The version written in kemti/__init__.py, read as text so no package import is needed."""
+    path = os.path.join(ROOT, "kemti", "__init__.py")
     with open(path, encoding="utf-8") as fh:
         found = re.search(r'__version__\s*=\s*"([^"]+)"', fh.read())
     if not found:
-        raise SystemExit("no __version__ in waznoun/__init__.py")
+        raise SystemExit("no __version__ in kemti/__init__.py")
     return found.group(1)
 
 

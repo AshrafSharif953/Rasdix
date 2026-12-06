@@ -5,13 +5,13 @@ from datetime import datetime, timedelta
 import pandas as pd
 import pytest
 
-from waznoun import imports, sources
+from kemti import imports, sources
 
 
 @pytest.fixture
 def env(tmp_path, monkeypatch):
-    monkeypatch.setenv("WAZNOUN_DATA", str(tmp_path / "data"))
-    monkeypatch.setenv("WAZNOUN_SOURCES", str(tmp_path / "sources.json"))
+    monkeypatch.setenv("KEMTI_DATA", str(tmp_path / "data"))
+    monkeypatch.setenv("KEMTI_SOURCES", str(tmp_path / "sources.json"))
     return tmp_path
 
 

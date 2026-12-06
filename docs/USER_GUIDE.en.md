@@ -1,6 +1,6 @@
-# Waznoun user guide
+# KEMTI user guide
 
-Waznoun turns a sales or accounts file into answers and decisions. It is free, runs on your own computer and sends nothing anywhere.
+KEMTI turns a sales or accounts file into answers and decisions. It is free, runs on your own computer and sends nothing anywhere.
 
 ## 1. Start
 1. Open **Data** and upload your file (Excel or CSV). Export it from your accounting, e-commerce or cash system.
@@ -21,7 +21,7 @@ Waznoun turns a sales or accounts file into answers and decisions. It is free, r
 
   `python scripts/weekly_summary.py sales.xlsx --lang en --out reports`
 
-  It writes a text summary, a one-page PDF and, when something is red, an alerts file. The exit code is 2 when there is a red alert, so Windows Task Scheduler or cron can react. To receive it by email set `WAZNOUN_SMTP_HOST`, `WAZNOUN_SMTP_USER`, `WAZNOUN_SMTP_PASSWORD` and `WAZNOUN_MAIL_TO` in your environment; otherwise you only get files.
+  It writes a text summary, a one-page PDF and, when something is red, an alerts file. The exit code is 2 when there is a red alert, so Windows Task Scheduler or cron can react. To receive it by email set `KEMTI_SMTP_HOST`, `KEMTI_SMTP_USER`, `KEMTI_SMTP_PASSWORD` and `KEMTI_MAIL_TO` in your environment; otherwise you only get files.
 
 ## 4. Your data
 - Everything stays on this machine. Work is saved per user as a file and can be deleted in **Settings**.
@@ -29,5 +29,5 @@ Waznoun turns a sales or accounts file into answers and decisions. It is free, r
 - The AI assistant works without any online service. An online model is optional and only receives summary numbers after you agree.
 
 ## 5. Limits you should know
-- Waznoun reads what is in the file. It cannot see promotions, stock-outs or competitors.
+- KEMTI reads what is in the file. It cannot see promotions, stock-outs or competitors.
 - One file per project. Several branches or devices need a shared folder (see the README).

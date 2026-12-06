@@ -5,16 +5,16 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from waznoun import schema, store
+from kemti import schema, store
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
 
 def _fresh(monkeypatch, tmp_path):
-    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path / "projects"))
-    monkeypatch.setenv("WAZNOUN_AUDIT", str(tmp_path / "audit.jsonl"))
-    monkeypatch.setenv("WAZNOUN_USERS", str(tmp_path / "users.json"))
-    monkeypatch.setenv("WAZNOUN_LANG", "ar")
+    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path / "projects"))
+    monkeypatch.setenv("KEMTI_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("KEMTI_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("KEMTI_LANG", "ar")
     return AppTest.from_file(APP, default_timeout=180)
 
 

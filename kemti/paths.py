@@ -1,14 +1,14 @@
-"""Where Waznoun keeps the files it writes.
+"""Where KEMTI keeps the files it writes.
 
 The program folder is read-only in spirit: installing a new version, or removing the app, must not take the
-user's saved work with it. So everything Waznoun writes (the saved project, accounts, the change log, saved
+user's saved work with it. So everything KEMTI writes (the saved project, accounts, the change log, saved
 sources, dashboards) lives in the user's own data folder:
 
-    Windows:  %LOCALAPPDATA%\\Waznoun
-    macOS:    ~/Library/Application Support/Waznoun
-    Linux:    $XDG_DATA_HOME/waznoun  (or ~/.local/share/waznoun)
+    Windows:  %LOCALAPPDATA%\\KEMTI
+    macOS:    ~/Library/Application Support/KEMTI
+    Linux:    $XDG_DATA_HOME/kemti  (or ~/.local/share/kemti)
 
-`WAZNOUN_DATA` points somewhere else, which is what the tests use. Files from older versions that lived in
+`KEMTI_DATA` points somewhere else, which is what the tests use. Files from older versions that lived in
 the program folder are moved over the first time the new folder is used, so nothing is lost on upgrade.
 """
 from __future__ import annotations
@@ -19,13 +19,13 @@ import sys
 import time
 from pathlib import Path
 
-APP = "Waznoun"
+APP = "KEMTI"
 # The app shipped under the old name before this one. A company that already has a project in the old
 # folder must not open the new version and find an empty screen, so the old folder is copied across once.
-OLD_APPS = ("Rasdix",)
+OLD_APPS = ("Rasdix", "Waznoun")
 # The old environment variable still works: a shortcut or a script that sets it must keep pointing at
 # the same data, or the app would open a different (empty) folder after the upgrade.
-ENV_VARS = ("WAZNOUN_DATA", "RASDIX_DATA")
+ENV_VARS = ("KEMTI_DATA", "WAZNOUN_DATA", "RASDIX_DATA")
 
 
 def _base_dir() -> Path:
@@ -59,12 +59,12 @@ def carry_over(new: Path) -> Path:
 
 
 def data_dir() -> Path:
-    """The folder Waznoun may write to. Created on first use."""
+    """The folder KEMTI may write to. Created on first use."""
     for var in ENV_VARS:
         env = os.environ.get(var)
         if env:
             return Path(env)
-    name = APP if (sys.platform.startswith("win") or sys.platform == "darwin") else "waznoun"
+    name = APP if (sys.platform.startswith("win") or sys.platform == "darwin") else "kemti"
     return carry_over(_base_dir() / name)
 
 

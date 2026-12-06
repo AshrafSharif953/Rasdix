@@ -19,7 +19,7 @@ from . import paths
 
 def _users_path() -> Path:
     """The accounts file, outside the program folder so an update cannot take it with it."""
-    env = os.environ.get("WAZNOUN_USERS")
+    env = os.environ.get("KEMTI_USERS")
     if env:
         return Path(env)
     return paths.migrate("users.json", paths.data_dir() / "users.json")
@@ -163,7 +163,7 @@ def can(role: str | None, action: str) -> bool:
 # file, and a locked account is a session fact, not part of the user record.
 
 def _attempts_path() -> Path:
-    env = os.environ.get("WAZNOUN_ATTEMPTS")
+    env = os.environ.get("KEMTI_ATTEMPTS")
     if env:
         return Path(env)
     return paths.data_dir() / "login_attempts.json"

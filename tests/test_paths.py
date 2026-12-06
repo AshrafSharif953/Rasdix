@@ -9,20 +9,20 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from waznoun import audit, names, paths, store  # noqa: E402
+from kemti import audit, names, paths, store  # noqa: E402
 import make_version_info as mvi  # noqa: E402
 
 
 def test_the_folder_can_be_moved_by_one_variable(monkeypatch, tmp_path):
-    monkeypatch.setenv("WAZNOUN_DATA", str(tmp_path / "mine"))
+    monkeypatch.setenv("KEMTI_DATA", str(tmp_path / "mine"))
     assert paths.data_dir() == tmp_path / "mine"
 
 
 def test_windows_writes_under_localappdata(monkeypatch, tmp_path):
-    monkeypatch.delenv("WAZNOUN_DATA", raising=False)
+    monkeypatch.delenv("KEMTI_DATA", raising=False)
     monkeypatch.setattr(sys, "platform", "win32")
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "AppData" / "Local"))
-    assert paths.data_dir() == tmp_path / "AppData" / "Local" / "Waznoun"
+    assert paths.data_dir() == tmp_path / "AppData" / "Local" / "KEMTI"
 
 
 def test_an_old_install_is_brought_over_once(monkeypatch, tmp_path):
@@ -41,7 +41,7 @@ def test_an_old_install_is_brought_over_once(monkeypatch, tmp_path):
 
 
 def test_the_saved_project_lands_outside_the_program_folder(monkeypatch, tmp_path):
-    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path / "projects"))
+    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path / "projects"))
     frame = pd.DataFrame({"date": pd.to_datetime(["2026-01-01"]), "product": ["a"], "qty": [1],
                           "price": [10.0], "cost": [4.0]})
     store.save_project("tester", raw=frame, mapping={}, names=[], clean=frame, clean_log=[],
@@ -52,13 +52,13 @@ def test_the_saved_project_lands_outside_the_program_folder(monkeypatch, tmp_pat
 
 
 def test_the_log_follows_the_same_folder(monkeypatch, tmp_path):
-    monkeypatch.setenv("WAZNOUN_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("KEMTI_AUDIT", str(tmp_path / "audit.jsonl"))
     audit.record("test", "tester", "one line")
     assert (tmp_path / "audit.jsonl").exists()
 
 
 def test_the_exe_carries_a_version_resource():
-    spec = (ROOT / "waznoun.spec").read_text(encoding="utf-8")
+    spec = (ROOT / "kemti.spec").read_text(encoding="utf-8")
     assert "version=VERSION_FILE" in spec, "EXE() must pass a version, or Properties shows nothing"
     out = mvi.write(str(ROOT / "build" / "_test_version_info.txt"))
     text = Path(out).read_text(encoding="utf-8")
@@ -93,9 +93,9 @@ def test_a_broken_suggestion_cannot_break_the_cleaning_page(monkeypatch, tmp_pat
     """The suggestion is a bonus. If it ever fails, the cleaning page must still open."""
     from streamlit.testing.v1 import AppTest
 
-    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path / "projects"))
-    monkeypatch.setenv("WAZNOUN_AUDIT", str(tmp_path / "audit.jsonl"))
-    monkeypatch.setenv("WAZNOUN_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path / "projects"))
+    monkeypatch.setenv("KEMTI_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("KEMTI_USERS", str(tmp_path / "users.json"))
     monkeypatch.setattr(names, "suggest", lambda *a, **k: 1 / 0)
 
     frame = pd.DataFrame({"date": pd.to_datetime(["2026-01-01", "2026-01-02"]),
@@ -114,43 +114,43 @@ def test_a_broken_suggestion_cannot_break_the_cleaning_page(monkeypatch, tmp_pat
 
 def test_the_exe_keeps_its_work_in_the_same_folder_as_everything_else():
     """The desktop launcher must not point the projects somewhere other than paths.data_dir()."""
-    import run_waznoun
-    source = Path(run_waznoun.__file__).read_text(encoding="utf-8")
-    assert "from waznoun.paths import data_dir" in source
+    import run_kemti
+    source = Path(run_kemti.__file__).read_text(encoding="utf-8")
+    assert "from kemti.paths import data_dir" in source
     assert "Path(sys.executable).parent, home" not in source, "no second folder next to the exe"
 
 
 def test_old_work_next_to_the_exe_is_moved_over_once(monkeypatch, tmp_path):
-    import run_waznoun
+    import run_kemti
     exe = tmp_path / "program"
     (exe / "data" / "projects").mkdir(parents=True)
     (exe / "data" / "projects" / "default.pickle").write_bytes(b"old")
     (exe / "data" / "sources.json").write_text('{"sources": []}', encoding="utf-8")
-    monkeypatch.setattr(sys, "executable", str(exe / "Waznoun.exe"))
-    new = tmp_path / "AppData" / "Waznoun"
+    monkeypatch.setattr(sys, "executable", str(exe / "KEMTI.exe"))
+    new = tmp_path / "AppData" / "KEMTI"
 
-    run_waznoun.move_old_data(new)
+    run_kemti.move_old_data(new)
     assert (new / "projects" / "default.pickle").read_bytes() == b"old"
     assert (new / "sources.json").exists()
 
     (new / "projects" / "default.pickle").write_bytes(b"newer")
-    run_waznoun.move_old_data(new)
+    run_kemti.move_old_data(new)
     assert (new / "projects" / "default.pickle").read_bytes() == b"newer", "an upgrade must not overwrite newer work"
 
 
 def test_the_old_name_folder_is_copied_over_once(monkeypatch, tmp_path):
     """A company that already had a project under the old name opens the new version and finds it there."""
-    monkeypatch.delenv("WAZNOUN_DATA", raising=False)
+    monkeypatch.delenv("KEMTI_DATA", raising=False)
     monkeypatch.delenv("RASDIX_DATA", raising=False)
     monkeypatch.setattr(sys, "platform", "win32")
     base = tmp_path / "AppData" / "Local"
     monkeypatch.setenv("LOCALAPPDATA", str(base))
-    old = base / "Rasdix"
+    old = base / "KEMTI"
     (old / "projects").mkdir(parents=True)
     (old / "projects" / "p1.json").write_text("{}", encoding="utf-8")
 
     got = paths.data_dir()
-    assert got == base / "Waznoun"
+    assert got == base / "KEMTI"
     assert (got / "projects" / "p1.json").exists()
     assert (old / "projects" / "p1.json").exists(), "the old folder must stay as it was"
 
@@ -161,16 +161,16 @@ def test_the_old_name_folder_is_copied_over_once(monkeypatch, tmp_path):
 
 
 def test_the_old_data_variable_still_works(monkeypatch, tmp_path):
-    monkeypatch.delenv("WAZNOUN_DATA", raising=False)
+    monkeypatch.delenv("KEMTI_DATA", raising=False)
     monkeypatch.setenv("RASDIX_DATA", str(tmp_path / "old"))
     assert paths.data_dir() == tmp_path / "old"
 
 
 def test_a_new_folder_is_not_created_when_nothing_is_read(monkeypatch, tmp_path):
     """carry_over only copies; it must not create an empty folder as a side effect of a read."""
-    monkeypatch.delenv("WAZNOUN_DATA", raising=False)
+    monkeypatch.delenv("KEMTI_DATA", raising=False)
     monkeypatch.delenv("RASDIX_DATA", raising=False)
     monkeypatch.setattr(sys, "platform", "linux")
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "share"))
     got = paths.data_dir()
-    assert got == tmp_path / "share" / "waznoun"
+    assert got == tmp_path / "share" / "kemti"

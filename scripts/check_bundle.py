@@ -1,6 +1,6 @@
-"""Compare the waznoun modules in the code with those inside a built Waznoun.exe.
+"""Compare the kemti modules in the code with those inside a built KEMTI.exe.
 
-Usage: python scripts/check_bundle.py dist/Waznoun/Waznoun.exe
+Usage: python scripts/check_bundle.py dist/KEMTI/KEMTI.exe
 Prints "X of Y" and exits 1 if any module is missing. Needs PyInstaller installed.
 """
 import os
@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def required_modules(root: str = ROOT) -> list[str]:
     mods = []
-    base = os.path.join(root, "waznoun")
+    base = os.path.join(root, "kemti")
     for dp, _dn, files in os.walk(base):
         if "__pycache__" in dp:
             continue
@@ -43,7 +43,7 @@ def main() -> int:
     need = required_modules()
     have = bundled_modules(sys.argv[1])
     missing = [m for m in need if m not in have]
-    print(f"waznoun modules in bundle: {len(need) - len(missing)} of {len(need)}")
+    print(f"kemti modules in bundle: {len(need) - len(missing)} of {len(need)}")
     for m in missing:
         print("MISSING:", m)
     return 1 if missing else 0

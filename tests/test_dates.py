@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from waznoun import schema
+from kemti import schema
 
 
 def _dmy_file(rows=3000, ambiguous=428, seed=0):

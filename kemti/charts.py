@@ -1,4 +1,4 @@
-"""Plotly figures with the Waznoun theme, plus the automatic chart picker."""
+"""Plotly figures with the KEMTI theme, plus the automatic chart picker."""
 from __future__ import annotations
 
 import numpy as np
