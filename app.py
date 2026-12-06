@@ -31,6 +31,7 @@ from waznoun import status
 from waznoun import opens
 from waznoun import feedback
 from waznoun import profiles, targets, discounts, channels, breakeven, clv
+from waznoun import retention, affinity
 from waznoun import autodash
 from waznoun import dashboards as dash
 from waznoun import products as prod
@@ -1864,6 +1865,18 @@ def page_products():
             cols = cols[::-1]
         view = pd.DataFrame(dict(cols))
         st.dataframe(view, hide_index=True, width="stretch", height=min(80 + 36 * len(view), 420))
+    ap = affinity.pairs(df, min_orders=3, limit=10)
+    st.subheader(t("aff_title"))
+    st.caption(t("aff_sub"))
+    if ap.empty:
+        st.caption(t("aff_none"))
+    else:
+        av = pd.DataFrame({t("aff_a"): ap["a"], t("aff_b"): ap["b"],
+                           t("aff_orders"): ap["orders"].map(lambda v: f"{int(v):,}"),
+                           t("aff_lift"): ap["lift"].map(
+                               lambda v: "—" if v is None or pd.isna(v) else f"{float(v):.1f}×")})
+        st.dataframe(av, hide_index=True, width="stretch", height=min(80 + 36 * len(av), 420))
+        st.caption(t("aff_note"))
     if has_profit:
         c3, c4 = st.columns(2)
         with c3:
@@ -1945,6 +1958,31 @@ def page_customers():
                 _f.update_layout(margin=dict(l=10, r=10, t=44, b=44))
                 chart(_f, "c_newret")
         note(insights.chart_notes(df), "customers")
+        rt = retention.retention_rate(df)
+        st.subheader(t("ret_title"))
+        st.caption(t("ret_sub"))
+        if rt["m1"] is None and rt["m3"] is None:
+            st.caption(t("ret_none"))
+        else:
+            rc = st.columns(3)
+            with rc[0]:
+                kpi_card(t("ret_m1"), P(rt["m1"]) if rt["m1"] is not None else "—", ic="percent")
+            with rc[1]:
+                kpi_card(t("ret_m3"), P(rt["m3"]) if rt["m3"] is not None else "—", ic="percent")
+            with rc[2]:
+                kpi_card(t("ret_cohorts"), f"{rt['cohorts']:,}", ic="users")
+        coh = retention.cohort_table(df, months=6)
+        if not coh.empty:
+            st.subheader(t("coh_title"))
+            st.caption(t("coh_sub"))
+            view = pd.DataFrame({t("coh_cohort"): coh["cohort"],
+                                 t("coh_size"): coh["customers"].map(lambda v: f"{int(v):,}")})
+            for _k in range(0, 7):
+                _col = f"m{_k}"
+                if _col in coh:
+                    view[t("coh_m", n=_k)] = coh[_col].map(
+                        lambda v: "—" if v is None or pd.isna(v) else f"{float(v) * 100:.0f}%")
+            st.dataframe(view, hide_index=True, width="stretch", height=min(80 + 36 * len(view), 420))
         if "last_order" in ct:
             today = df["date"].max()
             lap = ct[(today - ct["last_order"]).dt.days >= 90].head(10).copy()

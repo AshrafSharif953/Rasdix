@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.69.0` · `464 tests` · `Python 3.10+` · `Licence: MIT`
+`Version 0.69.0` · `477 tests` · `Python 3.10+` · `Licence: MIT`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -204,7 +204,7 @@ Reviews: if you have used Waznoun, tell us how it went through the [review form]
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 464 tests
+python -m pytest -q                      # 477 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 

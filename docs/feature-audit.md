@@ -6,17 +6,17 @@
 
 ## الإجمالي
 
-- كامل: **116** من 200
+- كامل: **119** من 200
 - جزئي: **51**
-- ناقص: **33**
+- ناقص: **30**
 
 | القسم | كامل | جزئي | ناقص |
 |---|---|---|---|
 | 1. استيراد البيانات ومعالجة الملفات | 10 | 1 | 1 |
 | 2. تنظيف البيانات وجودتها | 13 | 3 | 2 |
 | 3. التحليل المالي | 12 | 6 | 0 |
-| 4. تحليل المنتجات والمبيعات | 10 | 3 | 2 |
-| 5. تحليل العملاء | 9 | 4 | 2 |
+| 4. تحليل المنتجات والمبيعات | 11 | 3 | 1 |
+| 5. تحليل العملاء | 11 | 4 | 0 |
 | 6. اكتشاف المشاكل والتنبيهات | 5 | 5 | 2 |
 | 7. التوقعات والتحليل المستقبلي | 5 | 2 | 5 |
 | 8. مساعد الذكاء الاصطناعي | 10 | 2 | 0 |
@@ -103,7 +103,7 @@
 | 54 | ABC Analysis | كامل | products.abc_classes | — |
 | 55 | Product Sales Trends | كامل | products.declining + charts.trend | — |
 | 56 | Product Seasonality Analysis | جزئي | waznoun/seasons.py (رمضان والعيدين) + weekday_pattern | موسمية لكل منتج لوحده مش موجودة |
-| 57 | Product Affinity Analysis | ناقص | — | — |
+| 57 | Product Affinity Analysis | كامل | `waznoun/affinity.py` | أزواج المنتجات اللي بتتقاسم نفس الطلب، بمعامل ترابط فوق الصدفة |
 | 58 | Product Cannibalization Detection | ناقص | — | — |
 | 59 | Sales Channel Analysis | كامل | `waznoun/channels.py` | عمود القناة بيتعرّف عليه من الملف، ومقارنة القنوات بالربح والهامش |
 | 60 | Branch Performance Analysis | جزئي | metrics.by_dimension (أي عمود، ومنه المدينة) | مفيش مفهوم فرع صريح ولا مقارنة فروع |
@@ -121,14 +121,14 @@
 | 67 | Customer Churn Detection | جزئي | customers.rfm (At risk / Lost) | تصنيف RFM، مفيش كشف توقف صريح بقاعدة زمنية |
 | 68 | New Customer Analysis | كامل | customers.new_vs_returning | — |
 | 69 | Returning Customer Analysis | كامل | customers.new_vs_returning, repeat_summary | — |
-| 70 | Customer Retention Rate | ناقص | — | — |
+| 70 | Customer Retention Rate | كامل | `waznoun/retention.py` | نسبة اللي رجعوا الشهر اللي بعده وخلال 3 شهور |
 | 71 | Customer Purchase Frequency | كامل | customers.rfm (frequency) | — |
 | 72 | Customer Purchase Behavior | جزئي | customers.customer_table | ملف لكل عميل، مفيش تحليل سلوك (توقيت، سلة، تكرار) |
 | 73 | High-Value Customer Detection | كامل | customers.value_segments | — |
 | 74 | Inactive Customer Detection | جزئي | customers.rfm (Lost) | — |
 | 75 | Customer Revenue Contribution | كامل | customers.customer_table (share) | — |
 | 76 | Customer Profitability Analysis | كامل | customers.customer_table (profit لكل عميل) | — |
-| 77 | Customer Cohort Analysis | ناقص | — | — |
+| 77 | Customer Cohort Analysis | كامل | `waznoun/retention.py` | جدول دفعات شهر × شهر، والشهور اللي الملف ماوصلّهاش بتفضل فاضية |
 | 78 | Customer Concentration Risk | جزئي | insights: rec_concentration | تنبيه واحد، مش تحليل مخاطر |
 
 ## 6. اكتشاف المشاكل والتنبيهات
