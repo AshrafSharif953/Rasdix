@@ -1192,3 +1192,15 @@ ES.update({
     'be_period': 'Los costes fijos que escribió eran para {period}.',
     'clv_no_estimate': 'Clientes con historial insuficiente para estimar: {n}.',
 })
+
+ES.update({
+    'be_window': 'El periodo del archivo: {period}. Escriba los costes fijos para ese mismo periodo.',
+    'be_margin_sub': 'Margen usado: {margin}',
+    'ch_margin_basis': 'El margen usa el {share} de estas ventas que lleva coste; el resto no tiene coste.',
+    'sp_margin_basis': 'El margen usa el {share} de estas ventas que lleva coste; el resto no tiene coste.',
+    'clv_basis': 'Calculado sobre {n} de {total} clientes con historial suficiente',
+    'clv_need_two': 'Una estimación necesita al menos dos pedidos en días distintos, así que ningún cliente de este archivo tiene una todavía.',
+    'clv_shown': 'Se muestran {n} de {total} clientes, los que más gastan primero.',
+    'clv_top': 'Parte del total en manos del 10% mejor',
+    'clv_note': 'Es una estimación, no un hecho: valor medio del pedido por la frecuencia real de vuelta, en doce meses. Son ingresos, no beneficio, y supone que siguen comprando al mismo ritmo.',
+})

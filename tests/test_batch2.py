@@ -123,10 +123,25 @@ def test_customer_value_uses_the_buying_rhythm_of_the_file():
     a = t[t["customer"] == "A"].iloc[0]
     assert a["orders"] == 2 and a["revenue"] == 400.0
     assert a["avg_order"] == pytest.approx(200.0)
-    months = 31 / 30.44                      # 1 Jan to 1 Feb
+    months = 31 / 30.44                      # watched from A's first order to the end of the file
     assert a["months_active"] == pytest.approx(months, rel=1e-6)
-    assert a["orders_per_month"] == pytest.approx(2 / months, rel=1e-6)
-    assert a["clv_12m"] == pytest.approx(200.0 * (2 / months) * 12, rel=1e-6)
+    # two orders are one gap, not two
+    assert a["orders_per_month"] == pytest.approx(1 / months, rel=1e-6)
+    assert a["clv_12m"] == pytest.approx(200.0 * (1 / months) * 12, rel=1e-6)
+
+
+def test_a_customer_who_stopped_buying_is_not_projected_as_active():
+    df = pd.DataFrame({
+        "date": pd.to_datetime(["2025-01-01", "2025-02-01", "2025-11-01"]),
+        "order_id": [1, 2, 3],
+        "customer": ["Gone", "Gone", "New"],
+        "revenue": [100.0, 100.0, 100.0],
+        "cancelled": [False] * 3,
+    })
+    t = clv.clv_table(df).set_index("customer")
+    # Gone bought twice in one month ten months ago: the rate is spread over the whole window we watched
+    assert t.loc["Gone", "clv_12m"] == pytest.approx(100.0 * (1 / (304 / 30.44)) * 12, rel=1e-6)
+    assert t.loc["Gone", "clv_12m"] < t.loc["New", "clv_12m"] if not np.isnan(t.loc["New", "clv_12m"]) else True
 
 
 def test_a_customer_with_one_visit_gets_no_estimate():
@@ -154,7 +169,7 @@ def _discount_days():
     rows = []
     for i in range(20):
         day = pd.Timestamp("2025-03-01") + pd.Timedelta(days=i)
-        share = 0.40 if i == 12 else 0.08          # one day gives away a fifth of the sale
+        share = 0.40 if i == 12 else 0.08          # one day gives away two fifths of the sale
         rows.append({"date": day, "order_id": i, "revenue": 1000.0, "discount": 1000.0 * share,
                      "cancelled": False, "customer": f"C{i}"})
     return pd.DataFrame(rows)
@@ -171,8 +186,14 @@ def test_a_day_with_a_discount_jump_is_flagged():
 
 def test_steady_discounts_raise_nothing():
     df = _discount_days()
-    df["discount"] = 80.0
+    df["discount"] = 200.0                    # a steady 20% every day: above the floor, but never a jump
     assert anomaly.discount_outliers(df) == []
+
+
+def test_a_date_with_a_time_of_day_is_still_one_day():
+    df = _discount_days()
+    df["date"] = df["date"] + pd.to_timedelta(np.arange(len(df)) % 24, unit="h")   # times of day on the rows
+    assert len(anomaly.discount_outliers(df)) == 1
 
 
 def test_without_a_discount_column_there_is_nothing_to_flag():
@@ -243,3 +264,25 @@ def test_the_fixed_cost_remembers_the_period_it_was_typed_for():
     assert per[0] == pd.Timestamp("2025-01-01") and per[1] == pd.Timestamp("2025-01-31")
     targets.set_fixed_cost(0.0)
     assert targets.fixed_cost() == 0.0
+
+
+def test_a_channel_with_no_costs_shows_no_profit_rather_than_zero():
+    df = _sales()
+    df.loc[df["channel"] == "online", "profit"] = np.nan
+    t = channels.channel_table(df)
+    online = t[t["name"] == "online"].iloc[0]
+    assert np.isnan(online["profit"])
+    assert np.isnan(online["margin_pct"])
+
+
+def test_margin_coverage_says_which_part_of_the_sales_the_margin_covers():
+    df = _sales()
+    assert channels.margin_coverage(df, "channel") == pytest.approx(60.0)   # 600 of the 1000 has a cost
+    assert np.isnan(channels.margin_coverage(_sales().drop(columns=["profit"]), "channel"))
+
+
+def test_customer_orders_count_rows_with_no_order_id():
+    df = _two_customers()
+    df.loc[0, "order_id"] = np.nan
+    t = clv.clv_table(df).set_index("customer")
+    assert t.loc["A", "orders"] == 2

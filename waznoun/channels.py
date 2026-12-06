@@ -34,7 +34,7 @@ def _table(df: pd.DataFrame, dim: str) -> pd.DataFrame:
         out["orders"] = g.size()
     out["aov"] = np.where(out["orders"] > 0, out["revenue"] / out["orders"], np.nan)
     if "profit" in live.columns and live["profit"].notna().any():
-        out["profit"] = g["profit"].sum()
+        out["profit"] = g["profit"].sum(min_count=1)     # an all-blank group has no profit, not zero profit
         # margin over the rows that actually have a cost: a row with no cost has no margin
         known = live[live["profit"].notna()].groupby(dim)["revenue"].sum().reindex(out.index)
         out["margin_pct"] = np.where(known > 0, out["profit"] / known * 100, np.nan)
@@ -55,6 +55,22 @@ def channel_table(df: pd.DataFrame) -> pd.DataFrame:
 def salesperson_table(df: pd.DataFrame) -> pd.DataFrame:
     """Revenue, profit, margin, orders, average order and share, per salesperson."""
     return _table(df, "salesperson")
+
+
+def margin_coverage(df: pd.DataFrame, dim: str) -> float:
+    """The share of this dimension's revenue whose rows carry a cost, in percent.
+
+    The margin in the table is profit over the revenue that has a cost, so it is not profit over the whole
+    row's revenue. A manager checking the arithmetic needs to know that, or the three numbers look wrong.
+    """
+    if df is None or df.empty or dim not in df.columns or "revenue" not in df.columns or "profit" not in df.columns:
+        return float("nan")
+    live = _live(df)
+    live = live[live[dim].notna()]
+    total = float(live["revenue"].sum())
+    if not total:
+        return float("nan")
+    return float(live.loc[live["profit"].notna(), "revenue"].sum()) / total * 100
 
 
 def coverage(df: pd.DataFrame, dim: str) -> float:

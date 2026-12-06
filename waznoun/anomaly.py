@@ -205,8 +205,10 @@ def discount_outliers(df: pd.DataFrame, z_cut: float = 3.5, min_share: float = 1
     known = d[d["discount"].notna()]          # a blank discount is unknown, not zero
     if known.empty:
         return []
-    day_total = d.groupby("date")["revenue"].sum()
-    daily = known.groupby("date").agg(discount=("discount", "sum"), revenue=("revenue", "sum"))
+    day = d.assign(_day=d["date"].dt.normalize())      # a date with a time of day is still one day
+    known = known.assign(_day=known["date"].dt.normalize())
+    day_total = day.groupby("_day")["revenue"].sum()
+    daily = known.groupby("_day").agg(discount=("discount", "sum"), revenue=("revenue", "sum"))
     # only days where most of the sale carries a known discount: otherwise the share is a guess
     daily = daily[daily["revenue"] >= 0.5 * day_total.reindex(daily.index)]
     daily = daily[daily["revenue"] > 0]
@@ -216,10 +218,11 @@ def discount_outliers(df: pd.DataFrame, z_cut: float = 3.5, min_share: float = 1
     z = _robust_z(daily["share"])
     usual = float(daily["share"].median())
     out = []
-    for day, row in daily[(z >= z_cut) & (daily["share"] >= min_share)].iterrows():
+    for day_key, row in daily[(z >= z_cut) & (daily["share"] >= min_share)
+                              & ((daily["share"] - usual) >= 5.0)].iterrows():   # a real jump, not a wobble
         extra = (float(row["share"]) - usual) / 100 * float(row["revenue"])
-        out.append(Anomaly("discount_outlier", day, "", float(row["share"]), usual, float(z.loc[day]), -extra,
-                           "high" if float(z.loc[day]) >= 6 else "medium"))
+        out.append(Anomaly("discount_outlier", day_key, "", float(row["share"]), usual, float(z.loc[day_key]), -extra,
+                           "high" if float(z.loc[day_key]) >= 6 else "medium"))
     return out
 
 

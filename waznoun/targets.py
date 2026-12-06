@@ -170,9 +170,10 @@ def set_fixed_cost(value: float, period: tuple | None = None) -> Path:
 
 def fixed_cost() -> float:
     try:
-        return float(load().get("fixed_cost") or 0.0)
+        f = float(load().get("fixed_cost") or 0.0)
     except (TypeError, ValueError):
         return 0.0
+    return f if math.isfinite(f) and f > 0 else 0.0
 
 
 def fixed_cost_period() -> tuple | None:

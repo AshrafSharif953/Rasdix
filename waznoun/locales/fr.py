@@ -1187,3 +1187,15 @@ FR.update({
     'be_period': 'Les charges fixes saisies concernaient {period}.',
     'clv_no_estimate': "Clients avec trop peu d'historique pour une estimation : {n}.",
 })
+
+FR.update({
+    'be_window': "La période du fichier : {period}. Saisissez les charges fixes pour cette même période.",
+    'be_margin_sub': 'Marge utilisée : {margin}',
+    'ch_margin_basis': "La marge utilise les {share} de ces ventes qui portent un coût ; le reste n'a pas de coût.",
+    'sp_margin_basis': "La marge utilise les {share} de ces ventes qui portent un coût ; le reste n'a pas de coût.",
+    'clv_basis': "Calculé sur {n} clients sur {total} ayant assez d'historique",
+    'clv_need_two': "Une estimation demande au moins deux commandes à des jours différents : aucun client de ce fichier n'en a encore.",
+    'clv_shown': 'Affichage de {n} clients sur {total}, les plus dépensiers en premier.',
+    'clv_top': 'Part du total détenue par le top 10 %',
+    'clv_note': "Une estimation, pas un fait : panier moyen x la fréquence de retour réelle, sur douze mois. C'est du chiffre d'affaires, pas du bénéfice, et cela suppose qu'ils continuent au même rythme.",
+})

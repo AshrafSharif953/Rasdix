@@ -1,8 +1,9 @@
 """What a customer is worth over time: the money they bring, how often, and the next twelve months.
 
 The projection is deliberately plain: average order value times the rate the customer has been buying
-at, extended over a horizon. It is an estimate, it says so on the page, and a customer with a single
-order is projected from that one order only when the file covers enough time to say anything at all.
+at, extended over a horizon. The rate counts the gaps actually seen (two orders are one interval), over
+the window from the customer's first order to the end of the file, so a customer who stopped buying is not
+projected as if they were still buying. A single order shows no rhythm, so it gets no estimate at all.
 """
 from __future__ import annotations
 
@@ -27,15 +28,24 @@ def clv_table(df: pd.DataFrame, horizon_months: int = 12) -> pd.DataFrame:
         return pd.DataFrame(columns=COLS)
     g = live.groupby("customer")
     out = pd.DataFrame({"revenue": g["revenue"].sum()})
-    out["orders"] = g["order_id"].nunique() if "order_id" in live.columns and live["order_id"].notna().any() else g.size()
+    if "order_id" in live.columns and live["order_id"].notna().any():
+        known = g["order_id"].nunique()                                  # a row with no id is still an order
+        missing = live[live["order_id"].isna()].groupby("customer").size()
+        out["orders"] = known.add(missing, fill_value=0).astype(int)
+    else:
+        out["orders"] = g.size()
     out["avg_order"] = np.where(out["orders"] > 0, out["revenue"] / out["orders"], np.nan)
     if "date" in live.columns and live["date"].notna().any():
         out["first"] = g["date"].min()
         out["last"] = g["date"].max()
-        span_days = (out["last"] - out["first"]).dt.days.clip(lower=0)
-        # a customer whose orders all landed on one day has not shown a buying rhythm yet
-        out["months_active"] = (span_days / 30.44).where(span_days > 0, np.nan)
-        out["orders_per_month"] = out["orders"] / out["months_active"]
+        # the window we actually watched: from their first order to the end of the file, so a customer
+        # who stopped buying a year ago is not projected as if they were still buying
+        file_end = live["date"].max()
+        seen_days = (file_end - out["first"]).dt.days.clip(lower=0)
+        out["months_active"] = (seen_days / 30.44).where(seen_days > 0, np.nan)
+        # two orders are one interval between them, not two: the rate counts the gaps it saw
+        intervals = (out["orders"] - 1).where(out["orders"] >= 2, np.nan)
+        out["orders_per_month"] = intervals / out["months_active"]
         out["clv_12m"] = out["avg_order"] * out["orders_per_month"] * horizon_months
     else:
         out["first"] = pd.NaT
@@ -52,7 +62,7 @@ def summary(table: pd.DataFrame) -> dict:
 
     Keys: customers, mean_clv, median_clv, top10_share, has_estimate.
     """
-    empty = {"customers": 0, "mean_clv": float("nan"), "median_clv": float("nan"),
+    empty = {"customers": 0, "with_estimate": 0, "mean_clv": float("nan"), "median_clv": float("nan"),
              "top10_share": float("nan"), "has_estimate": False}
     if table is None or table.empty:
         return empty
@@ -67,5 +77,6 @@ def summary(table: pd.DataFrame) -> dict:
     top = max(int(np.ceil(len(values) * 0.1)), 1)
     total = float(values.sum())
     out["top10_share"] = float(values.nlargest(top).sum() / total * 100) if total else float("nan")
+    out["with_estimate"] = int(len(est))     # the average covers these customers, not all of them
     out["has_estimate"] = True
     return out

@@ -2228,3 +2228,27 @@ AR.update({
     'be_period': 'التكاليف الثابتة اللي كتبتها كانت لفترة {period}.',
     'clv_no_estimate': 'عملاء تاريخهم مش كفاية لتقدير القيمة: {n}.',
 })
+
+EN.update({
+    'be_window': 'The period in the file: {period}. Type the fixed cost for that same period.',
+    'be_margin_sub': 'Margin used: {margin}',
+    'ch_margin_basis': 'The margin uses the {share} of these sales that carry a cost; the rest has no cost filled in.',
+    'sp_margin_basis': 'The margin uses the {share} of these sales that carry a cost; the rest has no cost filled in.',
+    'clv_basis': 'Based on {n} of {total} customers with enough history',
+    'clv_need_two': 'An estimate needs at least two orders on different days, so no customer in this file has one yet.',
+    'clv_shown': 'Showing {n} of {total} customers, biggest spenders first.',
+    'clv_top': 'Share of the total held by the top 10%',
+    'clv_note': 'An estimate, not a fact: average order value x the rate the customer actually came back at, over twelve months. It is revenue, not profit, and it assumes they keep buying at the same pace.',
+})
+
+AR.update({
+    'be_window': 'الفترة اللي في الملف: {period}. اكتب التكاليف الثابتة لنفس الفترة دي.',
+    'be_margin_sub': 'الهامش المستخدم: {margin}',
+    'ch_margin_basis': 'الهامش محسوب على {share} من المبيعات دي اللي عليها تكلفة؛ الباقي عمود التكلفة بتاعه فاضي.',
+    'sp_margin_basis': 'الهامش محسوب على {share} من المبيعات دي اللي عليها تكلفة؛ الباقي عمود التكلفة بتاعه فاضي.',
+    'clv_basis': 'محسوبة على {n} من {total} عميل عندهم تاريخ كفاية',
+    'clv_need_two': 'التقدير محتاج طلبين على الأقل في يومين مختلفين، فمفيش عميل في الملف ده عنده تقدير لسه.',
+    'clv_shown': 'بيظهر {n} من {total} عميل، الأكبر إنفاقًا الأول.',
+    'clv_top': 'نصيب أعلى 10% من الإجمالي',
+    'clv_note': 'ده تقدير مش حقيقة: متوسط الطلب × معدل رجوع العميل الفعلي، على 12 شهر. ده إيراد مش ربح، وبيفترض إنه هيكمل يشتري بنفس المعدل.',
+})

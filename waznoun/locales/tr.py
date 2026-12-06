@@ -1192,3 +1192,15 @@ TR.update({
     'be_period': 'Yazdığınız sabit maliyetler {period} dönemi içindi.',
     'clv_no_estimate': 'Tahmin için geçmişi yetersiz müşteriler: {n}.',
 })
+
+TR.update({
+    'be_window': 'Dosyadaki dönem: {period}. Sabit maliyetleri aynı dönem için yazın.',
+    'be_margin_sub': 'Kullanılan marj: {margin}',
+    'ch_margin_basis': 'Marj, bu satışların maliyeti olan {share} kadarı üzerinden hesaplandı; geri kalanında maliyet yok.',
+    'sp_margin_basis': 'Marj, bu satışların maliyeti olan {share} kadarı üzerinden hesaplandı; geri kalanında maliyet yok.',
+    'clv_basis': 'Yeterli geçmişi olan {total} müşteriden {n} tanesi üzerinden',
+    'clv_need_two': 'Tahmin için farklı günlerde en az iki sipariş gerekir; bu dosyada henüz hiçbir müşteride yok.',
+    'clv_shown': '{total} müşteriden {n} tanesi gösteriliyor, en çok harcayan önce.',
+    'clv_top': 'Toplamın en iyi %10’un elindeki payı',
+    'clv_note': 'Bu bir tahmin, gerçek değil: ortalama sepet x müşterinin gerçekte geri gelme sıklığı, on iki ay boyunca. Cirodur, kâr değildir; aynı hızda almaya devam ettiklerini varsayar.',
+})

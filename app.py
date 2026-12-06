@@ -555,6 +555,7 @@ def _bdi_dir() -> str:
 
 
 def kpi_card(label: str, value: str, delta: float | None = None, sub: str = "", ic: str = ""):
+    sub = "" if sub is None else str(sub)
     d = ""
     if delta is not None and not (isinstance(delta, float) and np.isnan(delta)):
         cls = "bl-up" if delta > 0 else ("bl-down" if delta < 0 else "bl-flat")
@@ -1425,6 +1426,9 @@ def channel_card(df):
     _cov = channels.coverage(df, "channel")
     if not np.isnan(_cov) and _cov < 99.5:
         st.caption(t("ch_partial", share=P(_cov)))
+    _mcov = channels.margin_coverage(df, "channel")
+    if not np.isnan(_mcov) and _mcov < 99.5:
+        st.caption(t("ch_margin_basis", share=P(_mcov)))
     c1, c2 = st.columns([3, 2])
     with c1:
         tbl(ch, money=("revenue", "profit", "aov"), pct=("margin_pct", "share"))
@@ -1443,6 +1447,9 @@ def salesperson_card(df):
     _cov = channels.coverage(df, "salesperson")
     if not np.isnan(_cov) and _cov < 99.5:
         st.caption(t("sp_partial", share=P(_cov)))
+    _mcov = channels.margin_coverage(df, "salesperson")
+    if not np.isnan(_mcov) and _mcov < 99.5:
+        st.caption(t("sp_margin_basis", share=P(_mcov)))
     tbl(sp, money=("revenue", "profit", "aov"), pct=("margin_pct", "share"))
     chart(charts.bars(sp, "name", "revenue", t("sp_title"), dark(), rtl(), top=10), "sp_bars")
 
@@ -1454,9 +1461,17 @@ def breakeven_card(df):
     st.caption(t("be_hint"))
     cur = targets.fixed_cost()
     _lo, _hi = (df["date"].min(), df["date"].max()) if "date" in df and df["date"].notna().any() else (None, None)
-    val = st.number_input(t("be_fixed"), value=float(cur), min_value=0.0, step=1000.0, format="%.0f", key="be_fixed_in")
-    if val != cur:
-        targets.set_fixed_cost(val, period=(_lo, _hi))
+    if _lo is not None:
+        st.caption(t("be_window", period=f"{_lo:%d/%m/%Y} - {_hi:%d/%m/%Y}"))
+    st.session_state["be_period_now"] = (_lo, _hi)
+
+    def _save_fixed_cost():
+        # saved from the widget's own change, so a stale session value can never overwrite a newer one
+        targets.set_fixed_cost(float(st.session_state.get("be_fixed_in") or 0.0),
+                               period=st.session_state.get("be_period_now"))
+
+    val = st.number_input(t("be_fixed"), value=float(cur), min_value=0.0, step=1000.0, format="%.2f",
+                          key="be_fixed_in", on_change=_save_fixed_cost)
     _stored = targets.fixed_cost_period()
     if _stored and _lo is not None and (abs((_stored[0] - _lo).days) > 1 or abs((_stored[1] - _hi).days) > 1):
         st.caption(t("be_period", period=f"{_stored[0]:%d/%m/%Y} - {_stored[1]:%d/%m/%Y}"))
@@ -1474,7 +1489,8 @@ def breakeven_card(df):
         st.caption(t("be_coverage", share=P(res["coverage_pct"])))
     cols = st.columns(3)
     with cols[0]:
-        kpi_card(t("be_need"), M(res["break_even_revenue"]), None, t("k_margin") + ": " + P(res["margin_pct"]), "money")
+        kpi_card(t("be_need"), M(res["break_even_revenue"]), None,
+                 t("be_margin_sub", margin=P(res["margin_pct"])), "money")
     with cols[1]:
         kpi_card(t("be_actual"), M(res["actual_revenue"]), None, "", "money")
     with cols[2]:
@@ -1493,16 +1509,19 @@ def clv_card(df):
     if s["has_estimate"]:
         cols = st.columns(3)
         with cols[0]:
-            kpi_card(t("clv_mean"), M(s["mean_clv"]), None, "", "money")
+            kpi_card(t("clv_mean"), M(s["mean_clv"]), None, t("clv_basis", n=s["with_estimate"], total=s["customers"]), "money")
         with cols[1]:
-            kpi_card(t("clv_median"), M(s["median_clv"]), None, "", "money")
+            kpi_card(t("clv_median"), M(s["median_clv"]), None, t("clv_basis", n=s["with_estimate"], total=s["customers"]), "money")
         with cols[2]:
             kpi_card(t("clv_top"), P(s["top10_share"]), None, "", "chart")
+    else:
+        st.caption(t("clv_need_two"))
     st.caption(t("clv_note"))
     _no_est = int(table["clv_12m"].isna().sum())
     if _no_est:
         st.caption(t("clv_no_estimate", n=_no_est))
     st.subheader(t("clv_table"))
+    st.caption(t("clv_shown", n=min(len(table), 15), total=len(table)))
     tbl(table.head(15), money=("revenue", "avg_order", "clv_12m"))
 
 
