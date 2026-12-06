@@ -27,20 +27,31 @@ They run with the rest of the suite on every build.
 
 ## Measured performance
 
-`scripts/bench_large.py` builds a file at the app's own size limit and times the heavy steps. On a
-single-core x86_64 Linux VM, with 450,000 rows (25.1 MB, the limit):
+`scripts/bench_large.py` builds a file at the app's own size limit and times the whole path, not
+just the reading. On a single-core x86_64 Linux VM, with 450,000 rows (25.1 MB, the limit):
 
 | Step | Time |
 | --- | --- |
-| read and parse the file | 4.2 s |
-| map the columns and standardise | 3.0 s |
-| find every data issue | 0.8 s |
-| auto-clean | 1.0 s |
+| read and parse the file | 6.6 s |
+| map the columns and standardise | 4.0 s |
+| find every data issue | 1.0 s |
+| auto-clean | 1.5 s |
 | headline KPIs | 0.1 s |
 | revenue forecast | 0.1 s |
-| forecast per product (top 8) | 0.1 s |
+| forecast per product (top 8) | 0.2 s |
 | customer value | 0.2 s |
-| retention cohorts | 0.6 s |
+| retention cohorts | 0.7 s |
+| **whole path** | **about 15 s** |
+| **peak memory** | **542 MB** |
+
+The memory figure is why the file limit is 25 MB: a 542 MB peak fits a 4 GB office laptop with the
+browser open, and a file twice that size would not. A machine with less memory than that, or a much
+slower disk, will be slower than these numbers, and that has not been measured.
+
+Excel is slower than CSV, and that is the file most shops actually have. Measured the same way, a
+`.xlsx` of 100,000 rows (5.1 MB) took **11.2 s** to read and 1.4 s to standardise, so a spreadsheet at
+the 25 MB limit is a wait of roughly a minute before the first screen. The app shows a loading state
+while it reads; it does not pretend to be instant.
 
 A Windows laptop is usually faster than that VM; a slow office machine may be slower. The numbers
 are a measurement of one machine, not a promise.
