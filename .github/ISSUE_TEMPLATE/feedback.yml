@@ -1,0 +1,49 @@
+name: تقييم رصدكس / Rasdix review
+description: تقييم صريح — إيه اللي جربته، إيه اللي عجبك، وإيه اللي وحش. Honest review of what you tried.
+title: "[Review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا إنك بتاخد وقتك. اكتب بصراحة — النقد أنفع من المدح.
+
+        Thanks for taking the time. Be blunt: criticism helps more than praise.
+
+        **متكتبش بيانات شركة أو عملاء حقيقية هنا.** الريبو عام والكل بيشوفه.
+        **Do not paste real company or customer data.** This repo is public.
+  - type: dropdown
+    id: usage
+    attributes:
+      label: بتستخدمه إزاي؟ / How do you use it?
+      options:
+        - شخصي / Personal
+        - شركة أو محل / Company or shop
+        - لسه بجربه / Just trying it
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: النسخة / Version
+      placeholder: "0.66.8، أو اكتب: مش متأكد / or: not sure"
+  - type: textarea
+    id: tried
+    attributes:
+      label: إيه اللي جربته؟ / What did you try?
+      description: ملف مبيعات، تنظيف بيانات، تقرير PDF، مقارنة شهرين، حاجة تانية.
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: إيه اللي عجبك؟ / What worked?
+  - type: textarea
+    id: bad
+    attributes:
+      label: إيه اللي وحش أو ناقص؟ / What did not work, or is missing?
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: أي حاجة تانية / Anything else
