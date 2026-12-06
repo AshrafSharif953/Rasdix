@@ -110,7 +110,7 @@ _RETURN_RX = _words_regex(RETURN_WORDS)
 # The column that marks a row whose amount was turned round because its status says returned. The name
 # carries the app's own prefix on purpose: a file the user imported could have a column called
 # return_sign_fixed, and an upgrade that trusted such a column would skip the fix and change nothing.
-RETURN_FIX_COL = "rasdix_return_fixed"
+RETURN_FIX_COL = "waznoun_return_fixed"
 
 # A status can name a return and deny it in the same label: "غير مرتجع" and "not returned" both contain
 # a return word. Matching the word alone would turn a completed sale into money going back, so a label

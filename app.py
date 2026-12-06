@@ -1,9 +1,9 @@
-"""Rasdix (رصدكس) - See Your Business Clearly.
+"""Waznoun (وَزْنون) - See Your Business Clearly.
 
 Run with:  streamlit run app.py
 
 The online trial and the Windows build run this same file. Where they differ (saving, the trial
-banner, accounts) it is decided by rasdix/webmode.py, never by a separate copy of the app.
+banner, accounts) it is decided by waznoun/webmode.py, never by a separate copy of the app.
 """
 from __future__ import annotations
 
@@ -15,25 +15,25 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from rasdix import icons, ui as ui_pages, uilabels
-from rasdix.ui import preview as ui_preview
-from rasdix.ui import compare_page as ui_compare
-from rasdix import __version__
-from rasdix import anomaly as anom
-from rasdix import imports
-from rasdix import dbconnect
-from rasdix import reconcile
-from rasdix import assistant as asst
-from rasdix import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
-from rasdix import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
-from rasdix import status
-from rasdix import opens
-from rasdix import autodash
-from rasdix import dashboards as dash
-from rasdix import products as prod
-from rasdix import templates as tpl
-from rasdix import reports, schema, theme
-from rasdix.filters import Filters, apply_filters, previous_period
+from waznoun import icons, ui as ui_pages, uilabels
+from waznoun.ui import preview as ui_preview
+from waznoun.ui import compare_page as ui_compare
+from waznoun import __version__
+from waznoun import anomaly as anom
+from waznoun import imports
+from waznoun import dbconnect
+from waznoun import reconcile
+from waznoun import assistant as asst
+from waznoun import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
+from waznoun import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
+from waznoun import status
+from waznoun import opens
+from waznoun import autodash
+from waznoun import dashboards as dash
+from waznoun import products as prod
+from waznoun import templates as tpl
+from waznoun import reports, schema, theme
+from waznoun.filters import Filters, apply_filters, previous_period
 
 ROOT = Path(__file__).parent
 DEMOS = {"demo_store": "sample_store.csv", "demo_messy": "sample_messy.csv", "demo_arabic": "sample_store_ar.xlsx",
@@ -41,7 +41,7 @@ DEMOS = {"demo_store": "sample_store.csv", "demo_messy": "sample_messy.csv", "de
 PAGES = ["home", "data", "upload", "preview", "cleaning", "overview", "sales", "products", "customers", "insights", "compare", "dashboards", "assistant", "shop", "reports", "sources", "settings", "privacy"]
 NEEDS_DATA = set(PAGES) - {"home", "upload", "settings"}
 
-st.set_page_config(page_title="Rasdix | رصدكس — تحليل مبيعات وتقارير Excel", page_icon="static/icon.png", layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="Waznoun | وَزْنون — تحليل مبيعات وتقارير Excel", page_icon="static/icon.png", layout="wide", initial_sidebar_state="auto")
 
 
 # ------------------------------------------------------------------ state and helpers
@@ -50,13 +50,13 @@ def S(key, default=None):
 
 
 def init_state():
-    for k, v in {"lang": os.environ.get("RASDIX_LANG", "ar") if os.environ.get("RASDIX_LANG", "ar") in i18n.STRINGS else "ar", "dark": False, "currency": "EGP", "page": "home", "chat": [], "llm_on": False, "raw": None, "mapping": None,
+    for k, v in {"lang": os.environ.get("WAZNOUN_LANG", "ar") if os.environ.get("WAZNOUN_LANG", "ar") in i18n.STRINGS else "ar", "dark": False, "currency": "EGP", "page": "home", "chat": [], "llm_on": False, "raw": None, "mapping": None,
                  "frame_orig": None, "clean_frame": None, "clean_log": [], "file_names": []}.items():
         st.session_state.setdefault(k, v)
 
 
 def lang() -> str:
-    return S("lang", os.environ.get("RASDIX_LANG", "ar"))
+    return S("lang", os.environ.get("WAZNOUN_LANG", "ar"))
 
 
 def t(key: str, **kw) -> str:
@@ -373,7 +373,7 @@ def auth_gate():
     if pick != lang():
         st.session_state["lang"] = pick
         st.rerun()
-    st.markdown("#### \U0001f50d Rasdix | \u0631\u0635\u062f\u0643\u0633")
+    st.markdown("#### \U0001f50d Waznoun | \u0631\u0635\u062f\u0643\u0633")
     page_title(t("auth_title"), PAGE_ICONS.get("auth_title", "chart"))
     st.caption(t("auth_sub"))
     if not accounts.has_users():
@@ -671,7 +671,7 @@ def product_panel(df, names, clicked=None):
         view = view[view.columns[::-1]]
     st.dataframe(view.head(200), hide_index=True, width="stretch")
     st.download_button(t("drill_dl"), data=rows.to_csv(index=False).encode("utf-8-sig"),
-                       file_name=f"rasdix_product_{name}.csv".replace(" ", "_"), mime="text/csv",
+                       file_name=f"waznoun_product_{name}.csv".replace(" ", "_"), mime="text/csv",
                        key=f"dl_prod_{name}")
 
 
@@ -836,7 +836,7 @@ def page_home():
     if not webmode.is_web():
         for _r in imports.unseen():
             st.info(t("wk_new", source=_r.get("label") or _r.get("path"), rows=f"{_r.get('last_import_rows') or 0:,}"))
-    st.markdown(f'<div class="bl-hero"><h1>Rasdix | رصدكس</h1><p style="font-size:1.25rem;font-weight:700;margin-bottom:6px">{t("tagline")}</p>'
+    st.markdown(f'<div class="bl-hero"><h1>Waznoun | وَزْنون</h1><p style="font-size:1.25rem;font-weight:700;margin-bottom:6px">{t("tagline")}</p>'
                 f'<p>{tw("hero_sub")}</p></div>', unsafe_allow_html=True)
     st.caption(t("home_seo"))     # the words people actually search for, in plain text on the page
     if frame() is not None:
@@ -1177,9 +1177,9 @@ def page_cleaning():
         st.caption(t("after"))
         st.dataframe(cur.drop(columns=["month"], errors="ignore").head(100), width="stretch", hide_index=True, height=260)
     e1, e2 = st.columns(2)
-    e1.download_button(t("dl_clean_xlsx"), reports.build_data_excel(cur, change_rows, lang()), "rasdix_cleaned.xlsx",
+    e1.download_button(t("dl_clean_xlsx"), reports.build_data_excel(cur, change_rows, lang()), "waznoun_cleaned.xlsx",
                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
-    e2.download_button(t("dl_clean_csv"), reports.build_csv(cur), "rasdix_cleaned.csv", "text/csv", width="stretch")
+    e2.download_button(t("dl_clean_csv"), reports.build_csv(cur), "waznoun_cleaned.csv", "text/csv", width="stretch")
 
 
 def _orders_series(df: pd.DataFrame, freq: str) -> pd.DataFrame:
@@ -2413,12 +2413,12 @@ def page_dashboards():
 
 
 def backup_panel():
-    """Keep a copy of everything Rasdix saved, and put it back on a new machine."""
+    """Keep a copy of everything Waznoun saved, and put it back on a new machine."""
     with st.expander(t("bk_title")):
         info = backup.summary()
         st.caption(t("bk_what", n=f"{info['files']:,}", size=f"{info['bytes'] / 1024 / 1024:.1f}"))
         st.download_button(t("bk_export"), data=backup.export_bytes(),
-                           file_name=f"rasdix-backup-{time.strftime('%Y%m%d-%H%M')}.zip",
+                           file_name=f"waznoun-backup-{time.strftime('%Y%m%d-%H%M')}.zip",
                            mime="application/zip", width="stretch")
         up = st.file_uploader(t("bk_import"), type=["zip"], key="bk_upload")
         if up is not None:
@@ -2506,7 +2506,7 @@ def page_settings():
                                    t("audit_detail"): r.get("detail", "")} for r in rows])
             st.dataframe(table, width="stretch", hide_index=True)
             e1, e2 = st.columns([1, 1])
-            e1.download_button(t("audit_download"), audit.as_csv(), "rasdix_audit.csv", "text/csv", width="stretch")
+            e1.download_button(t("audit_download"), audit.as_csv(), "waznoun_audit.csv", "text/csv", width="stretch")
             if e2.button(t("audit_clear"), width="stretch"):
                 audit.clear()
                 st.rerun()
@@ -2581,7 +2581,7 @@ def main():
         auth_gate()
         return
     with st.sidebar:
-        st.markdown(f"## Rasdix | رصدكس")
+        st.markdown(f"## Waznoun | وَزْنون")
         if frame() is not None:
             st.caption(_iso(f"{', '.join(S('file_names', []))} · {len(frame_all()):,} {t('rows')}"))
         codes = list(i18n.LANG_NAMES)

@@ -1,8 +1,8 @@
 """The preview page runs outside app.py, with a stand-in for Streamlit."""
 import pandas as pd
 
-from rasdix import cleaning, i18n, schema, shop
-from rasdix.ui import preview as ui_preview
+from waznoun import cleaning, i18n, schema, shop
+from waznoun.ui import preview as ui_preview
 
 
 class FakeSt:

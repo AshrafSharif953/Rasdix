@@ -1,7 +1,7 @@
 """The reconciliation always adds up: every removed row sits under a reason."""
 import pandas as pd
 
-from rasdix import cleaning, reconcile
+from waznoun import cleaning, reconcile
 
 
 def _frame():

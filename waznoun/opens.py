@@ -6,7 +6,7 @@ user agent. No file name, no file content, no customer, no IP stored by us, no d
 no session id. The app works exactly the same when the request fails, when there is no network, or
 when the counter is turned off, and nothing here ever blocks the page.
 
-Turning it off: set RASDIX_OPEN_COUNTER=off (or point RASDIX_OPEN_COUNTER_URL somewhere else, or to
+Turning it off: set WAZNOUN_OPEN_COUNTER=off (or point WAZNOUN_OPEN_COUNTER_URL somewhere else, or to
 an empty string) and the module does nothing at all.
 """
 from __future__ import annotations
@@ -16,8 +16,10 @@ import threading
 import urllib.request
 
 # A free counter service, no account and no key. It answers {"value": n}. Swap it with
-# RASDIX_OPEN_COUNTER_URL; an empty value turns counting off.
+# WAZNOUN_OPEN_COUNTER_URL; an empty value turns counting off.
 DEFAULT_URL = "https://abacus.jasoncameron.dev/hit/rasdix/opens"
+# The counter's own key stays "rasdix" on purpose: the service counts per key, so renaming it would
+# throw away every count already made and start again from zero. The key is not shown to anyone.
 NAMESPACE = "rasdix"
 
 _lock = threading.Lock()
@@ -26,21 +28,21 @@ _counted = False
 
 def enabled() -> bool:
     """Whether this build should count at all."""
-    if os.environ.get("RASDIX_OPEN_COUNTER", "").strip().lower() in ("off", "0", "false", "no"):
+    if os.environ.get("WAZNOUN_OPEN_COUNTER", "").strip().lower() in ("off", "0", "false", "no"):
         return False
     return bool(_url())
 
 
 def _url() -> str:
-    if "RASDIX_OPEN_COUNTER_URL" in os.environ:
-        return os.environ["RASDIX_OPEN_COUNTER_URL"].strip()
+    if "WAZNOUN_OPEN_COUNTER_URL" in os.environ:
+        return os.environ["WAZNOUN_OPEN_COUNTER_URL"].strip()
     return DEFAULT_URL
 
 
 def _send(url: str, version: str, timeout: float = 4.0) -> bool:
     """Send the one request. Returns False instead of raising: no network, no counter, no crash."""
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": f"Rasdix/{version}"}, method="GET")
+        req = urllib.request.Request(url, headers={"User-Agent": f"Waznoun/{version}"}, method="GET")
         with urllib.request.urlopen(req, timeout=timeout) as resp:   # noqa: S310 - a fixed https URL
             resp.read(64)
         return True
@@ -74,7 +76,7 @@ def record_open(version: str = "", timeout: float = 4.0, block: bool = False) ->
         _work()
         return True
     try:
-        threading.Thread(target=_work, name="rasdix-open-counter", daemon=True).start()
+        threading.Thread(target=_work, name="waznoun-open-counter", daemon=True).start()
         return True
     except Exception:
         return False

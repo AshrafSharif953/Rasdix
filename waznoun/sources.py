@@ -26,7 +26,7 @@ _WRITE_WORDS = ("insert", "update", "delete", "drop", "alter", "attach", "detach
 
 
 def _file() -> Path:
-    env = os.environ.get("RASDIX_SOURCES")
+    env = os.environ.get("WAZNOUN_SOURCES")
     if env:
         return Path(env)
     return paths.migrate("sources.json", paths.data_dir() / "sources.json")

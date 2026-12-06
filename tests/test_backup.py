@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from rasdix import accounts, audit, backup, store
+from waznoun import accounts, audit, backup, store
 
 
 def _frame():
@@ -18,11 +18,11 @@ def _frame():
 @pytest.fixture
 def env(monkeypatch, tmp_path):
     data = tmp_path / "data"
-    monkeypatch.setenv("RASDIX_DATA", str(data))
-    monkeypatch.setenv("RASDIX_PROJECTS", str(data / "projects"))
-    monkeypatch.setenv("RASDIX_AUDIT", str(data / "audit.jsonl"))
-    monkeypatch.setenv("RASDIX_USERS", str(data / "users.json"))
-    monkeypatch.setenv("RASDIX_SOURCES", str(data / "sources.json"))
+    monkeypatch.setenv("WAZNOUN_DATA", str(data))
+    monkeypatch.setenv("WAZNOUN_PROJECTS", str(data / "projects"))
+    monkeypatch.setenv("WAZNOUN_AUDIT", str(data / "audit.jsonl"))
+    monkeypatch.setenv("WAZNOUN_USERS", str(data / "users.json"))
+    monkeypatch.setenv("WAZNOUN_SOURCES", str(data / "sources.json"))
     return data
 
 
@@ -74,7 +74,7 @@ def test_a_stranger_file_is_refused_and_nothing_is_written(env):
     assert backup.restore_bytes(b"hello")["error"] == "not_a_backup"
     bad = io.BytesIO()
     with zipfile.ZipFile(bad, "w") as z:
-        z.writestr("readme.txt", "nothing to do with rasdix")
+        z.writestr("readme.txt", "nothing to do with waznoun")
     assert backup.restore_bytes(bad.getvalue())["error"] == "not_a_backup"
 
 

@@ -32,15 +32,15 @@
 
 | # | الميزة | الحالة | الدليل في الكود | الناقص |
 |---|---|---|---|---|
-| 1 | Multi-Format Import | كامل | rasdix/loader.py: ALLOWED (csv, xlsx, xlsm, tsv, txt, json, xml, parquet) + load_bytes | — |
-| 2 | Direct Database Connection | كامل | rasdix/dbconnect.py: url_from, list_tables, preview (SQLAlchemy: SQL Server, MySQL/MariaDB, PostgreSQL, SQLite) | — |
+| 1 | Multi-Format Import | كامل | waznoun/loader.py: ALLOWED (csv, xlsx, xlsm, tsv, txt, json, xml, parquet) + load_bytes | — |
+| 2 | Direct Database Connection | كامل | waznoun/dbconnect.py: url_from, list_tables, preview (SQLAlchemy: SQL Server, MySQL/MariaDB, PostgreSQL, SQLite) | — |
 | 3 | Multi-File Import | كامل | app.py:890 accept_multiple_files=True ثم دمج الملفات في إطار واحد | — |
-| 4 | Smart Column Mapping | كامل | rasdix/schema.py: detect_mapping, detect_kind; dbconnect.suggest_mapping | — |
-| 5 | Automatic Data Type Detection | كامل | rasdix/schema.py: parse_dates, to_number, detect_currency, parse_hours | — |
+| 4 | Smart Column Mapping | كامل | waznoun/schema.py: detect_mapping, detect_kind; dbconnect.suggest_mapping | — |
+| 5 | Automatic Data Type Detection | كامل | waznoun/schema.py: parse_dates, to_number, detect_currency, parse_hours | — |
 | 6 | Saved Import Profiles | ناقص | — | مفيش حفظ لإعدادات الاستيراد؛ المشروع بيحفظ نتيجة التنظيف بس |
 | 7 | Incremental Data Import | ناقص | — | كل استيراد بيعيد قراءة الملف كله |
-| 8 | Large File Processing | جزئي | rasdix/loader.py: MAX_BYTES + قراءة كاملة في الذاكرة | في حد أقصى للحجم ومفيش قراءة على دفعات |
-| 9 | Import Preview | كامل | rasdix/ui/preview.py + page_preview | — |
+| 8 | Large File Processing | جزئي | waznoun/loader.py: MAX_BYTES + قراءة كاملة في الذاكرة | في حد أقصى للحجم ومفيش قراءة على دفعات |
+| 9 | Import Preview | كامل | waznoun/ui/preview.py + page_preview | — |
 | 10 | Import Error Report | كامل | loader.check_file/LoadError + schema.validate + cleaning.detect_issues | — |
 | 11 | Encoding Detection | كامل | loader.detect_encoding (Windows-1256 وUTF-8) | — |
 | 12 | Arabic & English Data Support | كامل | schema + i18n + loader: أرقام عربية، فواصل عشرية، تواريخ يوم-أول | — |
@@ -52,18 +52,18 @@
 | 13 | Automatic Duplicate Detection | كامل | cleaning.detect_issues (duplicate_rows) | — |
 | 14 | Missing Values Detection | كامل | cleaning.detect_issues (missing) | — |
 | 15 | Smart Missing Data Suggestions | جزئي | cleaning: Issue + apply_cleaning (fill_cost_with_median) | فيه اقتراح وتطبيق بموافقة، بس مش لكل نوع عمود |
-| 16 | Customer Name Standardization | كامل | rasdix/names.py: norm, groups, suspects, unify, apply_aliases, suggest | — |
+| 16 | Customer Name Standardization | كامل | waznoun/names.py: norm, groups, suspects, unify, apply_aliases, suggest | — |
 | 17 | Product Name Standardization | كامل | app.py:1057-1081 names.suggest/unify/apply_aliases على عمود المنتج | — |
 | 18 | Date Format Normalization | كامل | schema.parse_dates + date_order | — |
-| 19 | Currency Normalization | كامل | rasdix/fx.py: parse_rates, missing_rates, convert (أسعار يدخلها المستخدم وبتتسجل) | — |
+| 19 | Currency Normalization | كامل | waznoun/fx.py: parse_rates, missing_rates, convert (أسعار يدخلها المستخدم وبتتسجل) | — |
 | 20 | Number Format Correction | كامل | schema.to_number (فواصل آلاف وعشرية وأرقام عربية) | — |
-| 21 | Outlier Detection | كامل | rasdix/outliers.py: bounds, find_outliers, apply_outliers | — |
+| 21 | Outlier Detection | كامل | waznoun/outliers.py: bounds, find_outliers, apply_outliers | — |
 | 22 | Invalid Records Detection | كامل | schema.validate + cleaning.detect_issues | — |
 | 23 | Negative Value Validation | كامل | cleaning.detect_issues (negative_values) + fix_negative (abs/drop) | — |
 | 24 | Data Quality Score | كامل | cleaning.health_score + trust.score | — |
 | 25 | Data Quality Dashboard | جزئي | shop.quality_report + page_preview (progress bars) | مفيش لوحة مخصصة بكل المشاكل وعدد السجلات المتأثرة لكل واحدة |
 | 26 | Data Change Log | جزئي | audit.record + cleaning log (fix_negative:col:n) + reconcile.changed_not_removed | السجل بيسجل الخطوات، مش كل خلية اتغيرت |
-| 27 | Before & After Comparison | كامل | rasdix/reconcile.py: build, totals, removal_reasons | — |
+| 27 | Before & After Comparison | كامل | waznoun/reconcile.py: build, totals, removal_reasons | — |
 | 28 | Undo Data Cleaning | كامل | undo_fix (الرجوع للبيانات الأصلية) + audit act_undo_clean | رجوع كامل للأصل، مش خطوة بخطوة |
 | 29 | Custom Cleaning Rules | ناقص | — | مفيش قواعد يكتبها المستخدم |
 | 30 | Data Validation Rules | ناقص | — | فيه تحقق تلقائي، مفيش قواعد إلزامية يحددها المستخدم قبل التحليل |
@@ -85,11 +85,11 @@
 | 41 | Cost Analysis | جزئي | profit = revenue - cost من عمود التكلفة | مفيش تفصيل تكاليف ولا مصادرها |
 | 42 | Revenue Growth Rate | كامل | metrics.growth + kpi_deltas | — |
 | 43 | Profit Growth Rate | كامل | metrics.kpi_deltas | — |
-| 44 | Financial Period Comparison | كامل | rasdix/compare.py: compare_periods, headline | — |
+| 44 | Financial Period Comparison | كامل | waznoun/compare.py: compare_periods, headline | — |
 | 45 | Break-Even Analysis | ناقص | — | cash_outlook بيعرض تدفق مش نقطة تعادل |
 | 46 | Revenue Contribution Analysis | كامل | metrics.by_dimension + products.product_table (share) | — |
 | 47 | Profit Contribution Analysis | كامل | products.product_table (profit share) | — |
-| 48 | Financial Performance Scorecard | جزئي | rasdix/health.py: health_score (كل نقطة مشروحة) | درجة صحة عامة، مش بطاقة مؤشرات مالية كاملة |
+| 48 | Financial Performance Scorecard | جزئي | waznoun/health.py: health_score (كل نقطة مشروحة) | درجة صحة عامة، مش بطاقة مؤشرات مالية كاملة |
 
 ## 4. تحليل المنتجات والمبيعات
 
@@ -102,7 +102,7 @@
 | 53 | Product Performance Comparison | كامل | products.compare | — |
 | 54 | ABC Analysis | كامل | products.abc_classes | — |
 | 55 | Product Sales Trends | كامل | products.declining + charts.trend | — |
-| 56 | Product Seasonality Analysis | جزئي | rasdix/seasons.py (رمضان والعيدين) + weekday_pattern | موسمية لكل منتج لوحده مش موجودة |
+| 56 | Product Seasonality Analysis | جزئي | waznoun/seasons.py (رمضان والعيدين) + weekday_pattern | موسمية لكل منتج لوحده مش موجودة |
 | 57 | Product Affinity Analysis | ناقص | — | — |
 | 58 | Product Cannibalization Detection | ناقص | — | — |
 | 59 | Sales Channel Analysis | ناقص | — | مفيش عمود قناة بيع في الـschema |
@@ -152,7 +152,7 @@
 
 | # | الميزة | الحالة | الدليل في الكود | الناقص |
 |---|---|---|---|---|
-| 91 | Sales Forecasting | كامل | rasdix/forecast.py: forecast_revenue | — |
+| 91 | Sales Forecasting | كامل | waznoun/forecast.py: forecast_revenue | — |
 | 92 | Revenue Forecasting | كامل | نفس forecast_revenue | — |
 | 93 | Profit Forecasting | ناقص | — | التوقع على الإيراد بس |
 | 94 | Demand Forecasting | ناقص | — | مفيش توقع وحدات |
@@ -169,8 +169,8 @@
 
 | # | الميزة | الحالة | الدليل في الكود | الناقص |
 |---|---|---|---|---|
-| 103 | Ask Your Data | كامل | rasdix/assistant.py: ask | — |
-| 104 | Automatic Insight Generation | كامل | rasdix/insights.py: recommendations | — |
+| 103 | Ask Your Data | كامل | waznoun/assistant.py: ask | — |
+| 104 | Automatic Insight Generation | كامل | waznoun/insights.py: recommendations | — |
 | 105 | Profit Decline Explanation | كامل | bridge (حجم/سعر/مزيج) + decisions.rank | — |
 | 106 | Sales Trend Explanation | كامل | insights + anomaly (أسباب بلغة بسيطة) | — |
 | 107 | Natural Language Reporting | كامل | status.status_lines + brief.note_paragraph | — |
@@ -234,7 +234,7 @@
 | 150 | Project Restore | كامل | backup.restore_bytes | — |
 | 151 | Project Export & Import | كامل | نفس ملف النسخة الاحتياطية | — |
 | 152 | Analysis History | جزئي | audit.events (سجل عمليات) | مفيش سجل تحليلات بنتائجها |
-| 153 | Data Source Management | كامل | rasdix/sources.py: list/add/remove/refresh | — |
+| 153 | Data Source Management | كامل | waznoun/sources.py: list/add/remove/refresh | — |
 | 154 | Project-Level Settings | جزئي | إعدادات المشروع محفوظة جوه المشروع | مفيش شاشة إعدادات لكل مشروع |
 
 ## 12. الأمان والخصوصية

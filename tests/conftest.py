@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 # never write into the real user data folder while testing
-os.environ.setdefault("RASDIX_DATA", tempfile.mkdtemp(prefix="rasdix-tests-"))
+os.environ.setdefault("WAZNOUN_DATA", tempfile.mkdtemp(prefix="waznoun-tests-"))
 
-from rasdix import schema  # noqa: E402
+from waznoun import schema  # noqa: E402
 
 
 @pytest.fixture(scope="session")

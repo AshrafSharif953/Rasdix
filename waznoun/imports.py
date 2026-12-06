@@ -1,7 +1,7 @@
 """Weekly import: re-read a saved source once a week, keep a copy, and write down what happened.
 
 Two things can start it, and both call the same `run_due`:
-  * the Windows Task Scheduler entry that Settings can create (`Rasdix.exe --import-due`), and
+  * the Windows Task Scheduler entry that Settings can create (`Waznoun.exe --import-due`), and
   * the app itself, when it opens and an import is overdue (the PC was off on the day).
 It never touches the project the user is working on. Each import saves a dated copy of the rows and adds one
 line to the import log. The user loads the copy with one click, so a new file can never silently replace
@@ -24,7 +24,7 @@ from . import paths, sources
 WEEK_DAYS = 7
 KEEP_COPIES = 4          # dated copies kept per source; older ones are deleted
 MAX_LOG = 500            # log lines kept
-TASK_NAME = "Rasdix weekly import"
+TASK_NAME = "Waznoun weekly import"
 STAMP = "%Y-%m-%d %H:%M"
 
 

@@ -11,7 +11,7 @@ import sqlite3
 import pandas as pd
 import pytest
 
-from rasdix import dbconnect, sources
+from waznoun import dbconnect, sources
 
 
 @pytest.fixture()
@@ -127,7 +127,7 @@ def test_suggest_mapping_finds_the_roles():
 
 
 def test_add_db_never_stores_the_password(shop_db, tmp_path, monkeypatch):
-    monkeypatch.setenv("RASDIX_SOURCES", str(tmp_path / "sources.json"))
+    monkeypatch.setenv("WAZNOUN_SOURCES", str(tmp_path / "sources.json"))
     rec = sources.add_db({"dialect": "sqlite", "path": shop_db}, table="sales",
                          mapping={"date": "order_date", "revenue": "revenue"})
     assert rec["kind"] == "db" and rec["table"] == "sales"
@@ -139,20 +139,20 @@ def test_add_db_never_stores_the_password(shop_db, tmp_path, monkeypatch):
 
 
 def test_add_db_refuses_a_write_query(shop_db, tmp_path, monkeypatch):
-    monkeypatch.setenv("RASDIX_SOURCES", str(tmp_path / "sources.json"))
+    monkeypatch.setenv("WAZNOUN_SOURCES", str(tmp_path / "sources.json"))
     with pytest.raises(ValueError):
         sources.add_db({"dialect": "sqlite", "path": shop_db}, table="sales", query="delete from sales")
 
 
 def test_read_db_reads_the_saved_table(shop_db, tmp_path, monkeypatch):
-    monkeypatch.setenv("RASDIX_SOURCES", str(tmp_path / "sources.json"))
+    monkeypatch.setenv("WAZNOUN_SOURCES", str(tmp_path / "sources.json"))
     rec = sources.add_db({"dialect": "sqlite", "path": shop_db}, table="sales")
     df, err = sources.read_source(rec)
     assert err is None and len(df) == 2
 
 
 def test_read_db_asks_for_a_missing_password(shop_db, tmp_path, monkeypatch):
-    monkeypatch.setenv("RASDIX_SOURCES", str(tmp_path / "sources.json"))
+    monkeypatch.setenv("WAZNOUN_SOURCES", str(tmp_path / "sources.json"))
     rec = sources.add_db({"dialect": "postgresql", "host": "db.example.com", "port": 5432,
                           "database": "sales", "user": "readonly"}, table="sales", needs_password=True)
     monkeypatch.setattr(dbconnect, "get_password", lambda name: None)
@@ -163,7 +163,7 @@ def test_read_db_asks_for_a_missing_password(shop_db, tmp_path, monkeypatch):
 def test_secret_name_is_stable_and_has_no_password():
     parts = {"dialect": "mysql", "host": "h", "port": 3306, "database": "d", "user": "u"}
     assert dbconnect.secret_name(parts) == dbconnect.secret_name(dict(parts))
-    assert dbconnect.secret_name(parts).startswith("rasdix-db-")
+    assert dbconnect.secret_name(parts).startswith("waznoun-db-")
 
 
 def test_connection_errors_map_to_keys():

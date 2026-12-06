@@ -1,7 +1,7 @@
 """The five-line status block: the numbers, and what it says when a number is not there."""
 import pandas as pd
 
-from rasdix import i18n, schema, status
+from waznoun import i18n, schema, status
 
 
 def _frame(extra_rows=()):

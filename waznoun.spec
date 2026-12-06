@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller recipe for the Windows build (Rasdix.exe).
+"""PyInstaller recipe for the Windows build (Waznoun.exe).
 
 Built on GitHub Actions on windows-latest; see .github/workflows/build-windows.yml.
 One folder, not one file: Streamlit ships a lot of small data files and a single
@@ -48,7 +48,7 @@ hiddenimports += [
 import sys as _s0
 _s0.path.insert(0, os.path.abspath("scripts"))
 import check_bundle as _cb0
-# collect_submodules("rasdix") returned nothing in the isolated child (project not on its path),
+# collect_submodules("waznoun") returned nothing in the isolated child (project not on its path),
 # so list the modules straight from the source tree
 hiddenimports += _cb0.required_modules(os.path.abspath("."))
 # keyring finds its backends through the package metadata, so without it the frozen app falls back to
@@ -61,7 +61,7 @@ for meta in ("streamlit", "plotly", "pandas", "numpy", "altair", "pyarrow", "key
         pass
 
 # Windows needs the version resource in the exe itself, or Properties shows nothing and an update
-# looks identical to the build before it. Generated from rasdix/__init__.py, the same number as the tag.
+# looks identical to the build before it. Generated from waznoun/__init__.py, the same number as the tag.
 import sys as _s1
 _s1.path.insert(0, os.path.abspath("scripts"))
 import make_version_info as _mvi
@@ -69,7 +69,7 @@ VERSION_FILE = _mvi.write(os.path.join(os.path.abspath("build"), "version_info.t
 print("exe version:", _mvi.read_version())
 
 a = Analysis(
-    ["run_rasdix.py"],
+    ["run_waznoun.py"],
     pathex=[os.path.abspath(".")],
     binaries=binaries,
     datas=datas,
@@ -85,25 +85,25 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="Rasdix",
+    name="Waznoun",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=False,
     console=False,
-    icon="assets/rasdix.ico" if os.path.exists("assets/rasdix.ico") else None,
+    icon="assets/waznoun.ico" if os.path.exists("assets/waznoun.ico") else None,
     version=VERSION_FILE,
 )
-coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="Rasdix")
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="Waznoun")
 
-# build-time guard, run on the finished exe: fail the build if any rasdix module is not inside it
+# build-time guard, run on the finished exe: fail the build if any waznoun module is not inside it
 import sys as _sys
 _sys.path.insert(0, os.path.abspath("scripts"))
 import check_bundle as _cb
-_exe = os.path.join(DISTPATH, "Rasdix", "Rasdix.exe")
+_exe = os.path.join(DISTPATH, "Waznoun", "Waznoun.exe")
 _need = _cb.required_modules(os.path.abspath("."))
 _have = _cb.bundled_modules(_exe)
 _missing = [m for m in _need if m not in _have]
-print(f"rasdix modules in bundle: {len(_need) - len(_missing)} of {len(_need)}")
+print(f"waznoun modules in bundle: {len(_need) - len(_missing)} of {len(_need)}")
 if _missing:
-    raise SystemExit("rasdix modules missing from bundle: " + ", ".join(_missing))
+    raise SystemExit("waznoun modules missing from bundle: " + ", ".join(_missing))

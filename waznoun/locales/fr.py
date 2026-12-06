@@ -88,7 +88,7 @@ FR = {
 "gen_brief": "Synthèse de direction d'une page (PDF)", "dl_brief": "Télécharger la synthèse", "brief_title": "Synthèse de direction", "brief_sub": "Une page pour les décideurs",
 "brief_review": "Produits à revoir", "brief_outlook": "Perspectives",
 "settings_title": "Paramètres", "privacy_title": "Confidentialité et limites", "clear_data": "Effacer toutes les données de cette session", "cleared": "Données de la session effacées.",
-"about": "Rasdix | رصدكس est gratuit pour un usage interne dans toute entreprise. Il n'est pas open source : la redistribution, la revente et le changement de nom ne sont pas autorisés.",
+"about": "Waznoun | وَزْنون est gratuit et open source sous licence MIT : utilisez-le, copiez-le, modifiez-le et partagez-le, y compris commercialement. Pas de version payante, pas de clé de licence.",
 "health_title": "Santé de l'activité", "health_sub": "Un score simple de 0 à 100 basé sur la marge, la croissance, les annulations, les produits déficitaires et les clients récurrents.",
 "h_margin": "Marge", "h_growth": "Croissance mensuelle", "h_cancel": "Commandes annulées", "h_losing": "Produits déficitaires", "h_repeat": "Clients récurrents",
 "h_good": "En bonne santé", "h_warn": "À surveiller", "h_risk": "À risque", "h_info": "Info", "h_na": "Données insuffisantes",
@@ -207,7 +207,7 @@ FR.update({
     "issue_fixable": "Peut être corrigé",
     "issue_review": "À vérifier par vous",
     "kind_line": "Ce fichier ressemble à : {kind}.",
-    "kind_note": "Rasdix donne aujourd'hui sa meilleure analyse sur les données de ventes. Les autres types profitent du nettoyage et du contrôle qualité ; des tableaux dédiés sont prévus.",
+    "kind_note": "Waznoun donne aujourd'hui sa meilleure analyse sur les données de ventes. Les autres types profitent du nettoyage et du contrôle qualité ; des tableaux dédiés sont prévus.",
     "lapsed_msg": "Bonjour ! Vous nous manquez. Voici une petite offre pour votre prochaine commande. Merci d'être notre client.",
     "lapsed_msg_title": "Message prêt (à copier et envoyer sur WhatsApp)",
     "lapsed_sub": "Bons clients sans commande depuis {days}+ jours. Contactez-les en premier.",
@@ -229,7 +229,7 @@ FR.update({
     "period_b": "Période B",
     "prev_period": "Période précédente",
     "preview_fix": "Aperçu des changements",
-    "privacy_text": "Rasdix | رصدكس fonctionne sur votre ordinateur. Les fichiers sont lus comme données seulement : aucune macro ni formule n'est exécutée. Les données importées restent en mémoire pour cette session et ne sont enregistrées que si vous téléchargez quelque chose. Rien n'est envoyé nulle part, sauf si vous activez le modèle d'IA optionnel ci-dessus et que vous l'acceptez. Les noms des clients peuvent être masqués dans les rapports. Limites : fichiers jusqu'à {mb} Mo, {rows} lignes. Les prévisions et recommandations sont des estimations statistiques, pas des garanties.",
+    "privacy_text": "Waznoun | وَزْنون fonctionne sur votre ordinateur. Les fichiers sont lus comme données seulement : aucune macro ni formule n'est exécutée. Les données importées restent en mémoire pour cette session et ne sont enregistrées que si vous téléchargez quelque chose. Rien n'est envoyé nulle part, sauf si vous activez le modèle d'IA optionnel ci-dessus et que vous l'acceptez. Les noms des clients peuvent être masqués dans les rapports. Limites : fichiers jusqu'à {mb} Mo, {rows} lignes. Les prévisions et recommandations sont des estimations statistiques, pas des garanties.",
     "rep_anomalies": "Événements inhabituels",
     "rep_customers": "Analyse clients",
     "rep_exec": "Synthèse pour la direction",
@@ -237,7 +237,7 @@ FR.update({
     "rep_exec_profit": " Le profit était de {profit} (marge {margin:.1f} %).",
     "rep_exec_text": "Entre {start} et {end}, le chiffre d'affaires a été de {rev} sur {orders} commandes (panier moyen {aov}).{profit} Le meilleur produit en chiffre d'affaires était {top}.{cancel}",
     "rep_forecast": "Prévision",
-    "rep_generated": "Généré par Rasdix | رصدكس",
+    "rep_generated": "Généré par Waznoun | وَزْنون",
     "rep_kpis": "Indicateurs clés",
     "rep_note": "Tous les chiffres sont calculés à partir du fichier importé. Les graphiques et recommandations sont générés automatiquement et doivent être relus avant toute décision.",
     "rep_period": "Période",
@@ -265,7 +265,7 @@ FR.update({"y_axis": "Colonne de valeur"})
 
 
 FR.update({
-    "app_name": "Rasdix | رصدكس",
+    "app_name": "Waznoun | وَزْنون",
     "kind_sales": "données de ventes",
     "kind_invoices": "factures et paiements",
     "kind_inventory": "stock",
@@ -275,7 +275,7 @@ FR.update({
     "cash_zero": "Les coûts fixes sont à 0, donc cela paraît meilleur que la réalité. Saisissez le loyer et les salaires.",
     "c_usual_gap_days": "Délai habituel (jours)",
     "c_days_since": "Jours depuis la dernière commande",
-    "brief_note": "Généré par Rasdix. Les estimations sont statistiques, pas des garanties.",
+    "brief_note": "Généré par Waznoun. Les estimations sont statistiques, pas des garanties.",
     "trust_dupes": "Lignes répétées",
     "trust_missing": "Dates ou chiffre d'affaires manquants",
     "trust_coverage": "Jours couverts",
@@ -586,7 +586,7 @@ FR.update({
 FR.update({
     "nav_sources": "Sources",
     "src_title": "Sources de données",
-    "src_intro": "Branchez Rasdix sur un fichier, un dossier ou une base locale de cette machine, ou en option sur une source en ligne en lecture seule qui vous appartient (Google Sheets, SQL, Shopify). Rien n'est envoyé ailleurs.",
+    "src_intro": "Branchez Waznoun sur un fichier, un dossier ou une base locale de cette machine, ou en option sur une source en ligne en lecture seule qui vous appartient (Google Sheets, SQL, Shopify). Rien n'est envoyé ailleurs.",
     "src_saved": "Sources connectées",
     "src_none": "Rien de connecté pour l'instant. Ajoutez-en une ci-dessous.",
     "src_add": "Ajouter une source",
@@ -683,7 +683,7 @@ FR.update({
 })
 
 FR.update({
-    'guide_title': 'Comment utiliser Rasdix (guide court)',
+    'guide_title': 'Comment utiliser Waznoun (guide court)',
 })
 
 FR.update({
@@ -691,18 +691,18 @@ FR.update({
     'src_kind_sql': 'Base SQL (en ligne, lecture seule)',
     'src_kind_shopify': 'Boutique Shopify (en ligne)',
     'src_need_sheets': 'Une feuille publiée sur le web ou partagée à toute personne disposant du lien. Collez son lien.',
-    'src_need_sql': "L'adresse de la base dans une variable d'environnement RASDIX_DB_xxx (jamais enregistrée), plus une requête SELECT. Pilote requis. Testé sur SQLite seulement.",
-    'src_need_shopify': "Adresse de la boutique (nom.myshopify.com) et NOM d'une variable d'environnement contenant un jeton Admin API (RASDIX_SHOPIFY_xxx) en lecture des commandes. Testé sur des données d'exemple.",
+    'src_need_sql': "L'adresse de la base dans une variable d'environnement WAZNOUN_DB_xxx (jamais enregistrée), plus une requête SELECT. Pilote requis. Testé sur SQLite seulement.",
+    'src_need_shopify': "Adresse de la boutique (nom.myshopify.com) et NOM d'une variable d'environnement contenant un jeton Admin API (WAZNOUN_SHOPIFY_xxx) en lecture des commandes. Testé sur des données d'exemple.",
     'src_path_file': 'Chemin sur cette machine',
     'src_path_folder': 'Dossier sur cette machine',
     'src_path_sqlite': 'Chemin du fichier .db',
     'src_path_sheets': 'Lien Google Sheets',
-    'src_path_sql': 'Nom de la variable (RASDIX_DB_...)',
+    'src_path_sql': 'Nom de la variable (WAZNOUN_DB_...)',
     'src_path_shopify': 'Adresse de la boutique (nom.myshopify.com)',
-    'src_query_shopify': 'Nom de la variable du jeton (RASDIX_SHOPIFY_...)',
+    'src_query_shopify': 'Nom de la variable du jeton (WAZNOUN_SHOPIFY_...)',
     'src_err_bad_sheet_url': "Ce n'est pas un lien Google Sheets.",
     'src_err_sheet_private': 'Google demande une connexion. Publiez la feuille ou partagez-la par lien.',
-    'src_err_bad_var': 'Le nom doit commencer par RASDIX_DB_ ou RASDIX_SHOPIFY_.',
+    'src_err_bad_var': 'Le nom doit commencer par WAZNOUN_DB_ ou WAZNOUN_SHOPIFY_.',
     'src_err_var_unset': "Cette variable d'environnement n'est pas définie.",
     'src_err_driver_missing': "Le pilote de cette base n'est pas installé.",
     'src_err_bad_shop': 'Utilisez nom.myshopify.com.',
@@ -746,8 +746,8 @@ FR.update({
 FR.update({
     'nav_privacy': 'Confidentialité',
     'prv_title': 'Où vivent vos données',
-    'prv_lead': "Rasdix est conçu pour que les chiffres n'aient pas à quitter l'entreprise.",
-    'prv_off': "Tout tourne sur cet ordinateur. Pas de serveur Rasdix, pas de compte chez nous, rien n'est envoyé.",
+    'prv_lead': "Waznoun est conçu pour que les chiffres n'aient pas à quitter l'entreprise.",
+    'prv_off': "Tout tourne sur cet ordinateur. Pas de serveur Waznoun, pas de compte chez nous, rien n'est envoyé.",
     'prv_store': 'Le travail est enregistré dans un fichier de projet local, avec un journal local des chargements et des modifications. Les deux se suppriment depuis les réglages.',
     'prv_out': 'Rien ne quitte cet ordinateur sauf si vous ajoutez vous-même une source en ligne (Google Sheets, SQL, Shopify). Elles sont en lecture seule et seul le nom du réglage est stocké, jamais le mot de passe.',
     "prv_count": "Compteur d'ouvertures anonyme : au démarrage, l'application envoie une seule requête qui compte simplement qu'elle a été ouverte. Elle ne contient que la version de l'application : aucun nom de fichier, aucun contenu, aucun client, aucun nom, aucun identifiant d'appareil, et nous ne conservons aucune adresse IP. L'application fonctionne de la même façon sans internet, et le compteur peut être désactivé.",
@@ -856,7 +856,7 @@ FR.update({
 FR.update({
     'sched_title': 'Actualisation planifiée (hors ligne)',
     'sched_what': "Un petit script relit vos sources enregistrées, reconstruit le projet et écrit les rapports Excel et CSV du jour. Le Planificateur de tâches Windows peut l'exécuter chaque matin.",
-    'sched_steps': "1. Ouvrez le **Planificateur de tâches** et choisissez **Créer une tâche de base**.\n2. Nommez-la *Rasdix refresh*, choisissez **Quotidien** et l'heure.\n3. Choisissez **Démarrer un programme** et indiquez le chemin complet de `scripts\\\\refresh.bat`.\n4. Terminez, puis clic droit sur la tâche et **Exécuter** pour tester.\n5. Les rapports arrivent dans `data\\\\reports` et `refresh.log` y raconte chaque exécution.",
+    'sched_steps': "1. Ouvrez le **Planificateur de tâches** et choisissez **Créer une tâche de base**.\n2. Nommez-la *Waznoun refresh*, choisissez **Quotidien** et l'heure.\n3. Choisissez **Démarrer un programme** et indiquez le chemin complet de `scripts\\\\refresh.bat`.\n4. Terminez, puis clic droit sur la tâche et **Exécuter** pour tester.\n5. Les rapports arrivent dans `data\\\\reports` et `refresh.log` y raconte chaque exécution.",
     'sched_out': "L'ordinateur doit être allumé à cette heure-là. Rien n'est envoyé ailleurs : les rapports restent sur la machine.",
 })
 
@@ -923,8 +923,8 @@ FR.update({
     "bk_import": "Restaurer une sauvegarde (.zip)",
     "bk_done": "{n} fichier(s) restaurés depuis une sauvegarde faite le {when}.",
     "bk_skipped": "Laissés tels quels car la copie sur cet ordinateur est plus récente : {names}",
-    "bk_bad": "Ce fichier n'est pas une sauvegarde Rasdix.",
-    "bk_newer_app": "Cette sauvegarde vient d'une version plus récente de Rasdix. Mettez l'app à jour d'abord.",
+    "bk_bad": "Ce fichier n'est pas une sauvegarde Waznoun.",
+    "bk_newer_app": "Cette sauvegarde vient d'une version plus récente de Waznoun. Mettez l'app à jour d'abord.",
     "names_sug_intro": "Le fichier semble contenir le même produit sous deux noms. Rien ne change tant que vous ne cochez pas une paire.",
     "names_sug_pick": "Paires à fusionner",
     "names_sug_apply": "Fusionner les paires cochées",
@@ -934,7 +934,7 @@ FR.update({
     "names_step": "Fusion des noms",
     "rep_excluded": "{n} ligne(s) dans une autre devise ({detail}) ne sont pas dans ces chiffres. Convertissez-les dans la page Nettoyage pour les inclure.",
     "rep_excluded_label": "Lignes exclues",
-    "privacy_text": "Rasdix | رصدكس fonctionne sur votre ordinateur. Les fichiers sont lus comme données seulement : aucune macro ni formule n'est exécutée. Dans l'application de bureau, le fichier importé est conservé comme projet local sur cette machine, donc fermer la page ne fait pas perdre le travail, et vous pouvez le supprimer depuis les Paramètres. La version en ligne garde vos données en mémoire pour la session seulement. Rien n'est envoyé nulle part, sauf si vous activez le modèle d'IA optionnel ci-dessus et que vous l'acceptez. Les noms des clients peuvent être masqués dans les rapports. Limites : fichiers jusqu'à {mb} Mo, {rows} lignes. Les prévisions et recommandations sont des estimations statistiques, pas des garanties."
+    "privacy_text": "Waznoun | وَزْنون fonctionne sur votre ordinateur. Les fichiers sont lus comme données seulement : aucune macro ni formule n'est exécutée. Dans l'application de bureau, le fichier importé est conservé comme projet local sur cette machine, donc fermer la page ne fait pas perdre le travail, et vous pouvez le supprimer depuis les Paramètres. La version en ligne garde vos données en mémoire pour la session seulement. Rien n'est envoyé nulle part, sauf si vous activez le modèle d'IA optionnel ci-dessus et que vous l'acceptez. Les noms des clients peuvent être masqués dans les rapports. Limites : fichiers jusqu'à {mb} Mo, {rows} lignes. Les prévisions et recommandations sont des estimations statistiques, pas des garanties."
 })
 
 FR.update({
@@ -979,7 +979,7 @@ FR.update({
 
 FR.update({
     "wk_title": "Import hebdomadaire",
-    "wk_intro": "Activez une source : Rasdix la relit une fois par semaine, garde une copie datée et écrit une ligne dans le journal. Il ne remplace jamais les données sur lesquelles vous travaillez : vous chargez vous-même la nouvelle copie.",
+    "wk_intro": "Activez une source : Waznoun la relit une fois par semaine, garde une copie datée et écrit une ligne dans le journal. Il ne remplace jamais les données sur lesquelles vous travaillez : vous chargez vous-même la nouvelle copie.",
     "wk_on": "Importer chaque semaine",
     "wk_last": "Dernier import : {when} · {rows} lignes{chg}",
     "wk_next": "Prochain : {date}",
@@ -1004,11 +1004,11 @@ FR.update({
     "wk_how_manual": "Bouton",
     "wk_ok": "Fait",
     "wk_err": "Échec",
-    "wk_task": "Importer aussi le lundi à 9 h même si Rasdix est fermé (Planificateur de tâches Windows)",
+    "wk_task": "Importer aussi le lundi à 9 h même si Waznoun est fermé (Planificateur de tâches Windows)",
     "wk_task_ok": "Fait.",
     "wk_task_failed": "Windows a refusé de modifier la planification.",
     "wk_task_not_windows": "La planification n'existe que sous Windows.",
-    "wk_task_not_installed": "Installez l'application Windows pour utiliser la planification. L'ouverture de Rasdix lance quand même un import en retard.",
+    "wk_task_not_installed": "Installez l'application Windows pour utiliser la planification. L'ouverture de Waznoun lance quand même un import en retard.",
     "wk_new": "Un nouvel import hebdomadaire de {source} est prêt ({rows} lignes). Chargez-le depuis la page Sources.",
     "wk_caught": "L'import hebdomadaire s'est exécuté à l'ouverture de l'app : {n}."
 })
@@ -1042,7 +1042,7 @@ FR.update({
 
 FR.update({
     "src_kind_db": "Base de données (PostgreSQL, MySQL, SQL Server, SQLite)",
-    "src_need_db": "Une base accessible et un compte en lecture seule. Rasdix lit seulement.",
+    "src_need_db": "Une base accessible et un compte en lecture seule. Waznoun lit seulement.",
     "db_kind": "Type de base",
     "db_port": "Port",
     "db_host": "Adresse du serveur",
@@ -1066,10 +1066,10 @@ FR.update({
     "db_sql": "Requête SQL",
     "db_no_keyring": "Le mot de passe n'a pas pu être enregistré sur cette machine.",
     "src_err_bad_db": "L'adresse est incomplète.",
-    "src_err_driver_missing": "Le pilote de cette base n'est pas installé. Pour SQL Server, c'est le Microsoft ODBC Driver 18 for SQL Server, installé séparément de Rasdix.",
+    "src_err_driver_missing": "Le pilote de cette base n'est pas installé. Pour SQL Server, c'est le Microsoft ODBC Driver 18 for SQL Server, installé séparément de Waznoun.",
     "db_odbc_found": "Pilotes ODBC trouvés sur cette machine : {drivers}",
     "wk_task_note": "La tâche s'exécute pendant que vous êtes connecté à Windows. Elle ne tourne pas sur l'écran de verrouillage ni après une déconnexion.",
-    "data_folder_error": "Rasdix ne peut pas écrire dans son dossier de données ({path}), donc rien ne peut être enregistré. Corrigez les droits du dossier, ou indiquez un dossier accessible dans la variable RASDIX_DATA.",
+    "data_folder_error": "Waznoun ne peut pas écrire dans son dossier de données ({path}), donc rien ne peut être enregistré. Corrigez les droits du dossier, ou indiquez un dossier accessible dans la variable WAZNOUN_DATA.",
     "src_err_net_error": "Le serveur n'a pas répondu.",
     "src_err_auth_error": "Utilisateur ou mot de passe refusé.",
     "src_err_no_password": "Mot de passe enregistré introuvable.",
@@ -1088,5 +1088,5 @@ FR.update({
 })
 
 FR.update({
-    "db_safe_help": "Utilisez un compte en lecture seule. Rasdix n'envoie que des SELECT et refuse tout ce qui modifierait vos données, mais un compte en lecture seule reste la vraie garantie.",
+    "db_safe_help": "Utilisez un compte en lecture seule. Waznoun n'envoie que des SELECT et refuse tout ce qui modifierait vos données, mais un compte en lecture seule reste la vraie garantie.",
 })

@@ -5,16 +5,16 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from rasdix import schema, store
+from waznoun import schema, store
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
 
 def _fresh(monkeypatch, tmp_path):
-    monkeypatch.setenv("RASDIX_PROJECTS", str(tmp_path / "projects"))
-    monkeypatch.setenv("RASDIX_AUDIT", str(tmp_path / "audit.jsonl"))
-    monkeypatch.setenv("RASDIX_USERS", str(tmp_path / "users.json"))
-    monkeypatch.setenv("RASDIX_LANG", "ar")
+    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path / "projects"))
+    monkeypatch.setenv("WAZNOUN_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("WAZNOUN_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("WAZNOUN_LANG", "ar")
     return AppTest.from_file(APP, default_timeout=180)
 
 
