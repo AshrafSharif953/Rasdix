@@ -18,15 +18,20 @@ def _flag(value) -> bool:
 def is_web() -> bool:
     """True when this process is the online trial.
 
-    Set WAZNOUN_MODE=web as an environment variable, or add WAZNOUN_MODE = "web" to the deployment's secrets.
+    Set WAZNOUN_MODE=web as an environment variable, or add WAZNOUN_MODE = "web" to the deployment's
+    secrets. The old RASDIX_MODE is still read, so a deployment that set it before the rename keeps working.
     """
-    if _flag(os.environ.get("WAZNOUN_MODE")):
-        return True
+    for var in ("WAZNOUN_MODE", "RASDIX_MODE"):     # a deployment that set the old name keeps working
+        if _flag(os.environ.get(var)):
+            return True
     try:
         import streamlit as st
 
         try:
-            return _flag(st.secrets.get("WAZNOUN_MODE", ""))
+            for key in ("WAZNOUN_MODE", "RASDIX_MODE"):
+                if _flag(st.secrets.get(key, "")):
+                    return True
+            return False
         except Exception:                    # no secrets file at all on the offline app
             return False
     except Exception:

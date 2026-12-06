@@ -286,3 +286,12 @@ def test_customer_orders_count_rows_with_no_order_id():
     df.loc[0, "order_id"] = np.nan
     t = clv.clv_table(df).set_index("customer")
     assert t.loc["A", "orders"] == 2
+
+
+def test_the_old_web_mode_variable_still_switches_the_trial_on(monkeypatch):
+    from waznoun import webmode
+    monkeypatch.delenv("WAZNOUN_MODE", raising=False)
+    monkeypatch.setenv("RASDIX_MODE", "web")
+    assert webmode.is_web() is True
+    monkeypatch.delenv("RASDIX_MODE")
+    assert webmode.is_web() is False
