@@ -212,7 +212,7 @@ If Windows marked the file as blocked after the download, right-click it, choose
 
 If you would rather check before running: the whole source is in this repository, and the exe is built from it by GitHub Actions (`.github/workflows/build-windows.yml`), so the file you downloaded can be rebuilt from the same commit.
 
-What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. The one real free route for a project like this is the **SignPath Foundation** (https://signpath.org/), which signs open-source projects: an OSI-approved licence, a public repository, automated builds, MFA on the accounts, and at least one prior release. Acceptance is discretionary and every release is approved by hand. It is not set up here yet.
+What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. The one real free route for a project like this is the **SignPath Foundation** (https://signpath.org/), which signs open-source projects: an OSI-approved licence, a public repository, automated builds, MFA on the accounts, and at least one prior release. Acceptance is discretionary and every release is approved by hand. Rasdix has applied to the SignPath Foundation; until that is approved, the build stays unsigned and the steps above apply. The draft application is in `docs/signpath-application.md`.
 
 ## The open counter
 
