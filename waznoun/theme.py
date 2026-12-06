@@ -88,11 +88,6 @@ def css(dark: bool, rtl: bool, menu: str = "Menu", up_drop: str = "", up_browse:
     # and inherits our light text on top of it (white on white). These rules repaint the widgets
     # that showed that in dark mode.
     dk = "" if not dark else (
-        f'.stButton > button[kind="secondary"], [data-testid="stBaseButton-secondary"], '
-        f'.stDownloadButton > button[kind="secondary"] {{ background: {card} !important; color: {text} !important; '
-        f'border: 1px solid {border} !important; }} '
-        f'.stButton > button[kind="secondary"]:hover, [data-testid="stBaseButton-secondary"]:hover '
-        f'{{ background: {DARK_LINE} !important; color: {text} !important; }} '
         f'[data-testid="stExpander"] {{ border-color: {border} !important; background: {card} !important; }} '
         f'[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {{ color: {text} !important; }} '
         f'[data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea, '
@@ -102,9 +97,6 @@ def css(dark: bool, rtl: bool, menu: str = "Menu", up_drop: str = "", up_browse:
         f'[data-testid="stTabs"] button[role="tab"] {{ color: {muted} !important; }} '
         f'[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {{ color: {text} !important; }} '
         f'[data-testid="stFileUploaderDropzone"] {{ background: {card} !important; border-color: {border} !important; }} '
-        f'[data-testid="stAlertContainer"] {{ background: {card} !important; border: 1px solid {border} !important; }} '
-        f'[data-testid="stAlertContainer"] * {{ color: {accent_ink} !important; }} '
-        f'[data-testid="stAlertContainer"] svg {{ fill: {accent_ink} !important; color: {accent_ink} !important; }} '
     )
     up = ""
     if rtl and up_drop and up_browse and up_limit:
@@ -167,6 +159,10 @@ h1 {{ font-weight: 800; letter-spacing: -0.01em; }}
 .stButton > button, .stDownloadButton > button {{ border-radius: 10px; font-weight: 700; min-height: 42px; }}
 .stButton > button[kind="primary"] {{ background: {brand}; border: 0; }}
 .stButton > button[kind="primary"]:hover {{ background: {BRAND_HOVER}; }}
+.stButton > button[kind="secondary"], [data-testid="stBaseButton-secondary"], .stDownloadButton > button[kind="secondary"] {{ background: {card} !important; color: {text} !important; border: 1px solid {border} !important; }}
+[data-testid="stAlertContainer"] {{ background: {card} !important; border: 1px solid {border} !important; }}
+[data-testid="stAlertContainer"] * {{ color: {accent_ink} !important; }}
+[data-testid="stAlertContainer"] svg {{ fill: {accent_ink} !important; color: {accent_ink} !important; }}
 [data-testid="stDataFrame"] {{ border: 1px solid {border}; border-radius: 12px; }}
 {rtl_side}{rtl_menu}{up}{dk}
 {main_dir}

@@ -53,4 +53,6 @@ def test_dark_mode_repaints_the_widgets_streamlit_paints_itself():
     assert '[data-testid="stBaseButton-secondary"]' in css
     assert theme.DARK_CARD in css.split('stBaseButton-secondary')[1][:200]
     light = theme.css(False, False, "Menu")
-    assert "stBaseButton-secondary" not in light
+    # both modes paint it, so a Streamlit theme that disagrees with ours cannot make it unreadable
+    assert '[data-testid="stBaseButton-secondary"]' in light
+    assert theme.CARD in light.split('stBaseButton-secondary')[1][:200]
