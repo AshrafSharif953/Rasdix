@@ -120,10 +120,26 @@ def _mixed(text: str) -> str:
     return " ".join(out)
 
 
+def register_fonts() -> None:
+    """Make the Arabic-capable font available. Idempotent on purpose.
+
+    Every builder used to register it inline, so a helper that measured or wrapped text before any
+    builder had run raised a KeyError from the font registry - a real crash that only showed up when a
+    test called the helper on its own. One function, called by the builders and by the text helpers.
+    """
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    if "DejaVu" in pdfmetrics.getRegisteredFontNames():
+        return
+    pdfmetrics.registerFont(TTFont("DejaVu", str(FONT_DIR / "DejaVuSans.ttf")))
+    pdfmetrics.registerFont(TTFont("DejaVu-Bold", str(FONT_DIR / "DejaVuSans-Bold.ttf")))
+
+
 def _rtl_wrap(text: str, style, width: float) -> str:
     """Greedy word wrap in logical order, then shape each line on its own so line order stays correct."""
     from reportlab.pdfbase.pdfmetrics import stringWidth
     from xml.sax.saxutils import escape
+    register_fonts()
     s = str(text)
     bullet = ""
     if s.startswith("• "):

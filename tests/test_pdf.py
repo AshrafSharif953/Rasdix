@@ -4,19 +4,6 @@ import re
 import pytest
 
 
-@pytest.fixture(autouse=True, scope="module")
-def _dejavu_registered():
-    """The Arabic font is registered inside the builders, so a test that runs one alone had no font and
-    failed with a KeyError instead of testing the wrapping it was written for."""
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    from rasdix.brief import FONT_DIR
-    if "DejaVu" not in pdfmetrics.getRegisteredFontNames():
-        pdfmetrics.registerFont(TTFont("DejaVu", str(FONT_DIR / "DejaVuSans.ttf")))
-        pdfmetrics.registerFont(TTFont("DejaVu-Bold", str(FONT_DIR / "DejaVuSans-Bold.ttf")))
-    yield
-
-
 import pandas as pd
 import pytest
 
@@ -84,13 +71,26 @@ def _small_frame():
     return schema.standardize(df, schema.detect_mapping(df))
 
 
-def test_the_brief_and_the_decisions_page_carry_the_data_quality_line():
-    """The two one-page PDFs are exports of the same numbers, so a line the report carries belongs there too."""
+def test_the_note_keeps_its_words_and_escapes_what_would_break_the_pdf():
+    """A file name with & or < in it must not take the export down, and the sentence must survive."""
+    from reportlab.lib.styles import ParagraphStyle
+    from rasdix import brief
+    st = ParagraphStyle("w", fontName="DejaVu", fontSize=8.5, leading=12)
+    got = brief.note_paragraph("2 rows & <sales>.xlsx", st, False, 400).getPlainText()
+    assert "2 rows & <sales>.xlsx" in got
+    # the right-to-left path hands ReportLab shaped glyphs, so the words come back in presentation form;
+    # what matters is that the digits and the escaped file name survive and nothing is dropped
+    shaped = brief.note_paragraph("2 صف متعلّم & <sales>", st, True, 400).getPlainText()
+    assert "2" in shaped and "<sales>" in shaped and len(shaped) >= 20
+
+
+def test_the_decisions_page_stays_one_page_with_a_long_note():
+    """The page is called one page: a long data-quality line must not push the last item onto a second."""
+    import re as _re
     from rasdix import brief
     df = _small_frame()
-    note = "2 rows are marked as a return but carry a positive amount."
-    for build in (brief.build_brief, brief.build_decisions):
-        plain = build(df, "ar", "", "shop")
-        with_note = build(df, "ar", "", "shop", excluded=note) if build is brief.build_brief else build(df, "ar", "", None, excluded=note)
-        assert plain.startswith(b"%PDF") and with_note.startswith(b"%PDF")
-        assert with_note != plain, build.__name__
+    note = " · ".join([f"row {i} was counted as money back" for i in range(12)])
+    for lang in ("ar", "en"):
+        pdf = brief.build_decisions(df, lang, "", None, excluded=note)
+        pages = len(_re.findall(rb"/Type\s*/Page[^s]", pdf))
+        assert pages == 1, (lang, pages)

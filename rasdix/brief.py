@@ -7,7 +7,19 @@ import pandas as pd
 
 from . import forecast as fc
 from . import health, i18n, insights, metrics as mt, products as prod
-from .reports import FONT_DIR, _rtl_wrap, _shape_ar
+from .reports import FONT_DIR, _rtl_wrap, _shape_ar, register_fonts
+
+
+_MARKS = (0x2066, 0x2067, 0x2068, 0x2069, 0x200e, 0x200f)
+
+
+def note_paragraph(text: str, style, rtl: bool, width: float):
+    """The data-quality line as a paragraph. Escaped on both paths, so a file name with & or < cannot
+    break the whole export, and shaped when the page runs right to left."""
+    from reportlab.platypus import Paragraph as _P
+    from xml.sax.saxutils import escape
+    clean_text = str(text).translate({c: None for c in _MARKS})
+    return _P(_rtl_wrap(clean_text, style, width) if rtl else escape(clean_text), style)
 
 
 def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business: str = "",
@@ -24,9 +36,7 @@ def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business
     rtl = lang == "ar"
     font, bold = "Helvetica", "Helvetica-Bold"
     try:
-        if "DejaVu" not in pdfmetrics.getRegisteredFontNames():
-            pdfmetrics.registerFont(TTFont("DejaVu", str(FONT_DIR / "DejaVuSans.ttf")))
-            pdfmetrics.registerFont(TTFont("DejaVu-Bold", str(FONT_DIR / "DejaVuSans-Bold.ttf")))
+        register_fonts()
         font, bold = "DejaVu", "DejaVu-Bold"
     except Exception:
         pass
@@ -58,7 +68,7 @@ def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business
     h = health.health_score(df)
     story = [para(business or T("app_name"), h1), para(T("brief_sub"), sm)]
     if excluded:                      # the same line the full report carries: no number changed without a word
-        story.append(para(excluded, warn))
+        story.append(note_paragraph(excluded, warn, rtl, W))
     story.append(Spacer(1, 8))
     if h["score"] is not None:
         story += [para(T("health_title"), h2), para(f"{h['score']} / 100  -  {T('h_' + h['level'])}", pp)]
@@ -109,9 +119,7 @@ def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw:
     rtl = lang == "ar"
     font, bold = "Helvetica", "Helvetica-Bold"
     try:
-        if "DejaVu" not in pdfmetrics.getRegisteredFontNames():
-            pdfmetrics.registerFont(TTFont("DejaVu", str(FONT_DIR / "DejaVuSans.ttf")))
-            pdfmetrics.registerFont(TTFont("DejaVu-Bold", str(FONT_DIR / "DejaVuSans-Bold.ttf")))
+        register_fonts()
         font, bold = "DejaVu", "DejaVu-Bold"
     except Exception:
         pass
@@ -134,7 +142,7 @@ def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw:
     brand = T("app_name") if rtl else "Rasdix"
     story = [para(T("dec_title"), h1), para(brand + "  -  " + T("dec_sub"), sm)]
     if excluded:                      # the same line the full report carries
-        story.append(para(excluded, warn))
+        story.append(note_paragraph(excluded, warn, rtl, W))
     story.append(Spacer(1, 12))
     items = dec.rank(df, raw, 5)
     if not items:

@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import pandas as pd  # noqa: E402
 
-from rasdix import bridge, brief, decisions, health, i18n, loader, schema  # noqa: E402
+from rasdix import bridge, brief, decisions, health, i18n, loader, schema, uilabels  # noqa: E402
 from rasdix.console import utf8_console  # noqa: E402
 
 BIDI = dict.fromkeys(map(ord, "\u2066\u2067\u2068\u2069\u200e\u200f"))
@@ -99,11 +99,15 @@ def main(argv=None) -> int:
     frame, raw, cur = load_frame(a.file)
     cur = a.currency or cur
     text, alerts = build(frame, raw, a.lang, cur, a.file.name)
+    # the same line the app shows: a figure that changed because of a return is never sent out unlabelled
+    note = uilabels.return_note(frame, a.lang, schema.RETURN_FIX_COL)
+    if note:
+        text = text.rstrip() + "\n" + note + "\n"
     a.out.mkdir(parents=True, exist_ok=True)
     day = dt.date.today().isoformat()
     (a.out / f"weekly_summary_{day}.txt").write_text(text, encoding="utf-8")
     pdf = a.out / f"weekly_summary_{day}.pdf"
-    pdf.write_bytes(brief.build_decisions(frame, a.lang, cur, raw))
+    pdf.write_bytes(brief.build_decisions(frame, a.lang, cur, raw, excluded=note))
     if alerts:
         lines = [i18n.render_decision(a.lang, it, cur) for it in alerts]
         (a.out / f"alerts_{day}.txt").write_text("\n".join(lines).translate(BIDI) + "\n", encoding="utf-8")
