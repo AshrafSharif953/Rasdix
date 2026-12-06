@@ -96,7 +96,7 @@ Download from [Releases](https://github.com/AshrafSharif953/Rasdix/releases/late
 - `Rasdix-Setup-<version>.exe` — installer, no admin rights needed.
 - `Rasdix-windows-<version>.zip` — portable; unzip and run `Rasdix.exe`.
 
-The exe and the installer are built by CI on Windows Server for every version, and CI checks that every module of the app is inside the exe before the release is published. **They have not been run on a real Windows desktop yet**, and they are not code-signed, so Windows SmartScreen will warn on first run.
+The exe and the installer are built by CI on Windows Server for every version, and CI checks that every module of the app is inside the exe before the release is published. The build was run on a real Windows desktop on 2026-12-05: the installer went on, the app opened and worked. A newer build is published before anyone has opened it, so each release note says what has and has not been tried. They are not code-signed, so Windows SmartScreen will warn on first run.
 
 ### Windows from source
 ```bat
@@ -199,7 +199,7 @@ python -m pytest -q                      # 375 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
-Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test and the bundle check, then uploads the installer to a **draft** release. A draft is not public and the download button does not point at it: someone runs the exe on a real Windows machine first, and the draft is published by hand once it works.
+Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test and the bundle check, then uploads the installer to a **draft** release. A draft is not public and the download button does not point at it: it is published by hand once the batch of changes in it is finished, and the release notes say what has and has not been tried on Windows.
 
 ## The build is not code signed
 
@@ -251,6 +251,6 @@ MIT. Free to use, copy, modify and distribute, including commercially, as long a
 
 **أونلاين للتجربة**: https://rasdix.streamlit.app/ أو https://rasdix-app.onrender.com/ — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ.
 
-**الحدود**: نسخة ويندوز لسه ما اتجربتش على جهاز ويندوز حقيقي، والملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
+**الحدود**: نسخة ويندوز اتجربت على جهاز ويندوز حقيقي يوم 5 ديسمبر (التنصيب اشتغل والبرنامج فتح وشغّل)، وأي نسخة أحدث بتتنشر قبل ما حد يفتحها — وكل إصدار بيقول إيه اللي اتجرب وإيه اللي لسه. الملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 
 الترخيص: MIT — حر في الاستخدام والنسخ والتعديل والتوزيع، حتى التجاري، بشرط إن إشعار حقوق النشر يفضل مع الكود. مفيش نسخة مدفوعة ولا مفتاح ترخيص ولا حدود. التفاصيل: [الترخيص](LICENSE)، [شروط الاستخدام](docs/legal/terms.ar.md)، [سياسة الخصوصية](docs/legal/privacy.ar.md).
