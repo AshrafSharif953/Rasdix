@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from rasdix import icons
+from rasdix import icons, uilabels
 from rasdix import __version__
 from rasdix import anomaly as anom
 from rasdix import imports
@@ -77,12 +77,11 @@ def tw(key: str, **kw) -> str:
 
 
 def M(v) -> str:
-    return i18n.fmt_money(v, S("currency", ""), lang())
+    return uilabels.money(v, S("currency", ""), lang())
 
 
 def P(v) -> str:
-    """Percentages need the interface language too, or the sign and the % swap places in Arabic."""
-    return i18n.fmt_pct(v, lang=lang())
+    return uilabels.pct(v, lang())
 
 
 def rtl() -> bool:
@@ -90,10 +89,7 @@ def rtl() -> bool:
 
 
 def _iso(x):
-    x = str(x)
-    if any(c in x for c in ("\u2066", "\u2067", "\u2068", "\u2069")):
-        return x
-    return "\u2066" + x + "\u2069"
+    return uilabels.iso(x)
 
 
 def go(page: str):
@@ -597,18 +593,11 @@ def trend_fig(ts: pd.DataFrame, value: str, title: str, key: str, **kw):
     return chart(charts.trend(ts, value, title, dark(), rtl(), labels=labels, tickvals=ticks, **kw), key)
 
 
-COL_ALIAS = {"hour": "c_hour", "price": "c_price", "cost": "c_cost", "status": "c_status",
-             "customer_id": "c_customer_id", "order_time": "c_order_time", "unit_price": "c_price",
-             "unit_cost": "c_cost", "total": "c_revenue", "amount": "c_revenue",
-             "order_id": "c_order_id", "id": "c_order_id"}
+COL_ALIAS = uilabels.COL_ALIAS
 
 
 def col_label(col: str) -> str:
-    """A column name as the reader knows it, falling back to the file's own header."""
-    key = COL_ALIAS.get(col, f"c_{col}")
-    if key in i18n.EN:
-        return t(key)
-    return str(col).replace("_", " ")
+    return uilabels.col_label(col, lang())
 
 
 PLOT_CFG = {"displayModeBar": False, "displaylogo": False}   # no floating toolbar over the page
@@ -1045,35 +1034,19 @@ def page_data():
         page_cleaning()
 
 
-_STEP_KEYS = {"trim_text": "fix_trim", "drop_duplicates": "fix_dups", "drop_missing_dates": "fix_dates",
-              "drop_missing_revenue": "fix_norev", "fix_negative": "fix_neg_abs", "unify_names": "fix_names",
-              "fill_missing_text": "fix_fill", "kept_returns": "fix_kept", "outlier": "out_title",
-              "names": "names_step"}
+_STEP_KEYS = uilabels.STEP_KEYS
 
 
 def _step_label(name: str) -> str:
-    key = _STEP_KEYS.get(name)
-    return t(key) if key else str(name)
+    return uilabels.step_label(name, lang())
 
 
 def _col_label(col: str) -> str:
-    key = "f_" + str(col)
-    return t(key) if key in i18n.STRINGS.get(lang(), {}) else str(col)
+    return uilabels.col_label_field(col, lang())
 
 
 def _change_rows(log: list) -> list:
-    """Turn the cleaning log into rows anyone can read: what was done, to which column, on how many rows."""
-    rows = []
-    for line in log or []:
-        parts = str(line).split(":")
-        name = parts[0]
-        n = parts[-1] if parts[-1].isdigit() else ""
-        col = parts[1] if len(parts) > 2 and not parts[1].isdigit() else ""
-        act = parts[2] if name == "outlier" and len(parts) > 3 else ""
-        label = t("out_" + act) if act in ("clip", "median", "drop", "keep") else _step_label(name)
-        rows.append({t("changed_step"): label, t("out_col"): _col_label(col) if col else "-",
-                     t("changed_count"): f"{int(n):,}" if n else ""})
-    return rows
+    return uilabels.change_rows(log, lang())
 
 
 def page_cleaning():
