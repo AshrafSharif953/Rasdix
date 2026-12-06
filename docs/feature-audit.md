@@ -1,30 +1,30 @@
 # جرد الـ200 ميزة مقابل الكود الحالي
 
-الجرد ده اتعمل بمراجعة الكود نفسه، مش تخمين: كل صف فيه اسم الملف والدالة اللي بتنفّذ الميزة، أو «—» لو مش موجودة. آخر مراجعة: 6 ديسمبر 2026، على كوميت `76f1ffd` (الإصدار 0.66.9).
+الجرد ده اتعمل بمراجعة الكود نفسه، مش تخمين: كل صف فيه اسم الملف والدالة اللي بتنفّذ الميزة، أو «—» لو مش موجودة. آخر مراجعة: 6 ديسمبر 2026، على كوميت `e97ae2e` (الإصدار 0.67.0).
 
 الحالات: **كامل** = موجودة وشغالة وبتغطي اللي مكتوب · **جزئي** = موجودة بشكل ناقص (الناقص مكتوب في العمود الأخير) · **ناقص** = مش موجودة.
 
 ## الإجمالي
 
-- كامل: **106** من 200
-- جزئي: **52**
-- ناقص: **42**
+- كامل: **111** من 200
+- جزئي: **51**
+- ناقص: **38**
 
 | القسم | كامل | جزئي | ناقص |
 |---|---|---|---|
-| 1. استيراد البيانات ومعالجة الملفات | 9 | 1 | 2 |
+| 1. استيراد البيانات ومعالجة الملفات | 10 | 1 | 1 |
 | 2. تنظيف البيانات وجودتها | 13 | 3 | 2 |
-| 3. التحليل المالي | 10 | 6 | 2 |
+| 3. التحليل المالي | 11 | 6 | 1 |
 | 4. تحليل المنتجات والمبيعات | 8 | 3 | 4 |
 | 5. تحليل العملاء | 8 | 4 | 3 |
-| 6. اكتشاف المشاكل والتنبيهات | 3 | 5 | 4 |
+| 6. اكتشاف المشاكل والتنبيهات | 4 | 5 | 3 |
 | 7. التوقعات والتحليل المستقبلي | 5 | 2 | 5 |
 | 8. مساعد الذكاء الاصطناعي | 10 | 2 | 0 |
 | 9. التقارير والتصدير | 10 | 5 | 1 |
 | 10. لوحة القيادة وتجربة الاستخدام | 8 | 4 | 2 |
 | 11. إدارة المشاريع والملفات | 7 | 2 | 1 |
 | 12. الأمان والخصوصية | 8 | 3 | 2 |
-| 13. التحليل المتقدم وإدارة القرارات | 2 | 7 | 4 |
+| 13. التحليل المتقدم وإدارة القرارات | 4 | 6 | 3 |
 | 14. الاعتمادية والأداء | 5 | 5 | 2 |
 | 15. ميزات متقدمة مستقبلية | 0 | 0 | 8 |
 
@@ -37,7 +37,7 @@
 | 3 | Multi-File Import | كامل | app.py:890 accept_multiple_files=True ثم دمج الملفات في إطار واحد | — |
 | 4 | Smart Column Mapping | كامل | waznoun/schema.py: detect_mapping, detect_kind; dbconnect.suggest_mapping | — |
 | 5 | Automatic Data Type Detection | كامل | waznoun/schema.py: parse_dates, to_number, detect_currency, parse_hours | — |
-| 6 | Saved Import Profiles | ناقص | — | مفيش حفظ لإعدادات الاستيراد؛ المشروع بيحفظ نتيجة التنظيف بس |
+| 6 | Saved Import Profiles | كامل | waznoun/profiles.py + صفحة البيانات (اختيار ملف محفوظ، حفظ، مسح) | — |
 | 7 | Incremental Data Import | ناقص | — | كل استيراد بيعيد قراءة الملف كله |
 | 8 | Large File Processing | جزئي | waznoun/loader.py: MAX_BYTES + قراءة كاملة في الذاكرة | في حد أقصى للحجم ومفيش قراءة على دفعات |
 | 9 | Import Preview | كامل | waznoun/ui/preview.py + page_preview | — |
@@ -80,7 +80,7 @@
 | 36 | Gross Margin Analysis | كامل | نفس margin (profit/revenue) | — |
 | 37 | Average Order Value | كامل | metrics.kpis: aov | — |
 | 38 | Average Selling Price | جزئي | metrics.kpis: units موجودة | مفيش مؤشر ASP جاهز (إيراد/وحدات) |
-| 39 | Discount Impact Analysis | ناقص | — | مفيش عمود خصم في الـschema ولا تحليل تأثيره |
+| 39 | Discount Impact Analysis | كامل | waznoun/discounts.py + كارت الخصومات في صفحة المنتجات | الإيراد مش بيتخصم منه الخصم بالقصد؛ لو عمود الخصم نسبة، بيتحوّل لمبلغ على الإيراد قبل الخصم |
 | 40 | Return Impact Analysis | جزئي | cleaning: بيحدد المرتجعات الحقيقية (حالة إرجاع أو إيراد وكمية سالبين) | مفيش تحليل تأثير المرتجعات على الإيراد والربح |
 | 41 | Cost Analysis | جزئي | profit = revenue - cost من عمود التكلفة | مفيش تفصيل تكاليف ولا مصادرها |
 | 42 | Revenue Growth Rate | كامل | metrics.growth + kpi_deltas | — |
@@ -142,7 +142,7 @@
 | 83 | Suspicious Transaction Detection | جزئي | anomaly.order_value_outliers | قيم شاذة، مفيش كشف احتيال/مراجعة |
 | 84 | Unusual Order Value Detection | كامل | anomaly.order_value_outliers | — |
 | 85 | Sales Pattern Change Detection | كامل | anomaly.segment_changes | — |
-| 86 | Margin Erosion Detection | ناقص | — | — |
+| 86 | Margin Erosion Detection | كامل | waznoun/anomaly.py margin_erosion + detect_all | — |
 | 87 | Duplicate Transaction Alerts | جزئي | cleaning (duplicate_rows) | بيكتشف التكرار وقت التنظيف، مفيش تنبيه |
 | 88 | Data Quality Alerts | جزئي | cleaning.health_score + trust.headline | عرض، مش تنبيه |
 | 89 | Custom KPI Alerts | ناقص | — | — |
@@ -260,8 +260,8 @@
 | # | الميزة | الحالة | الدليل في الكود | الناقص |
 |---|---|---|---|---|
 | 168 | Management Scorecard | جزئي | health.health_score (0-100 بشرح) | مش بطاقة إدارة بمؤشرات متعددة |
-| 169 | KPI Benchmarking | جزئي | shop.goal_progress (هدف واحد) | مفيش مقارنة بمستهدفات لكل مؤشر |
-| 170 | Budget vs Actual Analysis | ناقص | — | — |
+| 169 | KPI Benchmarking | كامل | waznoun/targets.py compare_kpis + كارت المستهدفات في النظرة العامة | المقارنة على الفترة المعروضة على الشاشة، والكارت مش بيقول الفترة |
+| 170 | Budget vs Actual Analysis | كامل | waznoun/targets.py compare_months + كارت الموازنة في صفحة المبيعات | — |
 | 171 | Variance Analysis | كامل | bridge.bridge (حجم/سعر/مزيج) | — |
 | 172 | Root Cause Investigation | جزئي | bridge + insights (العوامل المرتبطة) | على الإيراد بس، مش على أي مؤشر |
 | 173 | Profit Leakage Analysis | جزئي | products.losing_money + insights | بيحدد المنتجات الخاسرة، مش تسرب الربح بالكامل |
