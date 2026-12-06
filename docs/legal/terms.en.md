@@ -8,11 +8,11 @@ Rasdix is a free program (for personal use and internal use in your company) tha
 
 ## 1. Who we are
 
-Rasdix is owned by Ashraf Sharif (all rights reserved). There is no registered company behind it and no paid support team.
+Rasdix is owned by Ashraf Sharif. There is no registered company behind it and no paid support team.
 
 ## 2. Licence
 
-The software is "all rights reserved". Personal use and internal use inside your company are free. You may not copy, modify, redistribute, sell or offer the code as a service without written permission from the owner. The full text is in the LICENSE file, and that text governs if it disagrees with anything written here.
+The software is MIT licensed. You may use, copy, modify and distribute it, including commercially, as long as the copyright notice stays with it. There is no paid version and no licence key. The full text is in the LICENSE file, and that text governs if it disagrees with anything written here.
 
 ## 3. Using it
 
