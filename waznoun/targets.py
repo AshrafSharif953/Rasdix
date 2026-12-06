@@ -148,3 +148,21 @@ def compare_months(df: pd.DataFrame, months: dict | None = None) -> pd.DataFrame
                      "over": bool(not np.isnan(b) and var > 0)})
     out = pd.DataFrame(rows, columns=cols)
     return out.sort_values("month").reset_index(drop=True)
+
+
+def set_fixed_cost(value: float) -> Path:
+    """The fixed cost of the period, for the break-even figure. Zero means "not typed yet"."""
+    data = load()
+    try:
+        f = float(value)
+    except (TypeError, ValueError):
+        f = 0.0
+    data["fixed_cost"] = f if math.isfinite(f) and f > 0 else 0.0
+    return _write(data)
+
+
+def fixed_cost() -> float:
+    try:
+        return float(load().get("fixed_cost") or 0.0)
+    except (TypeError, ValueError):
+        return 0.0

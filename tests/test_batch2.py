@@ -1,0 +1,196 @@
+"""Batch 2: sales channels, salespeople, discount outliers, break-even, customer value."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from waznoun import anomaly, breakeven, channels, clv, targets
+
+
+@pytest.fixture(autouse=True)
+def _data_dir(monkeypatch, tmp_path):
+    monkeypatch.setenv("WAZNOUN_DATA", str(tmp_path))
+    monkeypatch.delenv("RASDIX_DATA", raising=False)
+    monkeypatch.delenv("MASRIN_DATA", raising=False)
+    monkeypatch.delenv("KEMTI_DATA", raising=False)
+    return tmp_path
+
+
+def _sales():
+    return pd.DataFrame({
+        "date": pd.to_datetime(["2025-01-01", "2025-01-02", "2025-01-03", "2025-01-04"]),
+        "order_id": [1, 2, 3, 4],
+        "customer": ["A", "A", "B", "C"],
+        "revenue": [100.0, 200.0, 300.0, 400.0],
+        "profit": [20.0, 40.0, 90.0, np.nan],
+        "cancelled": [False] * 4,
+        "channel": ["online", "online", "shop", "shop"],
+        "salesperson": ["Sara", "Sara", "Omar", None],
+    })
+
+
+# ---------------------------------------------------------------- channels and salespeople
+
+def test_channel_table_totals_and_shares():
+    t = channels.channel_table(_sales())
+    assert list(t["name"]) == ["shop", "online"]          # biggest revenue first
+    shop = t[t["name"] == "shop"].iloc[0]
+    assert shop["revenue"] == 700.0 and shop["orders"] == 2
+    assert shop["share"] == pytest.approx(70.0)
+    assert shop["aov"] == pytest.approx(350.0)
+    online = t[t["name"] == "online"].iloc[0]
+    assert online["revenue"] == 300.0 and online["share"] == pytest.approx(30.0)
+
+
+def test_a_row_with_no_cost_does_not_get_a_zero_margin():
+    t = channels.channel_table(_sales())
+    shop = t[t["name"] == "shop"].iloc[0]
+    # shop revenue is 700, but only 300 of it has a cost: the margin is 90/300, not 90/700
+    assert shop["margin_pct"] == pytest.approx(30.0)
+
+
+def test_no_channel_column_means_no_table():
+    df = _sales().drop(columns=["channel"])
+    assert channels.channel_table(df).empty
+
+
+def test_salespeople_are_ranked_and_blank_ones_are_skipped():
+    t = channels.salesperson_table(_sales())
+    assert set(t["name"]) == {"Sara", "Omar"}      # the row with no salesperson is not a seller called "None"
+    sara = t[t["name"] == "Sara"].iloc[0]
+    assert sara["revenue"] == 300.0 and sara["orders"] == 2
+    assert float(t["revenue"].sum()) == 600.0      # the 400 with no seller is not attributed to anyone
+
+
+def test_cancelled_rows_are_left_out():
+    df = _sales()
+    df.loc[0, "cancelled"] = True
+    t = channels.channel_table(df)
+    assert t[t["name"] == "online"]["revenue"].iloc[0] == 200.0
+
+
+# ---------------------------------------------------------------- break-even
+
+def test_break_even_is_fixed_cost_over_the_margin():
+    assert breakeven.break_even_revenue(100000.0, 20.0) == pytest.approx(500000.0)
+
+
+def test_a_margin_at_or_below_zero_never_breaks_even():
+    assert np.isnan(breakeven.break_even_revenue(100000.0, 0.0))
+    assert np.isnan(breakeven.break_even_revenue(100000.0, -5.0))
+
+
+def test_break_even_reads_the_margin_from_the_file():
+    df = _sales()
+    res = breakeven.analyse(df, 100.0)
+    # profit 150 over the 600 of revenue that has a cost -> 25%
+    assert res["has_cost"] is True
+    assert res["margin_pct"] == pytest.approx(25.0)
+    assert res["break_even_revenue"] == pytest.approx(400.0)
+    assert res["actual_revenue"] == pytest.approx(1000.0)
+    assert res["gap"] == pytest.approx(600.0)
+    assert res["covered"] is True
+
+
+def test_without_a_cost_column_nothing_is_estimated():
+    df = _sales().drop(columns=["profit"])
+    res = breakeven.analyse(df, 100.0)
+    assert res["has_cost"] is False
+    assert np.isnan(res["break_even_revenue"])
+    assert res["covered"] is False
+
+
+def test_the_fixed_cost_is_kept_and_bad_values_are_refused():
+    targets.set_fixed_cost(25000.0)
+    assert targets.fixed_cost() == pytest.approx(25000.0)
+    targets.set_fixed_cost(float("inf"))
+    assert targets.fixed_cost() == 0.0
+
+
+# ---------------------------------------------------------------- customer value
+
+def _two_customers():
+    return pd.DataFrame({
+        "date": pd.to_datetime(["2025-01-01", "2025-02-01", "2025-01-15", "2025-01-20"]),
+        "order_id": [1, 2, 3, 4],
+        "customer": ["A", "A", "B", "B"],
+        "revenue": [100.0, 300.0, 50.0, 50.0],
+        "cancelled": [False] * 4,
+    })
+
+
+def test_customer_value_uses_the_buying_rhythm_of_the_file():
+    t = clv.clv_table(_two_customers())
+    a = t[t["customer"] == "A"].iloc[0]
+    assert a["orders"] == 2 and a["revenue"] == 400.0
+    assert a["avg_order"] == pytest.approx(200.0)
+    months = 31 / 30.44                      # 1 Jan to 1 Feb
+    assert a["months_active"] == pytest.approx(months, rel=1e-6)
+    assert a["orders_per_month"] == pytest.approx(2 / months, rel=1e-6)
+    assert a["clv_12m"] == pytest.approx(200.0 * (2 / months) * 12, rel=1e-6)
+
+
+def test_a_customer_with_one_visit_gets_no_estimate():
+    df = pd.DataFrame({"date": pd.to_datetime(["2025-01-01", "2025-01-01"]),
+                       "order_id": [1, 2], "customer": ["A", "B"],
+                       "revenue": [100.0, 100.0], "cancelled": [False, False]})
+    t = clv.clv_table(df)
+    assert len(t) == 2
+    assert t["clv_12m"].isna().all()
+
+
+def test_the_summary_counts_every_customer_but_estimates_only_where_it_can():
+    s = clv.summary(clv.clv_table(_two_customers()))
+    assert s["customers"] == 2 and s["has_estimate"] is True
+    assert s["median_clv"] > 0
+
+
+def test_no_customer_column_means_no_table():
+    assert clv.clv_table(_sales().drop(columns=["customer"])).empty
+
+
+# ---------------------------------------------------------------- discount outliers
+
+def _discount_days():
+    rows = []
+    for i in range(20):
+        day = pd.Timestamp("2025-03-01") + pd.Timedelta(days=i)
+        share = 0.40 if i == 12 else 0.08          # one day gives away a fifth of the sale
+        rows.append({"date": day, "order_id": i, "revenue": 1000.0, "discount": 1000.0 * share,
+                     "cancelled": False, "customer": f"C{i}"})
+    return pd.DataFrame(rows)
+
+
+def test_a_day_with_a_discount_jump_is_flagged():
+    found = anomaly.discount_outliers(_discount_days())
+    assert len(found) == 1
+    assert found[0].kind == "discount_outlier"
+    assert found[0].value == pytest.approx(40.0)
+    assert found[0].impact < 0                       # money given away beyond the usual share
+    assert found[0].severity in ("medium", "high")
+
+
+def test_steady_discounts_raise_nothing():
+    df = _discount_days()
+    df["discount"] = 80.0
+    assert anomaly.discount_outliers(df) == []
+
+
+def test_without_a_discount_column_there_is_nothing_to_flag():
+    assert anomaly.discount_outliers(_discount_days().drop(columns=["discount"])) == []
+
+
+def test_the_discount_detector_is_part_of_detect_all():
+    df = _discount_days()
+    df["cost"] = df["revenue"] * 0.6
+    kinds = {a.kind for a in anomaly.detect_all(df)}
+    assert "discount_outlier" in kinds
+
+
+def test_the_discount_outlier_reads_as_a_percentage():
+    from waznoun import i18n
+    from waznoun.anomaly import Anomaly
+    a = Anomaly("discount_outlier", pd.Timestamp("2025-03-13"), "", 40.0, 8.0, 4.0, -320.0, "high")
+    title, why = i18n.render_anomaly("en", a, "EGP")
+    assert title == "Discount jump"
+    assert "40" in why and "8" in why and "320" in why
+    assert i18n.render_anomaly("ar", a, "جنيه")[0] != "an_discount_outlier"

@@ -1554,6 +1554,9 @@ def render_anomaly(lang: str, a, currency: str = "") -> tuple[str, str]:
         why = tr(lang, "an_why_price_shift", subject=a.subject, value=fmt_num(a.value, 0), expected=fmt_num(a.expected, 0), score=a.score)
     elif a.kind == "big_order":
         why = tr(lang, "an_why_big_order", subject=a.subject, value=fmt_money(a.value, currency, lang), expected=fmt_money(a.expected, currency, lang))
+    elif a.kind == "discount_outlier":
+        why = tr(lang, "an_why_discount_outlier", value=fmt_pct(a.value, 1, lang), expected=fmt_pct(a.expected, 1, lang),
+                 impact=fmt_money(abs(a.impact), currency, lang))
     elif a.kind == "margin_erosion":
         why = tr(lang, "an_why_margin_erosion", value=fmt_pct(a.value, 1, lang), expected=fmt_pct(a.expected, 1, lang),
                  impact=fmt_money(abs(a.impact), currency, lang))
@@ -2139,4 +2142,71 @@ EN.update({
 
 AR.update({
     "c_discount_share": "نصيب الخصم %",
+})
+
+
+# ---- batch 2: channels, salespeople, discount outliers, break-even, customer value
+EN.update({
+    'an_discount_outlier': 'Discount jump',
+    'an_why_discount_outlier': "That day {value} of the sales was given away as discount, against a usual {expected}. At that day's sales that is about {impact} more than the usual share.",
+    'ch_title': 'Sales channels',
+    'ch_hint': 'Which channel brings the money, and what each one costs you in margin.',
+    'sp_title': 'Salesperson performance',
+    'sp_hint': 'Who brings the money, and whether their sales keep the margin.',
+    'be_title': 'Break-even',
+    'be_hint': 'Type what it costs you to stay open for this period (rent, salaries and so on). The margin comes from the file itself, not from a guess.',
+    'be_fixed': 'Fixed costs for the period',
+    'be_need': 'Revenue needed to break even',
+    'be_actual': 'Revenue in the file',
+    'be_gap': 'Above / below break-even',
+    'be_covered': 'Covered',
+    'be_not_covered': 'Not covered yet',
+    'be_no_cost': 'The file has no cost column, so the margin is unknown and break-even cannot be worked out. Nothing is estimated.',
+    'clv_title': 'What a customer is worth',
+    'clv_hint': 'What each customer brings, how often they come back, and a plain estimate of the next twelve months.',
+    'clv_mean': 'Average customer, next 12 months',
+    'clv_median': 'Typical customer, next 12 months',
+    'clv_top': 'Share of the top 10%',
+    'clv_note': 'An estimate, not a fact: average order value × how often the customer buys, over twelve months. It assumes they keep buying at the same rate.',
+    'clv_table': 'Customers by value',
+    'c_clv_12m': 'Next 12 months',
+    'c_months_active': 'Months active',
+    'c_orders_per_month': 'Orders per month',
+    'c_fixed_costs': 'Fixed costs',
+})
+AR.update({
+    'an_discount_outlier': 'قفزة في الخصم',
+    'an_why_discount_outlier': 'اليوم ده اتنازلت عن {value} من المبيعات كخصم، والمعتاد {expected}. على مبيعات اليوم ده الفرق حوالي {impact} زيادة عن النصيب المعتاد.',
+    'ch_title': 'قنوات البيع',
+    'ch_hint': 'أي قناة بتجيب الفلوس، وكل واحدة بتكلفك قد إيه في الهامش.',
+    'sp_title': 'أداء المندوبين',
+    'sp_hint': 'مين بيجيب الفلوس، ومبيعاته بتحافظ على الهامش ولا لأ.',
+    'be_title': 'نقطة التعادل',
+    'be_hint': 'اكتب تكلفة إنك تفضل شغال في الفترة دي (إيجار ومرتبات وغيره). الهامش بيتحسب من الملف نفسه، مش تخمين.',
+    'be_fixed': 'التكاليف الثابتة للفترة',
+    'be_need': 'الإيراد المطلوب لتغطية التكاليف',
+    'be_actual': 'الإيراد اللي في الملف',
+    'be_gap': 'فوق / تحت نقطة التعادل',
+    'be_covered': 'متغطي',
+    'be_not_covered': 'لسه مش متغطي',
+    'be_no_cost': 'الملف مفيهوش عمود تكلفة، فالهامش مش معروف ونقطة التعادل مش ممكن تتحسب. مفيش أي تقدير هنا.',
+    'clv_title': 'قيمة العميل',
+    'clv_hint': 'كل عميل بيجيب قد إيه، وبيرجع كل قد إيه، وتقدير بسيط للـ12 شهر الجايين.',
+    'clv_mean': 'متوسط العميل، الـ12 شهر الجايين',
+    'clv_median': 'العميل العادي، الـ12 شهر الجايين',
+    'clv_top': 'نصيب أعلى 10%',
+    'clv_note': 'ده تقدير مش حقيقة: متوسط الطلب × معدل الشراء، على 12 شهر. بيفترض إن العميل هيكمل يشتري بنفس المعدل.',
+    'clv_table': 'العملاء حسب القيمة',
+    'c_clv_12m': 'الـ12 شهر الجايين',
+    'c_months_active': 'شهور النشاط',
+    'c_orders_per_month': 'طلبات في الشهر',
+    'c_fixed_costs': 'التكاليف الثابتة',
+})
+
+EN.update({
+    'be_none': 'Type the fixed costs above and the break-even revenue appears here.',
+})
+
+AR.update({
+    'be_none': 'اكتب التكاليف الثابتة فوق وهتلاقي الإيراد المطلوب هنا.',
 })

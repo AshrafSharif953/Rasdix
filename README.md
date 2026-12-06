@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.67.0` · `420 tests` · `Python 3.10+` · `Licence: MIT`
+`Version 0.68.0` · `439 tests` · `Python 3.10+` · `Licence: MIT`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -72,6 +72,10 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 - Targets you type once: revenue, profit, margin, orders or average order, with the gap on the overview.
 - A budget for each month, next to what actually happened; a month with a budget and no sales stays in the table.
 - What the discounts cost: money given away, the margin on discounted sales against sales with no discount, the products where discounts are heaviest, and the rows where a big discount left no profit. The discount never quietly reduces revenue.
+- Sales by channel and by salesperson, when the export carries those columns: revenue, profit, margin, orders, average order and share.
+- Break-even: type what it costs you to stay open and the app says the revenue you need to cover it, using the margin your own file earned. No cost column, no estimate.
+- What a customer is worth over the next twelve months, from how often they actually came back.
+- A day where the discount share jumped well above its usual level, flagged like any other unusual event.
 - A revenue bridge that adds up: volume, price, new products, lost products, with a check that the parts equal the whole.
 - Period comparison over the same customers, the same products and the same weekdays, so an unequal number of Mondays cannot fake a trend.
 - Forecast for the next period with a range and the backtest error behind it, and a plain warning when the history is too short.
@@ -200,7 +204,7 @@ Reviews: if you have used Waznoun, tell us how it went through the [review form]
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 420 tests
+python -m pytest -q                      # 439 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
@@ -249,6 +253,10 @@ Waznoun بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات و
 - **مستهدفات وموازنة**: تكتب المستهدف مرة (إيراد/ربح/هامش/طلبات/متوسط طلب) والفرق بيظهر في النظرة العامة، ولكل شهر موازنة جنب اللي حصل فعلًا.
 - **الخصومات**: الفلوس اللي اتنازلت عنها، والهامش على المبيعات المخصومة مقابل اللي بدون خصم، والمنتجات اللي الخصم فيها أكبر، والسطور اللي خصم كبير سابها من غير ربح — والإيراد مش بيتخصم منه الخصم من غير ما تقول.
 - **ملفات استيراد محفوظة**: ربط الأعمدة اللي عملته مرة بيتحفظ باسم وبيتعرض عليك تاني لما نفس الملف يجي.
+- **قنوات البيع والمندوبين**: إيراد وربح وهامش وطلبات ومتوسط طلب ونصيب كل قناة وكل مندوب، لو الأعمدة موجودة في الملف.
+- **نقطة التعادل**: تكتب تكلفة إنك تفضل شغال، والبرنامج يقولك الإيراد اللي محتاجه لتغطيتها بالهامش اللي ملفك حققه فعلًا. مفيش عمود تكلفة؟ مفيش تقدير.
+- **قيمة العميل**: كل عميل بيجيب قد إيه على مدى 12 شهر، على أساس فعليًا بيرجع كل قد إيه.
+- **قفزة في الخصم**: يوم اتنازلت فيه عن نسبة أكبر بكتير من المعتاد، بتظهر مع الأحداث غير العادية.
 - **بيطلّع تقرير** PDF عربي أو إنجليزي، وإكسل فيه صفحة التغييرات، وأسماء العملاء ممكن تتخفى.
 - **بيقول الحقيقة عن الأرقام**: لو فيه صفوف بعملة تانية مش داخلة في الحساب، أو صفوف ملهاش تكلفة، التقرير بيقول كده بالنص.
 - **بيوريك التسوية قبل التحليل**: الصفوف والإيراد والتكلفة والصافي قبل التنضيف وبعده، جنب بعض، وعدد الصفوف اللي اتشالت ولكل سبب.

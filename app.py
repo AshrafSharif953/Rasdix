@@ -7,6 +7,7 @@ banner, accounts) it is decided by waznoun/webmode.py, never by a separate copy 
 """
 from __future__ import annotations
 
+import html
 import os
 import time
 from pathlib import Path
@@ -28,7 +29,7 @@ from waznoun import charts, cleaning, compare, customers as cust, forecast as fc
 from waznoun import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
 from waznoun import status
 from waznoun import opens
-from waznoun import profiles, targets, discounts
+from waznoun import profiles, targets, discounts, channels, breakeven, clv
 from waznoun import autodash
 from waznoun import dashboards as dash
 from waznoun import products as prod
@@ -557,7 +558,9 @@ def kpi_card(label: str, value: str, delta: float | None = None, sub: str = "", 
     d = ""
     if delta is not None and not (isinstance(delta, float) and np.isnan(delta)):
         cls = "bl-up" if delta > 0 else ("bl-down" if delta < 0 else "bl-flat")
-        d = f'<div class="dlt {cls}"><bdi dir="{_bdi_dir()}">{i18n.fmt_delta(delta)}</bdi> <span class="bl-muted" style="font-weight:500">{sub}</span></div>'
+        d = f'<div class="dlt {cls}"><bdi dir="{_bdi_dir()}">{i18n.fmt_delta(delta)}</bdi> <span class="bl-muted" style="font-weight:500">{html.escape(sub)}</span></div>'
+    elif sub:   # a line under the number with no change to compare it to
+        d = f'<div class="dlt bl-flat"><span class="bl-muted" style="font-weight:500">{html.escape(sub)}</span></div>'
     lab = f'{icons.icon(ic, "bl-ic-k")}{label}' if ic else label
     st.markdown(f'<div class="bl-kpi"><div class="lbl">{lab}</div><div class="val"><bdi dir="{_bdi_dir()}">{value}</bdi></div>{d}</div>', unsafe_allow_html=True)
 
@@ -1411,6 +1414,80 @@ def reconcile_panel(expanded: bool = True):
             st.error(t("rec_bad"))
 
 
+def channel_card(df):
+    """Where the money comes from, when the file carries a channel column."""
+    ch = channels.channel_table(df)
+    if ch.empty:
+        return
+    st.markdown("---")
+    st.subheader(t("ch_title"))
+    st.caption(t("ch_hint"))
+    c1, c2 = st.columns([3, 2])
+    with c1:
+        tbl(ch, money=("revenue", "profit", "aov"), pct=("margin_pct", "share"))
+    with c2:
+        chart(charts.donut(ch, "name", "revenue", t("ch_title"), dark(), rtl()), "ch_donut")
+
+
+def salesperson_card(df):
+    """Who brings the money, when the file carries a salesperson column."""
+    sp = channels.salesperson_table(df)
+    if sp.empty:
+        return
+    st.markdown("---")
+    st.subheader(t("sp_title"))
+    st.caption(t("sp_hint"))
+    tbl(sp, money=("revenue", "profit", "aov"), pct=("margin_pct", "share"))
+    chart(charts.bars(sp, "name", "revenue", t("sp_title"), dark(), rtl(), top=10), "sp_bars")
+
+
+def breakeven_card(df):
+    """How much has to be sold to cover the fixed cost, at the margin this file actually earned."""
+    st.markdown("---")
+    st.subheader(t("be_title"))
+    st.caption(t("be_hint"))
+    cur = targets.fixed_cost()
+    val = st.number_input(t("be_fixed"), value=float(cur), min_value=0.0, step=1000.0, format="%.0f", key="be_fixed_in")
+    if val != cur:
+        targets.set_fixed_cost(val)
+    res = breakeven.analyse(df, val)
+    if not res["has_cost"]:
+        st.caption(t("be_no_cost"))
+        return
+    if not val:
+        st.caption(t("be_none"))
+        return
+    cols = st.columns(3)
+    with cols[0]:
+        kpi_card(t("be_need"), M(res["break_even_revenue"]), None, t("k_margin") + ": " + P(res["margin_pct"]), "money")
+    with cols[1]:
+        kpi_card(t("be_actual"), M(res["actual_revenue"]), None, "", "money")
+    with cols[2]:
+        kpi_card(t("be_gap"), M(res["gap"]), None, t("be_covered") if res["covered"] else t("be_not_covered"), "money")
+
+
+def clv_card(df):
+    """What a customer is worth over the next year, from the file's own buying rhythm."""
+    table = clv.clv_table(df)
+    if table.empty:
+        return
+    s = clv.summary(table)
+    st.markdown("---")
+    st.subheader(t("clv_title"))
+    st.caption(t("clv_hint"))
+    if s["has_estimate"]:
+        cols = st.columns(3)
+        with cols[0]:
+            kpi_card(t("clv_mean"), M(s["mean_clv"]), None, "", "money")
+        with cols[1]:
+            kpi_card(t("clv_median"), M(s["median_clv"]), None, "", "money")
+        with cols[2]:
+            kpi_card(t("clv_top"), P(s["top10_share"]), None, "", "chart")
+    st.caption(t("clv_note"))
+    st.subheader(t("clv_table"))
+    tbl(table.head(15), money=("revenue", "avg_order", "clv_12m"))
+
+
 def _fmt_kpi(key: str, v) -> str:
     if v is None or (isinstance(v, float) and np.isnan(v)):
         return "-"
@@ -1706,6 +1783,9 @@ def page_sales():
     ycol = a2.selectbox(t("y_axis"), [None] + num, index=(num.index("revenue") + 1) if "revenue" in num else 0, key="ac_y")
     chart(charts.auto_chart(df, xcol, ycol, f"{xcol} / {ycol}" if ycol else str(xcol), dark(), rtl()), "s_auto")
     budget_card(frame())
+    channel_card(frame())
+    salesperson_card(frame())
+    breakeven_card(frame())
 
 
 def page_products():
@@ -1868,6 +1948,7 @@ def page_customers():
             chart(charts.bars(cgc, "city", "revenue", t("chart_by_city"), d, r, top=12), "c_city")
         with g2:
             tbl(cg, money=("revenue", "profit"))
+    clv_card(df)
 
 
 def page_insights():

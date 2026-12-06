@@ -1145,3 +1145,36 @@ FR.update({
 FR.update({
     "c_discount_share": "Part de la remise %",
 })
+
+FR.update({
+    'an_discount_outlier': 'Pic de remise',
+    'an_why_discount_outlier': "Ce jour-là, {value} des ventes ont été cédés en remise, contre {expected} d'habitude. Sur les ventes de ce jour, cela fait environ {impact} de plus que d'habitude.",
+    'ch_title': 'Canaux de vente',
+    'ch_hint': "Quel canal apporte l'argent, et ce que chacun coûte en marge.",
+    'sp_title': 'Performance des vendeurs',
+    'sp_hint': "Qui apporte l'argent, et si ses ventes tiennent la marge.",
+    'be_title': 'Seuil de rentabilité',
+    'be_hint': 'Saisissez ce que coûte le fait de rester ouvert sur cette période (loyer, salaires, etc.). La marge vient du fichier.',
+    'be_fixed': 'Charges fixes de la période',
+    'be_need': "Chiffre d'affaires nécessaire pour couvrir les charges",
+    'be_actual': "Chiffre d'affaires du fichier",
+    'be_gap': 'Au-dessus / en dessous du seuil',
+    'be_covered': 'Couvert',
+    'be_not_covered': 'Pas encore couvert',
+    'be_no_cost': "Le fichier n'a pas de colonne de coût : la marge est inconnue et le seuil ne peut pas être calculé. Rien n'est estimé ici.",
+    'clv_title': 'Ce que vaut un client',
+    'clv_hint': 'Ce que chaque client apporte, à quelle fréquence il revient, et une estimation simple des douze prochains mois.',
+    'clv_mean': 'Client moyen, 12 prochains mois',
+    'clv_median': 'Client typique, 12 prochains mois',
+    'clv_top': 'Part du top 10 %',
+    'clv_note': "Une estimation, pas un fait : panier moyen × fréquence d'achat, sur douze mois. Suppose que le client continue au même rythme.",
+    'clv_table': 'Clients par valeur',
+    'c_clv_12m': '12 prochains mois',
+    'c_months_active': 'Mois actifs',
+    'c_orders_per_month': 'Commandes par mois',
+    'c_fixed_costs': 'Charges fixes',
+})
+
+FR.update({
+    'be_none': "Saisissez les charges fixes ci-dessus et le chiffre d'affaires d'équilibre apparaîtra ici.",
+})

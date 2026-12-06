@@ -1150,3 +1150,36 @@ ES.update({
 ES.update({
     "c_discount_share": "Parte del descuento %",
 })
+
+ES.update({
+    'an_discount_outlier': 'Salto en el descuento',
+    'an_why_discount_outlier': 'Ese día se cedió {value} de las ventas como descuento, frente a un {expected} habitual. Con las ventas de ese día son unos {impact} más de lo habitual.',
+    'ch_title': 'Canales de venta',
+    'ch_hint': 'Qué canal trae el dinero y cuánto cuesta cada uno en margen.',
+    'sp_title': 'Rendimiento de vendedores',
+    'sp_hint': 'Quién trae el dinero y si sus ventas mantienen el margen.',
+    'be_title': 'Punto de equilibrio',
+    'be_hint': 'Escriba lo que cuesta mantenerse abierto en este periodo (alquiler, salarios, etc.). El margen sale del propio archivo.',
+    'be_fixed': 'Costes fijos del periodo',
+    'be_need': 'Ingresos necesarios para cubrir los costes',
+    'be_actual': 'Ingresos del archivo',
+    'be_gap': 'Por encima / por debajo del equilibrio',
+    'be_covered': 'Cubierto',
+    'be_not_covered': 'Aún no cubierto',
+    'be_no_cost': 'El archivo no tiene columna de coste, así que el margen es desconocido y el equilibrio no se puede calcular. Aquí no se estima nada.',
+    'clv_title': 'Cuánto vale un cliente',
+    'clv_hint': 'Lo que aporta cada cliente, cada cuánto vuelve y una estimación simple de los próximos doce meses.',
+    'clv_mean': 'Cliente medio, próximos 12 meses',
+    'clv_median': 'Cliente típico, próximos 12 meses',
+    'clv_top': 'Parte del 10% mejor',
+    'clv_note': 'Es una estimación, no un hecho: valor medio del pedido × frecuencia de compra, en doce meses. Supone que el cliente sigue comprando al mismo ritmo.',
+    'clv_table': 'Clientes por valor',
+    'c_clv_12m': 'Próximos 12 meses',
+    'c_months_active': 'Meses activo',
+    'c_orders_per_month': 'Pedidos por mes',
+    'c_fixed_costs': 'Costes fijos',
+})
+
+ES.update({
+    'be_none': 'Escriba los costes fijos arriba y aquí aparecerá el ingreso de equilibrio.',
+})

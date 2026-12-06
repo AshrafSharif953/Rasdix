@@ -1150,3 +1150,36 @@ TR.update({
 TR.update({
     "c_discount_share": "İndirim payı %",
 })
+
+TR.update({
+    'an_discount_outlier': 'İndirim sıçraması',
+    'an_why_discount_outlier': 'O gün satışların {value} kadarı indirim olarak verildi, normalde {expected}. O günün satışlarında bu normalin yaklaşık {impact} üzerinde.',
+    'ch_title': 'Satış kanalları',
+    'ch_hint': 'Hangi kanal parayı getiriyor ve her biri marjdan ne kadar götürüyor.',
+    'sp_title': 'Satış temsilcisi performansı',
+    'sp_hint': 'Kim parayı getiriyor ve satışları marjı koruyor mu.',
+    'be_title': 'Başabaş noktası',
+    'be_hint': 'Bu dönemde açık kalmanın maliyetini yazın (kira, maaşlar vb.). Marj dosyanın kendisinden gelir.',
+    'be_fixed': 'Dönemin sabit maliyetleri',
+    'be_need': 'Maliyetleri karşılamak için gereken ciro',
+    'be_actual': 'Dosyadaki ciro',
+    'be_gap': 'Başabaşın üstünde / altında',
+    'be_covered': 'Karşılandı',
+    'be_not_covered': 'Henüz karşılanmadı',
+    'be_no_cost': 'Dosyada maliyet sütunu yok; marj bilinmiyor ve başabaş hesaplanamıyor. Burada hiçbir tahmin yapılmaz.',
+    'clv_title': 'Bir müşteri ne değer',
+    'clv_hint': 'Her müşterinin getirdiği para, ne sıklıkla geri geldiği ve önümüzdeki on iki ay için basit bir tahmin.',
+    'clv_mean': 'Ortalama müşteri, önümüzdeki 12 ay',
+    'clv_median': 'Tipik müşteri, önümüzdeki 12 ay',
+    'clv_top': "En iyi %10'un payı",
+    'clv_note': 'Bir tahmin, gerçek değil: ortalama sepet × satın alma sıklığı, on iki ay boyunca. Müşterinin aynı hızda almaya devam ettiğini varsayar.',
+    'clv_table': 'Değere göre müşteriler',
+    'c_clv_12m': 'Önümüzdeki 12 ay',
+    'c_months_active': 'Aktif ay',
+    'c_orders_per_month': 'Aylık sipariş',
+    'c_fixed_costs': 'Sabit maliyetler',
+})
+
+TR.update({
+    'be_none': 'Yukarıya sabit maliyetleri yazın, başa baş cirosu burada görünecek.',
+})

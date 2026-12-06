@@ -189,9 +189,38 @@ def margin_erosion(df: pd.DataFrame, min_points: float = 3.0, window: int = 3) -
     return [Anomaly("margin_erosion", recent.index[-1], "profit", m_now, m_before, drop, -lost, sev)]
 
 
+def discount_outliers(df: pd.DataFrame, z_cut: float = 3.5, min_share: float = 10.0) -> list[Anomaly]:
+    """Days where the share of the sale given away jumped well above its usual level.
+
+    A discount column makes this visible: the revenue line can look healthy on a day when a fifth of it
+    was given away. Measured as the discount share of the day's sales, against the typical day, so a day
+    that simply sold more does not raise a flag on its own.
+    """
+    live = df[~df["cancelled"]] if "cancelled" in df else df
+    if live.empty or "discount" not in live or "revenue" not in live or "date" not in live:
+        return []
+    d = live[(live["revenue"] > 0) & live["date"].notna()]
+    if d.empty:
+        return []
+    daily = d.groupby("date").agg(discount=("discount", "sum"), revenue=("revenue", "sum"))
+    daily = daily[daily["revenue"] > 0]
+    if len(daily) < 10:
+        return []
+    daily["share"] = daily["discount"].fillna(0) / daily["revenue"] * 100
+    z = _robust_z(daily["share"])
+    usual = float(daily["share"].median())
+    out = []
+    for day, row in daily[(z >= z_cut) & (daily["share"] >= min_share)].iterrows():
+        extra = (float(row["share"]) - usual) / 100 * float(row["revenue"])
+        out.append(Anomaly("discount_outlier", day, "", float(row["share"]), usual, float(z.loc[day]), -extra,
+                           "high" if float(z.loc[day]) >= 6 else "medium"))
+    return out
+
+
 def detect_all(df: pd.DataFrame) -> list[Anomaly]:
     res = daily_revenue_anomalies(df) + cancellation_anomalies(df) + order_value_outliers(df) + price_shift_anomalies(df)
     res += segment_changes(df, "city") + segment_changes(df, "category")
     res += margin_erosion(df)
+    res += discount_outliers(df)
     order = {"high": 0, "medium": 1, "low": 2}
     return sorted(res, key=lambda a: (order[a.severity], -abs(a.impact)))
