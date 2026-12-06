@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Waznoun — هوية التقرير</title>
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+@font-face{font-family:'Alexandria';src:url('../fonts/Alexandria.ttf');font-weight:100 900}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-Regular.ttf');font-weight:400}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-Bold.ttf');font-weight:700}
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans.ttf');font-weight:100 900}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#EDE7DA;font-family:var(--wz-font-text);color:var(--wz-ink)}
+.page{width:210mm;height:297mm;background:#FFFDF7;margin:0 auto;position:relative;display:flex;flex-direction:column;page-break-after:always}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:11mm 16mm 5mm;border-bottom:2px solid var(--wz-brand)}
+.hdr .brand{display:flex;align-items:center;gap:9px}
+.hdr .brand img{height:26px}
+.hdr .title{font-size:11pt;font-weight:600}
+.hdr .meta{font-family:var(--wz-font-num);font-size:8.5pt;color:var(--wz-muted);text-align:left;line-height:1.5}
+.body{padding:9mm 16mm 0;flex:1}
+.ftr{display:flex;align-items:center;justify-content:space-between;padding:5mm 16mm 8mm;border-top:1px solid var(--wz-line);font-family:var(--wz-font-num);font-size:8pt;color:var(--wz-muted)}
+.ftr .l{display:flex;gap:14px}
+h1{font-family:var(--wz-font-display);font-size:20pt;margin:0 0 3mm;line-height:1.25}
+h2{font-family:var(--wz-font-display);font-size:11.5pt;margin:8mm 0 2.5mm}
+p{font-size:10pt;line-height:1.85;color:#2C3A34;margin:0 0 3mm}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:4mm 0 2mm}
+.kpi{border:1px solid var(--wz-line);border-radius:3mm;padding:4mm}
+.kpi small{font-family:var(--wz-font-num);font-size:7pt;letter-spacing:.1em;text-transform:uppercase;color:var(--wz-muted)}
+.kpi b{display:block;font-family:var(--wz-font-num);font-size:15pt;font-weight:600;margin-top:1mm}
+.kpi i{font-family:var(--wz-font-num);font-style:normal;font-size:8pt;color:var(--wz-ok)}
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th{text-align:right;font-size:8pt;color:var(--wz-muted);font-weight:600;padding:2mm 2.5mm;border-bottom:1px solid var(--wz-line)}
+td{padding:2.4mm 2.5mm;border-bottom:1px solid var(--wz-line);font-family:var(--wz-font-num)}
+td.t{font-family:var(--wz-font-text)}
+.callout{background:#F6F1E6;border-right:3px solid var(--wz-accent);padding:4mm 5mm;border-radius:2mm;font-size:9.5pt;line-height:1.8;margin:4mm 0}
+.note{font-size:8pt;color:var(--wz-muted)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hdr">
+    <div class="brand"><img src="../logos/waznoun-icon.svg" alt=""><div><div class="title">تقرير المبيعات · الربع الرابع</div><div class="note">شركة تجريبية — بيانات وهمية</div></div></div>
+    <div class="meta">Q4 2026<br>2026-12-06</div>
+  </div>
+  <div class="body">
+    <h1>ملخص تنفيذي</h1>
+    <p>الإيراد زاد ١٢٪ عن الربع اللي فات، والهامش اتحسّن نقطتين. الخسارة الأكبر جاية من ٣ أصناف بتمثّل ٤١٪ من الإرجاع، واثنين منهم هامشهم سالب من شهرين. الأرقام دي محسوبة بعد التنظيف، وكل تغيير مكتوب في صفحة "التغييرات" في آخر التقرير.</p>
+    <div class="kpis">
+      <div class="kpi"><small>Revenue</small><b dir="ltr">1,284,500</b><i dir="ltr">▲ 12.4%</i></div>
+      <div class="kpi"><small>Gross profit</small><b dir="ltr">403,320</b><i dir="ltr">▲ 18.1%</i></div>
+      <div class="kpi"><small>Margin</small><b dir="ltr">31.4%</b><i dir="ltr">▲ 2.1 pts</i></div>
+      <div class="kpi"><small>Lost SKUs</small><b dir="ltr">9</b><i dir="ltr" style="color:var(--wz-bad)">▼ 3.1%</i></div>
+    </div>
+    <h2>الأصناف اللي عليها قرار</h2>
+    <table>
+      <thead><tr><th>المنتج</th><th>الوحدات</th><th>الإيراد</th><th>الهامش</th><th>التغيير</th></tr></thead>
+      <tbody>
+        <tr><td class="t">منتج أ</td><td dir="ltr">1,204</td><td dir="ltr">412,300</td><td dir="ltr">34.2%</td><td dir="ltr">▲ 6.2%</td></tr>
+        <tr><td class="t">منتج ب</td><td dir="ltr">860</td><td dir="ltr">204,120</td><td dir="ltr">12.8%</td><td dir="ltr">▼ 1.4%</td></tr>
+        <tr><td class="t">منتج ج</td><td dir="ltr">412</td><td dir="ltr">88,400</td><td dir="ltr">−3.1%</td><td dir="ltr">▼ 9.8%</td></tr>
+        <tr><td class="t">منتج د</td><td dir="ltr">308</td><td dir="ltr">61,900</td><td dir="ltr">21.6%</td><td dir="ltr">▲ 2.0%</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><b>ملاحظة على البيانات:</b> ٤٢ صف اتشالوا لعدم وجود تاريخ، و١٧ اسم منتج اتوحّدوا في ٦ أسماء. التسوية الكاملة في صفحة التغييرات.</div>
+    <h2>الإيراد خلال السنة</h2>
+    <svg viewBox="0 0 640 170" width="100%" height="150">
+      <g stroke="#E2D9C6"><line x1="0" y1="30" x2="640" y2="30"/><line x1="0" y1="80" x2="640" y2="80"/><line x1="0" y1="130" x2="640" y2="130"/></g>
+      <g fill="#0E3B2E"><rect x="30" y="86" width="44" height="84" rx="3"/><rect x="118" y="66" width="44" height="104" rx="3"/><rect x="206" y="76" width="44" height="94" rx="3"/><rect x="294" y="46" width="44" height="124" rx="3"/></g>
+      <rect x="382" y="36" width="44" height="134" rx="3" fill="#C9A24B"/>
+      <g fill="#0E3B2E"><rect x="470" y="56" width="44" height="114" rx="3"/></g>
+      <g fill="#5C6B62" font-family="IBM Plex Sans" font-size="11" text-anchor="middle"><text x="52" y="164">Q1</text><text x="140" y="164">Q2</text><text x="228" y="164">Q3</text><text x="316" y="164">Q4</text><text x="404" y="164">هدف</text><text x="492" y="164">توقّع</text></g>
+    </svg>
+  </div>
+  <div class="ftr">
+    <div class="l"><span>Waznoun</span><span>تقرير داخلي</span><span>شركة تجريبية</span></div>
+    <div>صفحة 3 من 12</div>
+  </div>
+</div>
+</body>
+</html>

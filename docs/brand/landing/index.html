@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waznoun — تقرير مبيعات جاهز من ملف Excel</title>
+<meta name="description" content="أداة مجانية بتقرا ملف مبيعات Excel أو CSV وتطلع تقرير عربي جاهز للإدارة: إيه اللي بيبيع، مين بطّل يشترى، والفرق بين الشهرين. تشتغل أوفلاين.">
+<meta name="theme-color" content="#0E3B2E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Waznoun — تقرير مبيعات جاهز من ملف Excel">
+<meta property="og:description" content="ملف مبيعات فوضوي بيدخل، وتقرير جاهز للإدارة بيطلع. أوفلاين على ويندوز، عربي أولًا، مجاني بالكامل.">
+<meta property="og:image" content="social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../logos/waznoun-icon-64.png">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+@font-face{font-family:'Alexandria';src:url('../fonts/Alexandria.ttf');font-weight:100 900;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-Regular.ttf');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-SemiBold.ttf');font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';src:url('../fonts/IBMPlexSansArabic-Bold.ttf');font-weight:700;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('../fonts/IBMPlexSans.ttf');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wz-paper);color:var(--wz-ink);font-family:var(--wz-font-text);font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--wz-brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,241,230,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--wz-line)}
+nav .inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1120px;margin:0 auto;padding:0 24px}
+nav img{height:38px;display:block}
+nav .links{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--wz-muted)}
+nav .links a{color:var(--wz-muted)}
+nav .links a:hover{color:var(--wz-brand);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding:12px 22px;border-radius:var(--wz-r-md);border:1px solid transparent;transition:.16s}
+.btn-primary{background:var(--wz-brand);color:#fff}
+.btn-primary:hover{background:var(--wz-brand-hover);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--wz-ink);border-color:var(--wz-line)}
+.btn-ghost:hover{border-color:var(--wz-brand);text-decoration:none}
+.btn-on-dark{background:var(--wz-accent);color:#1B1408}
+.btn-on-dark:hover{background:#D8B25C;text-decoration:none}
+.hero{background:var(--wz-brand);color:#F2EEE2;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 420px at 85% -10%, rgba(201,162,75,.22), transparent 60%),
+  radial-gradient(600px 300px at 10% 110%, rgba(127,160,143,.18), transparent 60%)}
+.hero .inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:76px 0 84px}
+.eyebrow{font-family:var(--wz-font-num);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#C9A24B;font-weight:600}
+h1{font-family:var(--wz-font-display);font-weight:700;font-size:58px;line-height:1.15;margin:16px 0 0;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--wz-accent)}
+.hero p.sub{font-size:17px;line-height:1.9;color:#D9D3C4;margin:20px 0 0;max-width:52ch}
+.hero .cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero .meta{display:flex;gap:18px;margin-top:22px;font-size:13px;color:#B9C4BA;flex-wrap:wrap}
+.hero .meta span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--wz-accent);display:inline-block}
+/* report mock */
+.mock{background:#FFFDF7;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.28);overflow:hidden;transform:rotate(-.6deg)}
+.mock .head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:2px solid var(--wz-brand)}
+.mock .head .t{font-size:12px;font-weight:600;color:var(--wz-ink)}
+.mock .head .q{font-family:var(--wz-font-num);font-size:11px;color:var(--wz-muted)}
+.mock .body{padding:16px 18px}
+.mock .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mock .kpi{background:#F6F1E6;border-radius:9px;padding:9px 10px}
+.mock .kpi b{display:block;font-family:var(--wz-font-num);font-size:16px;font-weight:600;color:var(--wz-ink);margin-top:2px}
+.mock .kpi small{font-family:var(--wz-font-num);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--wz-muted)}
+.mock .foot{display:flex;justify-content:space-between;padding:9px 18px;border-top:1px solid var(--wz-line);font-family:var(--wz-font-num);font-size:9px;color:var(--wz-muted)}
+.mock .tag{position:absolute;top:-12px;left:14px;background:#0F211C;color:#F2EEE2;font-size:10px;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+section{padding:88px 0}
+.sec-lbl{font-family:var(--wz-font-num);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--wz-muted);font-weight:600}
+h2{font-family:var(--wz-font-display);font-weight:700;font-size:36px;line-height:1.25;margin:12px 0 0}
+h2 + p.lead{font-size:17px;color:var(--wz-muted);max-width:62ch;margin:14px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.card{background:var(--wz-card);border:1px solid var(--wz-line);border-radius:var(--wz-r-lg);padding:24px}
+.card h3{font-family:var(--wz-font-display);font-weight:600;font-size:17px;margin:0 0 8px}
+.card p{margin:0;color:var(--wz-muted);font-size:14.5px;line-height:1.85}
+.card .n{font-family:var(--wz-font-num);font-size:12px;color:var(--wz-accent-ink);font-weight:600;letter-spacing:.1em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--wz-line);border-radius:var(--wz-r-lg);overflow:hidden;background:var(--wz-card)}
+.step{padding:28px 24px;border-left:1px solid var(--wz-line)}
+.step:first-child{border-left:0}
+.step .k{font-family:var(--wz-font-num);font-size:12px;color:var(--wz-muted);letter-spacing:.14em}
+.step h3{font-family:var(--wz-font-display);font-size:18px;font-weight:600;margin:10px 0 6px}
+.step p{margin:0;color:var(--wz-muted);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.list{list-style:none;padding:0;margin:24px 0 0}
+.list li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--wz-line);font-size:15px}
+.list li:last-child{border-bottom:0}
+.tick{flex:none;width:20px;height:20px;border-radius:50%;background:var(--wz-brand-soft);color:var(--wz-brand);display:grid;place-items:center;font-size:11px;margin-top:4px}
+.dark-sec{background:#0B1815;color:#E9E4D8}
+.dark-sec h2{color:#F2EEE2}
+.dark-sec p.lead,.dark-sec .card p{color:#9FB0A6}
+.dark-sec .card{background:#10231D;border-color:#223A32}
+.dark-sec .card h3{color:#F2EEE2}
+.dark-sec .list li{border-color:#223A32}
+.dark-sec .tick{background:#16342B;color:#7FA08F}
+.dark-sec a{color:#D8B25C}
+.dark-sec a.btn-on-dark,.dark-sec a.btn-on-dark:visited{color:#1B1408}
+.faq{margin-top:32px;border-top:1px solid var(--wz-line)}
+details{border-bottom:1px solid var(--wz-line);padding:18px 0}
+summary{font-weight:600;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--wz-accent-ink);font-family:var(--wz-font-num);font-size:20px}
+details[open] summary:after{content:"–"}
+details p{margin:12px 0 0;color:var(--wz-muted);font-size:15px;max-width:80ch}
+footer{background:#0B1815;color:#9FB0A6;padding:56px 0 40px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{color:#F2EEE2;font-family:var(--wz-font-display);font-size:15px;margin:0 0 12px}
+footer a{color:#9FB0A6;display:block;padding:4px 0}
+footer a:hover{color:#D8B25C;text-decoration:none}
+footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-size:12.5px;color:#6F8479}
+.en{direction:ltr;text-align:left;background:#FFFDF7;border-top:1px solid var(--wz-line)}
+.en h2,.en h3{font-family:var(--wz-font-display)}
+.en p{color:var(--wz-muted)}
+@media (max-width:900px){
+  .hero .inner,.split{grid-template-columns:1fr;gap:36px}
+  h1{font-size:40px} h2{font-size:28px}
+  .grid3,.grid4,.steps,footer .cols{grid-template-columns:1fr}
+  .step{border-left:0;border-top:1px solid var(--wz-line)}
+  nav .links{display:none}
+}
+</style>
+<link rel="preload" href="../fonts/Alexandria.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexSansArabic-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Waznoun",
+   "alternateName": "وَزْنون",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Sales analytics",
+   "operatingSystem": "Windows 10, Windows 11",
+   "inLanguage": "ar",
+   "isAccessibleForFree": true,
+   "url": "https://ashrafsharif953.github.io/Waznoun/",
+   "downloadUrl": "https://github.com/AshrafSharif953/Waznoun/releases/latest",
+   "license": "https://github.com/AshrafSharif953/Waznoun/blob/main/LICENSE",
+   "description": "أداة مجانية بتقرا ملف مبيعات Excel أو CSV وتطلع تقرير عربي جاهز للإدارة: إيراد وهامش، أصناف خاسرة، عملاء بطّلوا يشتروا، والفرق بين الشهرين. تشتغل أوفلاين على ويندوز."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "بيشتغل من غير إنترنت؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه. نسخة ويندوز بتشتغل أوفلاين بالكامل: مفيش حساب، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النت مطلوب بس وقت التنزيل."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بياخد ملف إيه؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ملف مبيعات Excel (.xlsx) أو CSV، أو اتصال قراءة فقط بقاعدة بيانات SQL. الأعمدة المتوقعة: تاريخ، صنف، كمية، وسعر أو إيراد — وعميل لو موجود."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "فيه نسخة مدفوعة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. مجاني بالكامل للاستخدام الداخلي في أي شركة: مفيش اشتراك ولا نسخة مدفوعة ولا حد أقصى. الترخيص بيمنع إعادة البيع أو إعادة التوزيع باسم تاني."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بياناتي بتروح فين؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بتفضل على جهازك. نسخة ويندوز مش بترفع الملف لأي سيرفر، وبيبعت عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) من غير أي تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav><div class="inner">
+  <a href="#top"><img src="../logos/waznoun-horizontal-ar.svg" alt="وَزْنون"></a>
+  <div class="links">
+    <a href="#how">إزاي بيشتغل</a>
+    <a href="#what">اللي بيطلعه</a>
+    <a href="#who">لمين</a>
+    <a href="#privacy">الخصوصية</a>
+    <a href="#faq">أسئلة</a>
+  </div>
+  <!-- روابط الريبو: الاسم اتغيّر لـ Waznoun (اتأكد من GitHub API في ٦ ديسمبر). -->
+  <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">نزّل نسخة ويندوز</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap"><div class="inner">
+  <div>
+    <div class="eyebrow">Sales analytics for companies · أوفلاين على ويندوز</div>
+    <h1>تقرير مبيعات جاهز من ملف <em>Excel</em>.</h1>
+    <p class="nameline" style="font-size:16px;color:#D8B863;margin-top:12px;font-weight:600">أرقامك ليها وزن — وَزْنون من الوزن: مفيش رقم بيدخل التقرير قبل ما يتوزّن ويتطابق.</p>
+    <p class="sub">ملف مبيعات فوضوي بيدخل، وتقرير جاهز للإدارة بيطلع: إيراد وهامش، الأصناف اللي بتخسر، العملاء اللي بطّلوا يشتروا، والفرق بين الشهرين — كله على جهاز الشركة.</p>
+    <div class="cta">
+      <a class="btn btn-on-dark" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">نزّل نسخة ويندوز</a>
+      <a class="btn" style="color:#F2EEE2;border-color:rgba(242,238,226,.35)" href="https://waznoun-app.onrender.com/">جرّبه أونلاين</a>
+    </div>
+    <div style="margin-top:16px;font-size:14.5px;color:#E9E4D8;display:flex;align-items:center;gap:8px"><span style="color:#C9A24B">✓</span>مجاني بالكامل، بدون حساب، والملف مش بيطلع من جهازك.</div>
+    <div class="meta">
+      <span><i class="dot"></i>عربي أولًا + ٤ لغات</span>
+      <span><i class="dot"></i>PDF و Excel</span>
+      <span><i class="dot"></i>ويندوز ١٠ و ١١</span>
+    </div>
+  </div>
+  <div style="position:relative">
+    <div class="mock">
+      <div class="head"><div style="display:flex;align-items:center;gap:9px"><img src="../logos/waznoun-icon.svg" style="height:20px" alt=""><span class="t">تقرير المبيعات · الربع الرابع</span></div><span class="q" dir="ltr">Q4 2026</span></div>
+      <div class="body">
+        <div class="kpis">
+          <div class="kpi"><small>Revenue</small><b dir="ltr">1.28M</b></div>
+          <div class="kpi"><small>Margin</small><b dir="ltr" style="color:#6B5320">31.4%</b></div>
+          <div class="kpi"><small>Lost SKUs</small><b dir="ltr">9</b></div>
+        </div>
+        <svg viewBox="0 0 320 96" width="100%" height="96" style="margin-top:10px">
+          <g stroke="#E2D9C6"><line x1="0" y1="24" x2="320" y2="24"/><line x1="0" y1="56" x2="320" y2="56"/><line x1="0" y1="88" x2="320" y2="88"/></g>
+          <g fill="#0E3B2E"><rect x="14" y="52" width="18" height="36" rx="2"/><rect x="58" y="40" width="18" height="48" rx="2"/><rect x="102" y="46" width="18" height="42" rx="2"/><rect x="146" y="28" width="18" height="60" rx="2"/></g>
+          <rect x="190" y="20" width="18" height="68" rx="2" fill="#C9A24B"/>
+          <g fill="#0E3B2E"><rect x="234" y="36" width="18" height="52" rx="2"/></g>
+          <g fill="#5C6B62" font-family="IBM Plex Sans" font-size="8" text-anchor="middle"><text x="23" y="95">Q1</text><text x="67" y="95">Q2</text><text x="111" y="95">Q3</text><text x="155" y="95">Q4</text><text x="199" y="95">هدف</text><text x="243" y="95">توقّع</text></g>
+        </svg>
+        <div style="margin-top:10px;border-top:1px solid #E2D9C6;padding-top:8px;font-size:10.5px;color:#5C6B62;line-height:1.7">ملخص تنفيذي: الإيراد زاد ١٢٪ عن الربع اللي فات، والهامش اتحسّن نقطتين، و٣ أصناف بتخسر.</div>
+      </div>
+      <div class="foot"><span>Waznoun · تقرير داخلي</span><span>صفحة ٣ من ١٢</span></div>
+    </div>
+    <div style="text-align:center;font-size:11px;color:#9FB0A6;margin-top:14px">عيّنة ببيانات تجريبية — مش بيانات شركة حقيقية</div>
+  </div>
+</div></div></header>
+
+<section id="problem"><div class="wrap">
+  <div class="sec-lbl">01 — المشكلة</div>
+  <h2>الملف موجود، لكن الرقم مش جاهز</h2>
+  <p class="lead">كل شركة عندها آلاف الصفوف من المبيعات في إكسل أو من نظامها. المشكلة مش في البيانات، المشكلة إن حد لازم يقعد يظبطها قبل أي قرار.</p>
+  <div class="grid3">
+    <div class="card"><div class="n">01</div><h3>نفس الحاجة بألف اسم</h3><p>منتج واحد مكتوب بثلاث طرق، عميل بنسختين، عمود اسمه مرة "المنتج" ومرة "الصنف". أي حساب قبل التنظيف بيطلع غلط.</p></div>
+    <div class="card"><div class="n">02</div><h3>تواريخ وعملات ملخبطة</h3><p>تواريخ مكتوبة بصيغ مختلفة، أرقام عربية وأرقام لاتينية، وعملات متعددة في نفس الملف. المجموع بيبان صح وهو مش صح.</p></div>
+    <div class="card"><div class="n">03</div><h3>الرقم مش مضمون</h3><p>وبعد أيام شغل، أول سؤال في الاجتماع بيكون: الرقم ده جاي منين؟ ومحدش يقدر يجاوب بسرعة.</p></div>
+  </div>
+</div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+  <div class="sec-lbl">02 — إزاي بيشتغل</div>
+  <h2>ثلاث خطوات، والملف مايطلعش من الشركة</h2>
+  <div class="steps">
+    <div class="step"><div class="k">STEP 01</div><h3>ارفع الملف</h3><p>Excel أو CSV زي ما هو، أو وصّل قاعدة بيانات SQL للقراءة بس. مفيش قالب إجباري.</p></div>
+    <div class="step"><div class="k">STEP 02</div><h3>شوف اللي اتغيّر</h3><p>سجل تنظيف بيقول بالظبط: غيّر إيه، في أي عمود، وكام صف — مع لوحة تسوية للأرقام قبل وبعد.</p></div>
+    <div class="step"><div class="k">STEP 03</div><h3>صدّر التقرير</h3><p>PDF عربي أو إنجليزي، وExcel فيه صفحة التغييرات. جاهز للاجتماع، وممكن تخفي أسماء العملاء.</p></div>
+  </div>
+</div></section>
+
+<section id="what" class="dark-sec"><div class="wrap">
+  <div class="sec-lbl" style="color:#7FA08F">03 — اللي بيطلعه</div>
+  <h2>التقرير اللي بيتفتح في الاجتماع</h2>
+  <p class="lead">مش داشبورد محتاج إعداد. ورقة واحدة بتجاوب على الأسئلة اللي بتتسأل فعلًا.</p>
+  <div class="grid4">
+    <div class="card"><h3>نظرة عامة</h3><p>إيراد وربح وهامش، ومقارنة بالفترة اللي فاتت، ومؤشر صحة الأعمال مع تفسير جانبه.</p></div>
+    <div class="card"><h3>منتجات</h3><p>الأصناف اللي بتكسب، اللي بتخسر، واللي بيقلّ — مرتبة بالفلوس مش بالكمية.</p></div>
+    <div class="card"><h3>عملاء</h3><p>اللي رجعوا، اللي سابوا، والجداد. وقيمة العميل على مدار الفترة.</p></div>
+    <div class="card"><h3>توقّع</h3><p>توقّع للفترة الجاية بمدى واضح، ومعاه خطأ الاختبار — عشان تعرف تثق فيه قد إيه.</p></div>
+  </div>
+  <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
+    <a class="btn btn-on-dark" href="https://github.com/AshrafSharif953/Waznoun/issues/new">أي مشكلة أو اقتراح</a>
+    <a class="btn" style="color:#E9E4D8;border-color:#223A32" href="#faq">أسئلة قبل ما تجرّب</a>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap"><div class="split">
+  <div>
+    <div class="sec-lbl">04 — لمين</div>
+    <h2>شركات صغيرة، متوسطة، وكبيرة</h2>
+    <p class="lead">اللي عندهم بيانات مبيعات، ومش عايزين يبنوا مشروع BI كامل ويستنوا شهور عشان يشوفوا أرقامهم.</p>
+    <ul class="list">
+      <li><span class="tick">✓</span><span>مدير مبيعات عايز يعرف مين بيكسب ومين بيخسر قبل الاجتماع.</span></li>
+      <li><span class="tick">✓</span><span>فريق مالية عايز رقم واحد متسق مع تسوية واضحة.</span></li>
+      <li><span class="tick">✓</span><span>عمليات وإدارة عايزين مقارنة فروع وشهور من غير طلبات جديدة للـIT.</span></li>
+      <li><span class="tick">✓</span><span>محلل أعمال عايز يبدأ من ملف جاهز بدل ما يكتب سكربتات تنظيف كل شهر.</span></li>
+    </ul>
+  </div>
+  <div class="card" style="padding:28px">
+    <div class="sec-lbl">بيشتغل مع</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;font-size:14px">
+      <div>Excel · CSV</div><div>SQL Server · MySQL</div><div>PostgreSQL · SQLite</div><div>Google Sheets</div>
+    </div>
+    <div style="border-top:1px solid var(--wz-line);margin:20px 0 0;padding-top:16px;font-size:13.5px;color:var(--wz-muted)">ملفات عربية بترميز قديم، أرقام هندية، وتواريخ بصيغ مختلفة — كلها متغطية، ومكتوب في التقرير إيه اللي اتغيّر.</div>
+  </div>
+</div></div></section>
+
+<section id="privacy" style="padding-top:0"><div class="wrap">
+  <div class="card" style="background:var(--wz-brand);border:0;color:#F2EEE2;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center">
+    <div>
+      <div class="sec-lbl" style="color:#C9A24B">05 — الخصوصية</div>
+      <h2 style="color:#F2EEE2;font-size:30px">الملف بيفضل على جهازك</h2>
+      <p style="color:#D9D3C4;margin:14px 0 0;font-size:15.5px">نسخة ويندوز بتشتغل أوفلاين: مفيش حساب سحابي، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة.</p>
+    </div>
+    <ul class="list" style="margin:0">
+      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">✓</span>بيشتغل من غير إنترنت</li>
+      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">✓</span>مفتوح المصدر، تقدر تراجع الكود</li>
+      <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">✓</span>مجاني للاستخدام الداخلي في الشركات</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="sec-lbl">06 — أسئلة</div>
+  <h2>قبل ما تنزّل</h2>
+  <div class="faq">
+    <details open><summary>بيشتغل من غير إنترنت؟</summary><p>أيوه. نسخة ويندوز بتشتغل أوفلاين بالكامل: مفيش حساب، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النت مطلوب بس وقت التنزيل.</p></details>
+    <details><summary>بياخد ملف إيه؟</summary><p>ملف مبيعات Excel (.xlsx) أو CSV، أو اتصال قراءة فقط بقاعدة بيانات SQL. الأعمدة المتوقعة: تاريخ، صنف، كمية، وسعر أو إيراد — وعميل لو موجود.</p></details>
+    <details><summary>فيه نسخة مدفوعة؟</summary><p>لأ. مجاني بالكامل للاستخدام الداخلي في أي شركة: مفيش اشتراك ولا نسخة مدفوعة ولا حد أقصى. الترخيص بيمنع إعادة البيع أو إعادة التوزيع باسم تاني.</p></details>
+    <details><summary>بياناتي بتروح فين؟</summary><p>بتفضل على جهازك. نسخة ويندوز مش بترفع الملف لأي سيرفر، وبيبعت عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) من غير أي تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة.</p></details>
+    <details><summary>الملف مش موقّع رقميًا — يعني إيه؟</summary><p>ويندوز هيطلع تحذير SmartScreen أول مرة ("Windows protected your PC"). اضغط <b>More info</b> ثم <b>Run anyway</b>. الكود مفتوح وبناء النسخة بيحصل على GitHub، وتقدر تتأكد بنفسك قبل التشغيل.</p></details></div>
+  <div class="card" style="margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div>
+      <div style="font-weight:700;font-size:19px">جرّبه على جهازك</div>
+      <div style="font-size:14px;color:var(--wz-muted);margin-top:4px">نسخة ويندوز، أوفلاين، مجانية بالكامل.</div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">حمّل نسخة ويندوز</a>
+      <a class="btn btn-ghost" href="https://github.com/AshrafSharif953/Waznoun/issues/new">ابعت رأيك</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="en"><div class="wrap" style="padding:64px 24px">
+  <div class="sec-lbl">Waznoun in English</div>
+  <h2 style="margin-top:10px">Your numbers, with weight behind them</h2>
+  <p style="max-width:70ch;margin-top:14px">Waznoun reads a company's messy sales export (Excel, CSV, or a read-only SQL connection), cleans it, shows exactly what changed, and produces a report you can hand to management: revenue, profit and margin, the products that make money and the ones that lose it, customers who returned and customers who left, and a forecast with its own error estimate. Arabic-first (RTL), with English, French, Spanish and Turkish; PDF and Excel exports; free for internal company use; runs offline on Windows, so the file never leaves the machine.</p>
+  <div style="display:flex;gap:12px;margin-top:22px;flex-wrap:wrap">
+    <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">Download for Windows</a>
+    <a class="btn btn-ghost" href="https://github.com/AshrafSharif953/Waznoun">Source on GitHub</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div>
+      <img src="../logos/waznoun-horizontal-ar.svg" alt="وَزْنون" loading="lazy" decoding="async" style="height:40px;filter:brightness(0) invert(1);opacity:.9">
+      <p style="margin:16px 0 0;max-width:34ch;font-size:13.5px">تحليل مبيعات للشركات، أوفلاين، عربي أولًا. الأرقام اللي بتتسلّم للإدارة لازم يكون ليها وزن.</p>
+    </div>
+    <div>
+      <h4>المنتج</h4>
+      <a href="https://github.com/AshrafSharif953/Waznoun/releases/latest">تنزيل ويندوز</a>
+      <a href="https://waznoun-app.onrender.com/">نسخة أونلاين</a>
+      <a href="https://github.com/AshrafSharif953/Waznoun">الكود على GitHub</a>
+      <a href="https://github.com/AshrafSharif953/Waznoun/issues/new">مشكلة أو اقتراح</a>
+    </div>
+    <div>
+      <h4>قانوني</h4>
+      <a href="https://github.com/AshrafSharif953/Waznoun/blob/main/docs/legal/terms.ar.md">شروط الاستخدام</a>
+      <a href="https://github.com/AshrafSharif953/Waznoun/blob/main/docs/legal/privacy.ar.md">سياسة الخصوصية</a>
+      <a href="https://github.com/AshrafSharif953/Waznoun/blob/main/LICENSE">الترخيص</a>
+    </div>
+  </div>
+  <div class="fine">وَزْنون · Waznoun — ترخيص PolyForm Internal Use 1.0.0. استخدام داخلي مجاني للشركات، ممنوع إعادة البيع أو إعادة التوزيع.</div>
+</div></footer>
+</body>
+</html>
