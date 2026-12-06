@@ -27,6 +27,7 @@ from rasdix import assistant as asst
 from rasdix import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
 from rasdix import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
 from rasdix import status
+from rasdix import opens
 from rasdix import autodash
 from rasdix import dashboards as dash
 from rasdix import products as prod
@@ -2561,6 +2562,10 @@ def _pick(g):
 
 def main():
     init_state()
+    if not S("_open_counted"):
+        # one anonymous count per run, in the background, and nothing happens if it fails
+        st.session_state["_open_counted"] = True
+        opens.record_open(__version__)
     data_folder_banner()
     if not webmode.is_web() and not S("_wk_checked"):
         st.session_state["_wk_checked"] = True          # once per session: an import that came due while the app was closed

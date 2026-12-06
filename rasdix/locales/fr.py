@@ -746,6 +746,7 @@ FR.update({
     'prv_off': "Tout tourne sur cet ordinateur. Pas de serveur Rasdix, pas de compte chez nous, rien n'est envoyé.",
     'prv_store': 'Le travail est enregistré dans un fichier de projet local, avec un journal local des chargements et des modifications. Les deux se suppriment depuis les réglages.',
     'prv_out': 'Rien ne quitte cet ordinateur sauf si vous ajoutez vous-même une source en ligne (Google Sheets, SQL, Shopify). Elles sont en lecture seule et seul le nom du réglage est stocké, jamais le mot de passe.',
+    "prv_count": "Compteur d'ouvertures anonyme : au démarrage, l'application envoie une seule requête qui compte simplement qu'elle a été ouverte. Elle ne contient que la version de l'application : aucun nom de fichier, aucun contenu, aucun client, aucun nom, aucun identifiant d'appareil, et nous ne conservons aucune adresse IP. L'application fonctionne de la même façon sans internet, et le compteur peut être désactivé.",
     'prv_lic': 'Licence : tous droits réservés — gratuit pour un usage personnel et interne en entreprise ; copier, modifier, redistribuer, vendre le code ou le proposer comme service exige une autorisation écrite.',
 })
 

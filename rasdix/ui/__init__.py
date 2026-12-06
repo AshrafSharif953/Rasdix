@@ -41,7 +41,7 @@ def privacy(c: Ctx) -> None:
     st.write(t("prv_lead"))
     online = webmode.is_web()
     for key in ("prv_off_web" if online else "prv_off", "prv_store_web" if online else "prv_store",
-                "prv_out_web" if online else "prv_out", "prv_lic"):
+                "prv_out_web" if online else "prv_out", "prv_count", "prv_lic"):
         st.markdown(f'<div class="bl-card" style="margin-bottom:8px">{t(key)}</div>', unsafe_allow_html=True)
     base = "https://github.com/AshrafSharif953/Rasdix/blob/main/docs/legal/"
     ar = lang() == "ar"
