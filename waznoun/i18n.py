@@ -2073,14 +2073,14 @@ EN.update({
     'dc_of_sales': 'Of the sales it sits on',
     'dc_margin_disc': 'Margin on discounted sales',
     'dc_margin_plain': 'Margin on sales with no discount',
-    'dc_margin_gap': 'Margin lost to discounts',
+    'dc_margin_gap': 'Margin gap (discounted vs not)',
     'dc_top': 'Biggest discounts by product',
     'dc_risk': 'Big discount, no profit left',
     'dc_share': 'Share of the discount',
     'c_share': 'Share %',
     'c_date': 'Date',
     'an_margin_erosion': 'Margin slipping while revenue holds',
-    'an_why_margin_erosion': 'The margin went from {expected} to {value} over the recent months and revenue did not fall. At this revenue that is about {impact} of profit gone.',
+    'an_why_margin_erosion': 'The margin went from {expected} to {value} over the recent months and revenue did not fall. At this revenue the estimated profit impact is about {impact}.',
 })
 AR.update({
     'pf_title': 'ملفات استيراد محفوظة',
@@ -2123,14 +2123,14 @@ AR.update({
     'dc_of_sales': 'من المبيعات اللي عليها',
     'dc_margin_disc': 'هامش المبيعات المخصومة',
     'dc_margin_plain': 'هامش المبيعات بدون خصم',
-    'dc_margin_gap': 'هامش ضاع في الخصومات',
+    'dc_margin_gap': 'فرق الهامش (مخصوم مقابل بدون خصم)',
     'dc_top': 'أكبر الخصومات حسب المنتج',
     'dc_risk': 'خصم كبير ومسيبش ربح',
     'dc_share': 'نصيبه من الخصم',
     'c_share': 'النسبة %',
     'c_date': 'التاريخ',
     'an_margin_erosion': 'الهامش بينزل والإيراد ثابت',
-    'an_why_margin_erosion': 'الهامش نزل من {expected} لـ {value} في الشهور الأخيرة والإيراد ما نزلش. على نفس الإيراد ده حوالي {impact} ربح ضاع.',
+    'an_why_margin_erosion': 'الهامش نزل من {expected} لـ {value} في الشهور الأخيرة والإيراد ما نزلش. على نفس الإيراد ده أثر الربح التقديري حوالي {impact}.',
 })
 
 EN.update({

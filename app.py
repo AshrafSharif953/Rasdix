@@ -938,21 +938,25 @@ def page_upload():
         st.caption(t("mapping_help"))
         mapping = dict(S("mapping") or {})
         _saved = profiles.names()
+        _pick = t("pf_none")
         if _saved:
             _pc1, _pc2 = st.columns([2, 1])
             _pick = _pc1.selectbox(t("pf_pick"), [t("pf_none")] + _saved, key="pf_pick")
             if _pick != t("pf_none"):
                 _prof = profiles.get(_pick) or {}
-                for _k2, _v2 in (profiles.apply(_prof, raw.columns) or {}).items():
-                    st.session_state[f"map_{_k2}"] = _v2          # set before the boxes exist this run
+                _want = profiles.apply(_prof, raw.columns) or {}
+                for _k2 in schema.CANONICAL:                     # every box follows the profile, none keeps a stale pick
+                    st.session_state[f"map_{_k2}"] = _want.get(_k2)   # set before the boxes exist this run
                 if _prof.get("dayfirst") is not None:
                     st.session_state["date_order"] = "dmy" if _prof["dayfirst"] else "mdy"
+                if _prof.get("currency"):
+                    st.session_state["currency"] = _prof["currency"]   # the file's money unit travels with the mapping
                 if _pc2.button(t("pf_delete"), key="pf_delete_btn"):
                     profiles.delete(_pick)
                     st.session_state.pop("pf_pick", None)
                     st.success(t("pf_deleted"))
                     st.rerun()
-        else:
+        if _pick == t("pf_none"):
             _auto, _share = profiles.match(raw.columns)
             if _auto and _share >= 0.9:
                 st.caption(t("pf_match", name=_auto))
@@ -1420,9 +1424,10 @@ def targets_card(df, k=None):
     for col, key in zip(cols, targets.KPI_KEYS):
         with col:
             vals[key] = st.number_input(t(labels[key]), value=float(tg.get(key, 0.0)), min_value=0.0,
-                                        step=1.0, format="%.2f", key=f"tg_{key}")
+                                        step=1.0, format=("%.0f" if key == "orders" else "%.2f"), key=f"tg_{key}")
     if st.button(t("tg_save"), key="tg_save_btn"):
         targets.set_kpi_targets({x: v for x, v in vals.items() if v > 0})
+        tg = targets.kpi_targets()        # compare against what was just saved, not the values read before it
         st.success(t("tg_saved"))
     rows = targets.compare_kpis(k if k is not None else mt.kpis(df), tg)
     if not rows:
@@ -1459,6 +1464,7 @@ def budget_card(df):
                                       format="%.0f", key=f"bd_{m}")
     if st.button(t("bd_save"), key="bd_save_btn"):
         targets.set_budget({m: v for m, v in vals.items() if v > 0})
+        saved = targets.budget()          # the table below compares against the new budget, not the old one
         st.success(t("bd_saved"))
     cmp = targets.compare_months(df, saved)
     if cmp.empty:

@@ -210,3 +210,53 @@ def test_margin_erosion_renders_percentages_not_money():
     assert title_ar != "an_margin_erosion" and "24" in why_ar and "30" in why_ar
     assert title_en != "an_margin_erosion" and "24" in why_en and "30" in why_en
     assert "12,000" in why_en
+
+
+# ---------------------------------------------------------------- what the reviewer found missing
+
+def test_a_row_is_not_called_no_profit_when_there_is_no_profit_column():
+    df = pd.DataFrame({"product": ["A"], "revenue": [100.0], "discount": [50.0]})
+    assert discounts.rows_at_risk(df).empty
+
+
+def test_an_unknown_profit_is_not_a_loss():
+    df = pd.DataFrame({"product": ["A", "B"], "revenue": [100.0, 100.0], "discount": [50.0, 50.0],
+                       "profit": [np.nan, -5.0]})
+    out = discounts.rows_at_risk(df)
+    assert list(out["product"]) == ["B"]
+
+
+def test_an_impossible_month_is_not_saved_as_a_budget():
+    targets.set_budget({"2025-13": 1000.0, "2025-99": 2000.0, "2025-03": 3000.0})
+    assert targets.budget() == {"2025-03": 3000.0}
+
+
+def test_infinity_is_not_a_target_or_a_budget():
+    targets.set_kpi_targets({"revenue": float("inf"), "margin": 30.0})
+    assert targets.kpi_targets() == {"margin": 30.0}
+    targets.set_budget({"2025-03": float("-inf"), "2025-04": 500.0})
+    assert targets.budget() == {"2025-04": 500.0}
+
+
+def test_a_damaged_profile_entry_does_not_take_the_page_down():
+    import os
+    from pathlib import Path
+    d = Path(os.environ["WAZNOUN_DATA"])
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "import_profiles.json").write_text(json.dumps({"good": {"mapping": {"date": "d"}}, "bad": None}),
+                                            encoding="utf-8")
+    assert profiles.names() == ["good"]
+    assert profiles.match(["d"])[0] == "good"
+
+
+def test_a_tie_in_matching_goes_to_the_newest_profile():
+    profiles.save("older", {"date": "d", "revenue": "r"})
+    data = json.loads((__import__("pathlib").Path(__import__("os").environ["WAZNOUN_DATA"]) / "import_profiles.json").read_text(encoding="utf-8"))
+    data["older"]["saved"] = 1000.0
+    profiles.save("newer", {"date": "d", "revenue": "r"})
+    p = __import__("pathlib").Path(__import__("os").environ["WAZNOUN_DATA"]) / "import_profiles.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    data["older"]["saved"] = 1000.0
+    data["newer"]["saved"] = 2000.0
+    p.write_text(json.dumps(data), encoding="utf-8")
+    assert profiles.match(["d", "r"])[0] == "newer"

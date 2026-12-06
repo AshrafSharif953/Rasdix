@@ -97,8 +97,10 @@ def rows_at_risk(df: pd.DataFrame, min_share: float = 20.0, limit: int = 20) -> 
     live = live[live["revenue"] > 0]
     live["discount_share"] = live["discount"].fillna(0) / live["revenue"] * 100
     pick = live[live["discount_share"] >= min_share]
-    if "profit" in pick and pick["profit"].notna().any():
-        pick = pick[pick["profit"].fillna(0) <= 0]
+    if "profit" not in pick.columns or not pick["profit"].notna().any():
+        # no profit column (or no value in it): we cannot say a discount left no profit, so we say nothing
+        return pd.DataFrame(columns=cols)
+    pick = pick[pick["profit"].notna() & (pick["profit"] <= 0)]   # an unknown profit is not a loss
     out = pick[[c for c in cols if c in pick.columns]].copy()
     for c in cols:
         if c not in out.columns:

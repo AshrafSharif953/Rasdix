@@ -1137,14 +1137,14 @@ TR.update({
     'dc_of_sales': 'İndirimin olduğu satışlara oranı',
     'dc_margin_disc': 'İndirimli satışların marjı',
     'dc_margin_plain': 'İndirimsiz satışların marjı',
-    'dc_margin_gap': 'İndirimlerde kaybolan marj',
+    'dc_margin_gap': 'Marj farkı (indirimli ya da değil)',
     'dc_top': 'Ürüne göre en büyük indirimler',
     'dc_risk': 'Büyük indirim, kâr kalmadı',
     'dc_share': 'İndirimdeki payı',
     'c_share': 'Pay %',
     'c_date': 'Tarih',
     'an_margin_erosion': 'Ciro yerindeyken marj kayıyor',
-    'an_why_margin_erosion': 'Marj son aylarda {expected} düzeyinden {value} düzeyine indi, ciro düşmedi. Bu ciroda yaklaşık {impact} kâr kayboldu.',
+    'an_why_margin_erosion': 'Marj son aylarda {expected} düzeyinden {value} düzeyine indi, ciro düşmedi. Bu ciroda tahmini kâr etkisi yaklaşık {impact}.',
 })
 
 TR.update({

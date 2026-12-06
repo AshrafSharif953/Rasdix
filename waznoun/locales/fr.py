@@ -1132,14 +1132,14 @@ FR.update({
     'dc_of_sales': 'Des ventes concernées',
     'dc_margin_disc': 'Marge des ventes remisées',
     'dc_margin_plain': 'Marge des ventes sans remise',
-    'dc_margin_gap': 'Marge perdue par les remises',
+    'dc_margin_gap': 'Écart de marge (remisé ou non)',
     'dc_top': 'Plus grosses remises par produit',
     'dc_risk': 'Grosse remise, plus de bénéfice',
     'dc_share': 'Part de la remise',
     'c_share': 'Part %',
     'c_date': 'Date',
     'an_margin_erosion': "La marge glisse alors que le chiffre d'affaires tient",
-    'an_why_margin_erosion': "La marge est passée de {expected} à {value} sur les derniers mois sans baisse du chiffre d'affaires. À ce niveau de ventes, environ {impact} de bénéfice perdu.",
+    'an_why_margin_erosion': "La marge est passée de {expected} à {value} sur les derniers mois sans baisse du chiffre d'affaires. À ce niveau de ventes, on estime environ {impact} de bénéfice en moins.",
 })
 
 FR.update({

@@ -12,6 +12,7 @@ zero: it means "no target set", and it is shown as such rather than as a miss.
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -57,7 +58,7 @@ def _clean_targets(values: dict) -> dict[str, float]:
             f = float(v)
         except (TypeError, ValueError):
             continue
-        if np.isnan(f):
+        if not math.isfinite(f):        # NaN, inf and -inf are not targets
             continue
         out[key] = f
     return out
@@ -82,11 +83,16 @@ def set_budget(values: dict) -> Path:
             f = float(v)
         except (TypeError, ValueError):
             continue
-        if np.isnan(f):
+        if not math.isfinite(f):
             continue
         month = str(k)[:7]
-        if len(month) == 7 and month[4] == "-" and month[:4].isdigit() and month[5:].isdigit():
-            clean[month] = f
+        if len(month) != 7 or month[4] != "-":
+            continue
+        try:
+            pd.Timestamp(month + "-01")     # a month that does not exist is not a month
+        except (ValueError, TypeError):
+            continue
+        clean[month] = f
     data = load()
     data["budget"] = clean
     return _write(data)

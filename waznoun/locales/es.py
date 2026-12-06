@@ -1137,14 +1137,14 @@ ES.update({
     'dc_of_sales': 'De las ventas donde va',
     'dc_margin_disc': 'Margen de las ventas con descuento',
     'dc_margin_plain': 'Margen de las ventas sin descuento',
-    'dc_margin_gap': 'Margen perdido por descuentos',
+    'dc_margin_gap': 'Diferencia de margen (con descuento o sin)',
     'dc_top': 'Mayores descuentos por producto',
     'dc_risk': 'Descuento grande y sin beneficio',
     'dc_share': 'Parte del descuento',
     'c_share': 'Parte %',
     'c_date': 'Fecha',
     'an_margin_erosion': 'El margen baja mientras los ingresos aguantan',
-    'an_why_margin_erosion': 'El margen pasó de {expected} a {value} en los últimos meses y los ingresos no bajaron. Con estos ingresos se han perdido unos {impact} de beneficio.',
+    'an_why_margin_erosion': 'El margen pasó de {expected} a {value} en los últimos meses y los ingresos no bajaron. Con estos ingresos, el efecto estimado en el beneficio es de unos {impact}.',
 })
 
 ES.update({

@@ -28,7 +28,10 @@ def load() -> dict[str, dict]:
         raw = json.loads(_file().read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    return raw if isinstance(raw, dict) else {}
+    if not isinstance(raw, dict):
+        return {}
+    # one damaged entry must not take the whole page down with it
+    return {str(k): v for k, v in raw.items() if isinstance(v, dict)}
 
 
 def _write(data: dict[str, dict]) -> Path:
@@ -90,12 +93,13 @@ def match(columns) -> tuple[str | None, float]:
     Ties go to the most recently saved profile, because that is the one the user used last.
     """
     cols = set(columns)
-    best, best_share = None, 0.0
+    best, best_share, best_saved = None, 0.0, -1.0
     for name, prof in load().items():
         mapped = [v for v in (prof.get("mapping") or {}).values() if v]
         if not mapped:
             continue
         share = sum(1 for v in mapped if v in cols) / len(mapped)
-        if share > best_share:
-            best, best_share = name, share
+        saved = float(prof.get("saved", 0) or 0)
+        if share > best_share or (share == best_share and saved > best_saved):
+            best, best_share, best_saved = name, share, saved
     return best, round(best_share, 3)
