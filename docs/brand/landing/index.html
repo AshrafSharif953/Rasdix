@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>وَزْنون Waznoun | تحليل مبيعات الشركات وتقارير جاهزة، أوفلاين على ويندوز</title>
-<meta name="description" content="وَزْنون بياخد ملف مبيعات الشركة زي ما هو ويطلّع منه تقرير أرقام جاهز للإدارة: إيراد وربح وهامش، منتجات خاسرة، عملاء، وتوقّع. عربي أولًا، بيشتغل أوفلاين على ويندوز، ويصدّر PDF وExcel. مجاني للاستخدام الداخلي.">
+<title>Waznoun — تقرير مبيعات جاهز من ملف Excel</title>
+<meta name="description" content="أداة مجانية بتقرا ملف مبيعات Excel أو CSV وتطلع تقرير عربي جاهز للإدارة: إيه اللي بيبيع، مين بطّل يشترى، والفرق بين الشهرين. تشتغل أوفلاين.">
 <meta name="theme-color" content="#0E3B2E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="وَزْنون Waznoun | أرقامك ليها وزن">
-<meta property="og:description" content="من ملف مبيعات فوضوي لتقرير تقدر تسنده للإدارة. أوفلاين على ويندوز، عربي أولًا، مجاني للاستخدام الداخلي.">
+<meta property="og:title" content="Waznoun — تقرير مبيعات جاهز من ملف Excel">
+<meta property="og:description" content="ملف مبيعات فوضوي بيدخل، وتقرير جاهز للإدارة بيطلع. أوفلاين على ويندوز، عربي أولًا، مجاني بالكامل.">
 <meta property="og:image" content="social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../logos/waznoun-icon-64.png">
@@ -92,6 +92,7 @@ h2 + p.lead{font-size:17px;color:var(--wz-muted);max-width:62ch;margin:14px 0 0}
 .dark-sec .list li{border-color:#223A32}
 .dark-sec .tick{background:#16342B;color:#7FA08F}
 .dark-sec a{color:#D8B25C}
+.dark-sec a.btn-on-dark,.dark-sec a.btn-on-dark:visited{color:#1B1408}
 .faq{margin-top:32px;border-top:1px solid var(--wz-line)}
 details{border-bottom:1px solid var(--wz-line);padding:18px 0}
 summary{font-weight:600;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -116,6 +117,66 @@ footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-
   nav .links{display:none}
 }
 </style>
+<link rel="preload" href="../fonts/Alexandria.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../fonts/IBMPlexSansArabic-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Waznoun",
+   "alternateName": "وَزْنون",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Sales analytics",
+   "operatingSystem": "Windows 10, Windows 11",
+   "inLanguage": "ar",
+   "isAccessibleForFree": true,
+   "url": "https://ashrafsharif953.github.io/Waznoun/",
+   "downloadUrl": "https://github.com/AshrafSharif953/Waznoun/releases/latest",
+   "license": "https://github.com/AshrafSharif953/Waznoun/blob/main/LICENSE",
+   "description": "أداة مجانية بتقرا ملف مبيعات Excel أو CSV وتطلع تقرير عربي جاهز للإدارة: إيراد وهامش، أصناف خاسرة، عملاء بطّلوا يشتروا، والفرق بين الشهرين. تشتغل أوفلاين على ويندوز."
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "بيشتغل من غير إنترنت؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "أيوه. نسخة ويندوز بتشتغل أوفلاين بالكامل: مفيش حساب، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النت مطلوب بس وقت التنزيل."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بياخد ملف إيه؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ملف مبيعات Excel (.xlsx) أو CSV، أو اتصال قراءة فقط بقاعدة بيانات SQL. الأعمدة المتوقعة: تاريخ، صنف، كمية، وسعر أو إيراد — وعميل لو موجود."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "فيه نسخة مدفوعة؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "لأ. مجاني بالكامل للاستخدام الداخلي في أي شركة: مفيش اشتراك ولا نسخة مدفوعة ولا حد أقصى. الترخيص بيمنع إعادة البيع أو إعادة التوزيع باسم تاني."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "بياناتي بتروح فين؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بتفضل على جهازك. نسخة ويندوز مش بترفع الملف لأي سيرفر، وبيبعت عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) من غير أي تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -135,18 +196,18 @@ footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-
 <header class="hero" id="top"><div class="wrap"><div class="inner">
   <div>
     <div class="eyebrow">Sales analytics for companies · أوفلاين على ويندوز</div>
-    <h1>أرقامك ليها <em>وزن</em>.</h1>
-    <p class="nameline" style="font-size:16px;color:#D8B863;margin-top:12px;font-weight:600">وَزْنون — الاسم من «الوزن»: مفيش رقم بيدخل التقرير قبل ما يتوزّن ويتطابق.</p>
-    <p class="sub">ملف مبيعات فوضوي بيدخل، وتقرير تقدر تسنده للإدارة بيطلع: إيراد وربح وهامش، المنتجات اللي بتكسب واللي بتخسر، العملاء اللي سابوا والجداد، وإيه اللي اتغيّر عن الفترة اللي فاتت. كله على جهاز الشركة، والملف مش بيطلع منها.</p>
+    <h1>تقرير مبيعات جاهز من ملف <em>Excel</em>.</h1>
+    <p class="nameline" style="font-size:16px;color:#D8B863;margin-top:12px;font-weight:600">أرقامك ليها وزن — وَزْنون من الوزن: مفيش رقم بيدخل التقرير قبل ما يتوزّن ويتطابق.</p>
+    <p class="sub">ملف مبيعات فوضوي بيدخل، وتقرير جاهز للإدارة بيطلع: إيراد وهامش، الأصناف اللي بتخسر، العملاء اللي بطّلوا يشتروا، والفرق بين الشهرين — كله على جهاز الشركة.</p>
     <div class="cta">
       <a class="btn btn-on-dark" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">نزّل نسخة ويندوز</a>
       <a class="btn" style="color:#F2EEE2;border-color:rgba(242,238,226,.35)" href="https://waznoun-app.onrender.com/">جرّبه أونلاين</a>
     </div>
+    <div style="margin-top:16px;font-size:14.5px;color:#E9E4D8;display:flex;align-items:center;gap:8px"><span style="color:#C9A24B">✓</span>مجاني بالكامل، بدون حساب، والملف مش بيطلع من جهازك.</div>
     <div class="meta">
-      <span><i class="dot"></i>مجاني للاستخدام الداخلي</span>
       <span><i class="dot"></i>عربي أولًا + ٤ لغات</span>
       <span><i class="dot"></i>PDF و Excel</span>
-      <span><i class="dot"></i>من غير حساب سحابي</span>
+      <span><i class="dot"></i>ويندوز ١٠ و ١١</span>
     </div>
   </div>
   <div style="position:relative">
@@ -236,7 +297,7 @@ footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-
     <div>
       <div class="sec-lbl" style="color:#C9A24B">05 — الخصوصية</div>
       <h2 style="color:#F2EEE2;font-size:30px">الملف بيفضل على جهازك</h2>
-      <p style="color:#D9D3C4;margin:14px 0 0;font-size:15.5px">نسخة ويندوز بتشتغل أوفلاين: مفيش حساب سحابي، مفيش API مدفوع، ومفيش تليمتري. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة.</p>
+      <p style="color:#D9D3C4;margin:14px 0 0;font-size:15.5px">نسخة ويندوز بتشتغل أوفلاين: مفيش حساب سحابي، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة.</p>
     </div>
     <ul class="list" style="margin:0">
       <li style="border-color:rgba(242,238,226,.2);color:#E9E4D8"><span class="tick" style="background:rgba(201,162,75,.18);color:#C9A24B">✓</span>بيشتغل من غير إنترنت</li>
@@ -250,11 +311,20 @@ footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-
   <div class="sec-lbl">06 — أسئلة</div>
   <h2>قبل ما تنزّل</h2>
   <div class="faq">
-    <details open><summary>الملف مش موقّع رقميًا — يعني إيه؟</summary><p>ويندوز هيطلع تحذير SmartScreen أول مرة ("Windows protected your PC"). اضغط <b>More info</b> ثم <b>Run anyway</b>. الكود مفتوح وبناء النسخة بيحصل على GitHub، وتقدر تتأكد بنفسك قبل التشغيل.</p></details>
-    <details><summary>مجاني فعلًا؟ وإيه الحدود؟</summary><p>مجاني للاستخدام الداخلي في أي شركة. مفيش حد أقصى مفروض عليك، ولا اشتراك، ولا API مدفوع. الترخيص بيمنع إعادة البيع أو إعادة التوزيع باسم تاني.</p></details>
-    <details><summary>بيشتغل بأي لغة؟</summary><p>عربي أولًا (واجهة من اليمين للشمال)، وإنجليزي وفرنساوي وإسباني وتركي. التقرير بيطلع عربي أو إنجليزي، والأرقام دايمًا لاتيني بجدول ثابت عشان تتراص.</p></details>
-    <details><summary>ينفع أجرّبه من غير ما أنزّل؟</summary><p>أيوه، فيه نسخة أونلاين للتجربة. بس خد بالك: في النسخة الأونلاين الملف بيروح للسيرفر وبيتحفظ للجلسة، وده مكتوب في الصفحة نفسها.</p></details>
-    <details><summary>إيه الفرق عن بناء داشبورد بنفسي؟</summary><p>مفيش ETL ولا نماذج بيانات ولا إعداد داشبوردات. بترفع الملف، بتشوف اللي اتغيّر، وبتصدّر. لو محتاج تحليل أعمق بعد كده، الـExcel اللي بيطلع بيوديك له.</p></details>
+    <details open><summary>بيشتغل من غير إنترنت؟</summary><p>أيوه. نسخة ويندوز بتشتغل أوفلاين بالكامل: مفيش حساب، والملف مابيطلعش من جهازك، وفيه عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) ومفيش تتبّع شخصي. النت مطلوب بس وقت التنزيل.</p></details>
+    <details><summary>بياخد ملف إيه؟</summary><p>ملف مبيعات Excel (.xlsx) أو CSV، أو اتصال قراءة فقط بقاعدة بيانات SQL. الأعمدة المتوقعة: تاريخ، صنف، كمية، وسعر أو إيراد — وعميل لو موجود.</p></details>
+    <details><summary>فيه نسخة مدفوعة؟</summary><p>لأ. مجاني بالكامل للاستخدام الداخلي في أي شركة: مفيش اشتراك ولا نسخة مدفوعة ولا حد أقصى. الترخيص بيمنع إعادة البيع أو إعادة التوزيع باسم تاني.</p></details>
+    <details><summary>بياناتي بتروح فين؟</summary><p>بتفضل على جهازك. نسخة ويندوز مش بترفع الملف لأي سيرفر، وبيبعت عدّاد أجهزة مجهول واحد (هاش مجهول مرة كل ٢٤ ساعة) من غير أي تتبّع شخصي. النسخة الأونلاين للتجربة بس، وبتقول بصراحة إن الملف بيروح للسيرفر وبيتحفظ للجلسة.</p></details>
+    <details><summary>الملف مش موقّع رقميًا — يعني إيه؟</summary><p>ويندوز هيطلع تحذير SmartScreen أول مرة ("Windows protected your PC"). اضغط <b>More info</b> ثم <b>Run anyway</b>. الكود مفتوح وبناء النسخة بيحصل على GitHub، وتقدر تتأكد بنفسك قبل التشغيل.</p></details></div>
+  <div class="card" style="margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div>
+      <div style="font-weight:700;font-size:19px">جرّبه على جهازك</div>
+      <div style="font-size:14px;color:var(--wz-muted);margin-top:4px">نسخة ويندوز، أوفلاين، مجانية بالكامل.</div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="https://github.com/AshrafSharif953/Waznoun/releases/latest">حمّل نسخة ويندوز</a>
+      <a class="btn btn-ghost" href="https://github.com/AshrafSharif953/Waznoun/issues/new">ابعت رأيك</a>
+    </div>
   </div>
 </div></section>
 
@@ -271,7 +341,7 @@ footer .fine{border-top:1px solid #223A32;margin-top:40px;padding-top:20px;font-
 <footer><div class="wrap">
   <div class="cols">
     <div>
-      <img src="../logos/waznoun-horizontal-ar.svg" alt="وَزْنون" style="height:40px;filter:brightness(0) invert(1);opacity:.9">
+      <img src="../logos/waznoun-horizontal-ar.svg" alt="وَزْنون" loading="lazy" decoding="async" style="height:40px;filter:brightness(0) invert(1);opacity:.9">
       <p style="margin:16px 0 0;max-width:34ch;font-size:13.5px">تحليل مبيعات للشركات، أوفلاين، عربي أولًا. الأرقام اللي بتتسلّم للإدارة لازم يكون ليها وزن.</p>
     </div>
     <div>

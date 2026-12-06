@@ -35,7 +35,8 @@ works in one colour, and turns into a watermark on a report cover.
 3. Icon: `logos/waznoun-icon-optical.svg` for 16–24 px, `logos/waznoun-icon.svg` above that.
    The tile versions (`waznoun-tile-*.png`) are the Windows/Store app icon.
 4. Reports: take the header and footer from `report/sample-report.html` (11 mm / 16 mm margins).
-5. Landing page: `landing/index.html` is standalone; point the links at the live URLs.
+5. Landing page: `landing/index.html` (Arabic, RTL) and `landing/index-en.html` (English) are standalone; point the links at the live URLs.
+6. English mirror: `brand-sheet-en.png`, `landing/desktop-en.png`, `landing/mobile-en.png` and the `social/*-en-*` images are the same assets with English copy and an LTR layout.
 
 ## Rules that keep it looking right
 
@@ -46,6 +47,7 @@ works in one colour, and turns into a watermark on a report cover.
 
 ## Before publishing
 
-- The repo and GitHub Pages links in `landing/index.html` still use the old repository name
-  (GitHub redirects them after a rename). Update them once the rename is done.
+- Links in both landing pages point at `github.com/AshrafSharif953/Waznoun` (repo renamed 6 Dec 2026).
+- The online trial link points at `https://waznoun-app.onrender.com/`, which returned "Not Found" on 6 Dec 2026;
+  check the Render service before publishing.
 - The landing page must replace `docs/index.html` only after the app repo's own rename lands.
