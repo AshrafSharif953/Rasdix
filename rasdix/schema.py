@@ -58,6 +58,25 @@ def _norm(s: str) -> str:
 
 _ALIAS_LOOKUP = {k: {_norm(a) for a in v} for k, v in ALIASES.items()}
 
+# the same normalising as _norm, done over a whole column at once: one row-at-a-time python loop over
+# a million status values was the slowest step of a big import (see the performance table in the README)
+_NORM_STEPS = ((r"[_\-\.]+", " "), (r"\s+", " "), ("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ة", "ه"), ("ى", "ي"))
+
+
+def _norm_series(s: pd.Series) -> pd.Series:
+    out = s.astype("string").str.lower()
+    for pat, rep in _NORM_STEPS:
+        out = out.str.replace(pat, rep, regex=pat.startswith("["))
+    return out.str.strip()
+
+
+def _words_regex(words) -> str:
+    """One alternation that matches any of the words as a substring, the way `w in text` did."""
+    return "|".join(re.escape(_norm(w)) for w in words if str(w).strip())
+
+
+_RETURN_RX = _words_regex(RETURN_WORDS)
+
 
 def detect_mapping(df: pd.DataFrame) -> dict[str, str | None]:
     """Return {canonical: source column or None}. Exact alias first, then contains, then value sniffing."""
@@ -399,12 +418,12 @@ def standardize(df: pd.DataFrame, mapping: dict[str, str | None], dayfirst: bool
         out["profit"] = out["revenue"] - total_cost
     if "cost" not in out and "profit" in out and "revenue" in out:
         out["cost"] = out["revenue"] - out["profit"]
-    status = out["status"].astype("string").str.lower().map(_norm) if "status" in out else None
+    status = _norm_series(out["status"]) if "status" in out else None
     if status is not None:
         cancel = {_norm(w) for w in CANCEL_WORDS}
         out["cancelled"] = status.isin(cancel).fillna(False).astype(bool)
         # a return is not a cancellation: it keeps its negative row in the totals
-        out["returned"] = status.map(lambda v: any(_norm(w) in str(v) for w in RETURN_WORDS)).fillna(False).astype(bool)
+        out["returned"] = status.str.contains(_RETURN_RX, regex=True, na=False).astype(bool)
     else:
         out["cancelled"] = False
         out["returned"] = False

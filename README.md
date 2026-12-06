@@ -130,6 +130,27 @@ The online build is for looking, not for real company data: the file goes to the
 
 `data/sample_store.csv` is included with problems planted on purpose: a product sold below cost, thin margins, a fading seller, a price jump, a five-day outage, a demand spike and a cancellation wave. `data/sample_messy.csv` exercises the cleaning studio.
 
+## How it performs on big files
+
+Measured on the development machine on 2026-12-06, one run per size, Arabic PDF, all columns kept:
+
+| rows | read the file | prepare the columns | the main numbers | data-quality scan | PDF | Excel | total |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 100,000 | 1.8 s | 3.3 s | 0.04 s | 0.3 s | 1.7 s | 1.7 s | **8.8 s** |
+| 400,000 (24 MB, the size of the upload limit) | 7.4 s | 5.5 s | 0.3 s | 1.3 s | 6.8 s | 6.7 s | **28 s** |
+| 1,000,000 | read by the database source | 10.9 s | 0.9 s | 3.5 s | 19.4 s | 19.4 s | **54 s** |
+
+An uploaded file is capped at 25 MB, which is around 400,000 rows of this shape; a bigger table is read
+through a database source, which is why the million-row line starts after the read. The memory a
+million rows takes is about 370 MB.
+
+Two things got faster while measuring: the status column (return / cancelled) used to be read row by
+row in Python, and on a million rows that alone took 29 seconds. It is now read in one pass over the
+column, 11 seconds at a million rows and 5.5 at 400,000, with the same results on the same data.
+
+These are this machine's numbers, not a promise for every laptop. A slow disk, a slower processor or
+the free online tier (about 512 MB of memory) will be slower or fail sooner.
+
 ## Known limits
 
 - The Windows build was run on a real Windows desktop on 2026-12-05: the installer went on and the app opened and worked. Still untested: the code signing, the weekly import task through Task Scheduler, and a real SQL Server connection.
@@ -138,6 +159,7 @@ The online build is for looking, not for real company data: the file goes to the
 - The online trial cannot reach a database server. It accepts an uploaded SQLite file instead.
 - Database connections do not force TLS from inside the app: for a server across the internet, use the server's own TLS setting (PostgreSQL `sslmode`, MySQL `require_secure_transport`) or a tunnel. On a local network this does not come up.
 - The online trial runs on a free tier with about 512 MB of memory, so a very large file can fail there while the desktop build handles it.
+- An uploaded file is capped at 25 MB (about 400,000 rows). Bigger tables come in through a database source, which reads them a page at a time.
 - The database drivers for the source code are in `requirements-extra.txt` (`pyodbc` for SQL Server, plus Microsoft's ODBC Driver 18 on the machine).
 - No POS integration and no live sync with a shop system; Rasdix reads a file you export.
 - The forecast and the recommendations are statistical estimates, not guarantees.
