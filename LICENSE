@@ -1,31 +1,21 @@
-Rasdix - All Rights Reserved
-Copyright (c) 2026 Ashraf Sharif. All rights reserved.
+MIT License
 
-English
--------
-1. Free personal and internal business use. You may download, install and run
-   Rasdix for yourself or inside your own company, free of charge.
-2. Not allowed without prior written permission from the copyright holder:
-   a) copying the source code or any part of it;
-   b) modifying, adapting or creating derivative works;
-   c) redistributing or republishing the software or its code, in any form;
-   d) selling, renting, sublicensing or offering it as a service.
-3. No other rights are granted. Viewing the code does not give permission to
-   reuse it.
-4. The software is provided "as is", without warranty of any kind. The author
-   is not liable for any loss arising from its use.
-5. To ask for permission, contact the copyright holder in writing.
+Copyright (c) 2026 Ashraf Sharif
 
-العربية
--------
-1. الاستخدام الشخصي والداخلي في شركتك مجاني: تقدر تنزّل رصدكس وتشغّله لنفسك أو جوه شركتك من غير مقابل.
-2. ممنوع من غير إذن كتابي مسبق من صاحب الحقوق:
-   أ) نسخ الكود أو أي جزء منه؛
-   ب) تعديله أو التحوير فيه أو عمل أعمال مشتقة منه؛
-   ج) إعادة توزيعه أو نشره، بأي شكل؛
-   د) بيعه أو تأجيره أو ترخيصه لغيرك أو تقديمه كخدمة.
-3. مفيش أي حقوق تانية ممنوحة. إن الكود ظاهر قدامك لا يديك الحق تستخدمه.
-4. البرنامج بيتقدم "كما هو" من غير أي ضمان، والمؤلف مش مسؤول عن أي خسارة ناتجة عن استخدامه.
-5. لطلب إذن، تواصل كتابةً مع صاحب الحقوق.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-If the two texts differ, the Arabic text and the English text are both to be read together; neither widens the permissions above.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
