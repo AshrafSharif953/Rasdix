@@ -199,6 +199,21 @@ python scripts/apptest_all_pages.py ar en # every page renders in both languages
 
 Layout: `app.py` (Streamlit UI), `rasdix/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test and the bundle check, then uploads the installer to a **draft** release. A draft is not public and the download button does not point at it: someone runs the exe on a real Windows machine first, and the draft is published by hand once it works.
 
+## The build is not code signed
+
+The Windows build is not signed with a paid certificate, so the first time you run it Windows shows a blue box: "Windows protected your PC". That is expected. It means Windows does not recognise the publisher, not that the file is unsafe.
+
+To run it anyway:
+
+1. Click **More info** in that box.
+2. Click **Run anyway**.
+
+If Windows marked the file as blocked after the download, right-click it, choose **Properties**, tick **Unblock** at the bottom, then run it.
+
+If you would rather check before running: the whole source is in this repository, and the exe is built from it by GitHub Actions (`.github/workflows/build-windows.yml`), so the file you downloaded can be rebuilt from the same commit.
+
+What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. The one real free route for a project like this is the **SignPath Foundation** (https://signpath.org/), which signs open-source projects: an OSI-approved licence, a public repository, automated builds, MFA on the accounts, and at least one prior release. Acceptance is discretionary and every release is approved by hand. It is not set up here yet.
+
 ## The open counter
 
 The app sends one anonymous request when it starts, so the number of opens is a real number and not a guess. The request carries the app version in the user agent and nothing else: no file name, no file content, no customer, no name, no device id, no cookie, and no IP address is kept by us. It is sent once per run in a background thread, it is never retried in the same run, and every failure is swallowed, so the app behaves exactly the same with no internet or with the counter service down. The in-app privacy page says the same thing in all five languages.
