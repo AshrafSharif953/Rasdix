@@ -26,6 +26,7 @@ from rasdix import reconcile
 from rasdix import assistant as asst
 from rasdix import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
 from rasdix import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
+from rasdix import status
 from rasdix import autodash
 from rasdix import dashboards as dash
 from rasdix import products as prod
@@ -1223,6 +1224,18 @@ def quality_line(df):
         st.caption("\u25c6 " + fixed)
 
 
+def status_card(df, prev=None):
+    """Five lines the reader can copy and send: what came in, what was left, how many orders, the best
+    seller, and who bought. Ashraf asked for this as the ready-to-copy message."""
+    lines = status.status_lines(df, lang(), S("currency", ""), prev=prev,
+                                issues=shop.quality_report(df)["total"])
+    if not lines:
+        return
+    st.subheader(t("st_title"))
+    st.caption(t("st_hint"))
+    st.code(status.status_text(lines), language=None)
+
+
 def health_card(df):
     h = health.health_score(df)
     if h["score"] is None:
@@ -1391,6 +1404,7 @@ def page_overview():
         hero_line(df)
         quality_line(df)
         health_card(df)
+        status_card(df, prev)
         st.subheader(t("dec_title"))
         st.caption(t("dec_sub"))
         _dec = decisions.rank(df, S("raw"), 5)
