@@ -1,0 +1,43 @@
+name: release-hide
+
+# Converts old published releases to drafts so the public releases page shows
+# only the current release. Nothing is deleted: assets, tags and download
+# counts stay, they are just not listed publicly. Reversible with
+# `gh release edit <tag> --draft=false`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Comma-separated tags to convert to draft'
+        required: true
+      dry_run:
+        description: 'Print only, change nothing (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  hide:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Convert releases to draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAGS: ${{ inputs.tags }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          IFS=',' read -ra LIST <<< "$TAGS"
+          for t in "${LIST[@]}"; do
+            tag="$(echo "$t" | tr -d '[:space:]')"
+            [ -z "$tag" ] && continue
+            if [ "$DRY" = "true" ]; then
+              echo "dry run: would convert $tag to draft"
+            else
+              gh release edit "$tag" --draft --repo "$GITHUB_REPOSITORY"
+              echo "converted $tag to draft"
+            fi
+          done
