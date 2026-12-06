@@ -24,7 +24,7 @@ class Ctx:
     need_data: Callable[..., bool]
     filter_bar: Callable[..., Any]
     frame: Callable[[], Any]
-    excluded_note: Callable[[], str]
+    excluded_note: Callable[..., str]
     reports: Any
     brief: Any
     log: Callable[..., None]
