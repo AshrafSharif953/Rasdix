@@ -32,6 +32,7 @@ from waznoun import opens
 from waznoun import feedback
 from waznoun import profiles, targets, discounts, channels, breakeven, clv
 from waznoun import retention, affinity
+from waznoun import forecast_ledger as ledger
 from waznoun import autodash
 from waznoun import dashboards as dash
 from waznoun import products as prod
@@ -2086,6 +2087,24 @@ def page_insights():
         st.caption(_note)
     if res.season and res.season.get("used"):
         st.caption(t("fc_season_dates"))
+    # what we predicted, next to what the file later showed: a forecast nobody scores earns no trust
+    try:
+        ledger.record(res.freq, list(res.forecast["period"]), list(res.forecast["forecast"]), res.method)
+        _sc = ledger.evaluate(res.history)
+    except Exception:
+        _sc = {"n": 0, "mae": None, "wape": None, "rows": []}
+    st.subheader(t("fa_title"))
+    st.caption(t("fa_sub"))
+    if not _sc["rows"]:
+        st.caption(t("fa_none"))
+    else:
+        st.caption(t("fa_sum", n=_sc["n"], mae=M(_sc["mae"]),
+                     wape=f"{_sc['wape']:.1f}%" if _sc["wape"] is not None else "—"))
+        _fa = pd.DataFrame({t("fa_period"): [r["period"] for r in _sc["rows"]],
+                            t("fa_pred"): [M(r["predicted"]) for r in _sc["rows"]],
+                            t("fa_actual"): [M(r["actual"]) for r in _sc["rows"]],
+                            t("fa_err"): ["—" if r["err_pct"] is None else f"{r['err_pct']:.1f}%" for r in _sc["rows"]]})
+        st.dataframe(_fa, hide_index=True, width="stretch")
 
 
 def _answer_block(ans: asst.Answer, text: str, key: str):
