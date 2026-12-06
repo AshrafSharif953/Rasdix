@@ -8,6 +8,9 @@ import pandas as pd
 CANONICAL = [
     "date", "time", "order_id", "product", "category", "quantity", "price",
     "revenue", "cost", "profit", "customer", "city", "payment", "status", "currency",
+    # optional: a company export often carries these, and every one of them unlocks an analysis.
+    # None of them is required: a file without them is analysed exactly as before.
+    "discount", "channel", "salesperson", "branch", "supplier", "stock",
 ]
 REQUIRED_ANY = ["date", "revenue"]  # revenue can be derived from quantity*price
 
@@ -32,11 +35,30 @@ ALIASES = {
     "customer": ["customer", "customer name", "customer id", "client", "buyer", "email", "customer_id",
                  "العميل", "اسم العميل", "رقم العميل", "الزبون", "عميل"],
     "city": ["city", "region", "location", "governorate", "area", "state", "town",
-             "المدينة", "مدينة", "المحافظة", "المنطقة", "الفرع"],
+             "المدينة", "مدينة", "المحافظة", "المنطقة"],
     "payment": ["payment", "payment method", "payment type", "pay method", "طريقة الدفع", "الدفع", "وسيلة الدفع"],
     "status": ["status", "order status", "state of order", "الحالة", "حالة الطلب"],
     "currency": ["currency", "currency code", "ccy", "curr", "devise", "moneda", "para birimi", "doviz",
                  "العملة", "عملة", "نوع العملة", "كود العملة"],
+    # "الفرع" used to sit in the city list. A branch is not a city: it is the unit a company compares,
+    # and folding it into city made every branch comparison wrong. It has its own column now.
+    "branch": ["branch", "branch name", "store", "shop", "outlet", "point of sale", "pos",
+               "فرع", "الفرع", "اسم الفرع", "فرع البيع", "المعرض",
+               "succursale", "sucursal", "sube", "filial"],
+    "channel": ["channel", "sales channel", "source", "marketplace", "platform", "sales platform", "medium",
+                "قناة", "قناة البيع", "القناة", "المصدر", "منصة", "منصة البيع", "وسيط",
+                "canal", "canale", "kanal"],
+    "salesperson": ["salesperson", "sales person", "sales rep", "salesman", "rep", "agent", "seller", "employee",
+                    "account manager", "مندوب", "المندوب", "مندوب المبيعات", "البائع", "الموظف", "مسؤول الحساب",
+                    "vendeur", "vendedor", "satisci", "temsilci", "satici"],
+    "supplier": ["supplier", "vendor", "supplier name", "vendor name", "مورد", "المورد", "اسم المورد",
+                 "fournisseur", "proveedor", "tedarikci"],
+    "discount": ["discount", "discount amount", "disc", "markdown", "rebate", "discount percent", "discount pct",
+                 "discount %", "خصم", "الخصم", "قيمة الخصم", "مبلغ الخصم", "نسبة الخصم",
+                 "remise", "descuento", "indirim"],
+    "stock": ["stock", "stock qty", "stock quantity", "on hand", "inventory", "quantity on hand", "qty on hand",
+              "available quantity", "المخزون", "مخزون", "رصيد المخزون", "الكمية المتاحة", "المتاح",
+              "existencias", "stok", "stock disponible"],
 }
 
 # A cancelled order never happened, so it is not revenue. A return did happen and the money came back:
@@ -417,7 +439,7 @@ def standardize(df: pd.DataFrame, mapping: dict[str, str | None], dayfirst: bool
             out[key] = parse_dates(col, dayfirst)
         elif key == "time":
             out["hour"] = parse_hours(col)
-        elif key in ("quantity", "price", "revenue", "cost", "profit"):
+        elif key in ("quantity", "price", "revenue", "cost", "profit", "discount", "stock"):
             out[key] = to_number(col)
         else:
             out[key] = col.astype("string").str.strip().replace({"": pd.NA, "nan": pd.NA, "None": pd.NA})
@@ -437,6 +459,12 @@ def standardize(df: pd.DataFrame, mapping: dict[str, str | None], dayfirst: bool
         out["profit"] = out["revenue"] - total_cost
     if "cost" not in out and "profit" in out and "revenue" in out:
         out["cost"] = out["revenue"] - out["profit"]
+    if "discount" in out:
+        # A discount column is either money or a percentage, and adding the two up would be nonsense.
+        # Only the header decides; guessing from the values turns a 5.50 discount into 5.5% of the sale.
+        if _discount_is_pct(str(mapping.get("discount")), out["discount"]):
+            out["discount_pct"] = out["discount"]
+            out["discount"] = (out["revenue"] * out["discount_pct"] / 100).round(2) if "revenue" in out else np.nan
     status = _norm_series(out["status"]) if "status" in out else None
     if status is not None:
         cancel = {_norm(w) for w in CANCEL_WORDS}
@@ -475,6 +503,15 @@ def standardize(df: pd.DataFrame, mapping: dict[str, str | None], dayfirst: bool
     return out
 
 
+PCT_WORDS = ("pct", "percent", "%", "نسبه", "نسبة", "في الميه", "pour cent", "por ciento", "yuzde")
+
+
+def _discount_is_pct(name: str, series: pd.Series) -> bool:
+    """Is this column a percentage of the sale or an amount of money? The header says it; nothing else does."""
+    n = _norm(name)
+    return any(w in n for w in PCT_WORDS)
+
+
 def _cost_is_unit(name: str, out: pd.DataFrame) -> bool:
     n = _norm(name)
     if "unit" in n or "per item" in n or "سعر" in n or "شراء" in n:
@@ -505,7 +542,7 @@ def validate(mapping: dict[str, str | None]) -> list[str]:
 
 def capabilities(frame: pd.DataFrame) -> dict[str, bool]:
     """What can we analyse with this data?"""
-    has = lambda c: c in frame.columns and frame[c].notna().any()
+    has = lambda c: bool(c in frame.columns and frame[c].notna().any())
     return {
         "revenue": has("revenue"),
         "profit": has("profit"),
@@ -517,6 +554,12 @@ def capabilities(frame: pd.DataFrame) -> dict[str, bool]:
         "status": has("status"),
         "dates": has("date"),
         "orders": has("order_id"),
+        "discounts": has("discount"),
+        "channels": has("channel"),
+        "salespeople": has("salesperson"),
+        "branches": has("branch"),
+        "suppliers": has("supplier"),
+        "stock": has("stock"),
     }
 
 

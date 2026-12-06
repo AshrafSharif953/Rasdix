@@ -85,6 +85,19 @@ def detect_issues(frame: pd.DataFrame) -> list[Issue]:
         if fixed:
             # a return written with a positive amount: counted as money back, and said out loud
             issues.append(Issue("return_positive", fixed, "revenue", fixable=False))
+    if "discount" in frame:
+        neg = int((frame["discount"] < 0).sum())
+        if neg:
+            issues.append(Issue("discount_negative", neg, "discount", fixable=False))
+        if "revenue" in frame:
+            over = int(((frame["discount"] > frame["revenue"]) & (frame["revenue"] > 0) & frame["discount"].notna()).sum())
+            if over:
+                # a discount bigger than the sale it sits on: either a credit note or a column that is not a discount
+                issues.append(Issue("discount_above_revenue", over, "discount", fixable=False))
+    if "stock" in frame:
+        neg_stock = int((frame["stock"] < 0).sum())
+        if neg_stock:
+            issues.append(Issue("stock_negative", neg_stock, "stock", fixable=False))
     if "cost" in frame and "revenue" in frame:
         weird = int(((frame["cost"] > frame["revenue"] * 3) & (frame["revenue"] > 0)).sum())
         if weird:

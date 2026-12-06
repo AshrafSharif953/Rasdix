@@ -1,4 +1,8 @@
 FR = {
+    "c_discount": "Remise", "c_discount_pct": "Remise %", "c_channel": "Canal", "c_salesperson": "Vendeur",
+    "c_branch": "Succursale", "c_supplier": "Fournisseur", "c_stock": "Stock",
+    "issue_discount_negative": "Remises négatives", "issue_discount_above_revenue": "Remise supérieure à la vente",
+    "issue_stock_negative": "Stock négatif",
 "tagline": "Voyez votre entreprise clairement",
 "nav_home": "Accueil", "nav_upload": "Importer", "nav_preview": "Aperçu des données", "nav_cleaning": "Nettoyage", "nav_overview": "Vue d'ensemble",
 "nav_sales": "Analyse des ventes", "nav_products": "Analyse des produits", "nav_customers": "Clients (fidèles ou en partance)", "nav_assistant": "Interroger vos données",
@@ -47,7 +51,7 @@ FR = {
 "mapping_title": "Correspondance des colonnes", "mapping_help": "Nous avons associé vos colonnes aux champs standards. Corrigez celles qui semblent fausses.",
 "not_mapped": "(absent de mon fichier)", "apply_mapping": "Appliquer",
 "f_date": "Date", "f_time": "Heure de la commande", "f_currency": "Devise", "f_order_id": "N° de commande", "f_product": "Produit", "f_category": "Catégorie", "f_quantity": "Quantité", "f_price": "Prix unitaire",
-"f_revenue": "Chiffre d'affaires", "f_cost": "Coût", "f_profit": "Profit", "f_customer": "Client", "f_city": "Ville", "f_payment": "Mode de paiement", "f_status": "Statut",
+"f_revenue": "Chiffre d'affaires", "f_cost": "Coût", "f_profit": "Profit", "f_customer": "Client", "f_city": "Ville", "f_payment": "Mode de paiement",  "f_status": "Statut", "f_discount": "Remise", "f_channel": "Canal", "f_salesperson": "Vendeur", "f_branch": "Succursale", "f_supplier": "Fournisseur", "f_stock": "Stock",
 "needs_data": "Importez un fichier ou chargez d'abord les données de démo.", "go_to_upload": "Aller à l'import",
 "preview_title": "Aperçu des données", "rows": "Lignes", "columns": "Colonnes", "date_range": "Période",
 "health": "Score de santé des données", "col_types": "Colonnes détectées", "what_we_can": "Ce que ces données permettent", "cap_yes": "Disponible", "cap_no": "Manquant",

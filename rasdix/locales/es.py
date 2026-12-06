@@ -1,4 +1,8 @@
 ES = {
+    "c_discount": "Descuento", "c_discount_pct": "Descuento %", "c_channel": "Canal", "c_salesperson": "Vendedor",
+    "c_branch": "Sucursal", "c_supplier": "Proveedor", "c_stock": "Existencias",
+    "issue_discount_negative": "Descuentos negativos", "issue_discount_above_revenue": "Descuento mayor que la venta",
+    "issue_stock_negative": "Existencias negativas",
 "tagline": "Vea su negocio con claridad",
 "nav_home": "Inicio", "nav_upload": "Subir", "nav_preview": "Vista de datos", "nav_cleaning": "Limpieza", "nav_overview": "Resumen",
 "nav_sales": "Análisis de ventas", "nav_products": "Análisis de productos", "nav_customers": "Clientes (fieles o que se van)", "nav_assistant": "Pregunte a sus datos",
@@ -47,7 +51,7 @@ ES = {
 "mapping_title": "Correspondencia de columnas", "mapping_help": "Asignamos sus columnas a los campos estándar. Corrija las que parezcan incorrectas.",
 "not_mapped": "(no está en mi archivo)", "apply_mapping": "Aplicar",
 "f_date": "Fecha", "f_time": "Hora del pedido", "f_currency": "Moneda", "f_order_id": "N.º de pedido", "f_product": "Producto", "f_category": "Categoría", "f_quantity": "Cantidad", "f_price": "Precio unitario",
-"f_revenue": "Ingresos", "f_cost": "Coste", "f_profit": "Beneficio", "f_customer": "Cliente", "f_city": "Ciudad", "f_payment": "Método de pago", "f_status": "Estado",
+"f_revenue": "Ingresos", "f_cost": "Coste", "f_profit": "Beneficio", "f_customer": "Cliente", "f_city": "Ciudad", "f_payment": "Método de pago",  "f_status": "Estado", "f_discount": "Descuento", "f_channel": "Canal", "f_salesperson": "Vendedor", "f_branch": "Sucursal", "f_supplier": "Proveedor", "f_stock": "Existencias",
 "needs_data": "Suba un archivo o cargue primero los datos de demostración.", "go_to_upload": "Ir a Subir",
 "preview_title": "Vista de datos", "rows": "Filas", "columns": "Columnas", "date_range": "Rango de fechas",
 "health": "Puntuación de salud de los datos", "col_types": "Columnas detectadas", "what_we_can": "Qué pueden responder estos datos", "cap_yes": "Disponible", "cap_no": "Falta",

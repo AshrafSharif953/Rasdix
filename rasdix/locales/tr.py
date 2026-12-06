@@ -1,4 +1,8 @@
 TR = {
+    "c_discount": "İndirim", "c_discount_pct": "İndirim %", "c_channel": "Kanal", "c_salesperson": "Satış temsilcisi",
+    "c_branch": "Şube", "c_supplier": "Tedarikçi", "c_stock": "Stok",
+    "issue_discount_negative": "Negatif indirimler", "issue_discount_above_revenue": "Satıştan büyük indirim",
+    "issue_stock_negative": "Negatif stok",
 "tagline": "İşletmenizi net görün",
 "nav_home": "Ana sayfa", "nav_upload": "Yükle", "nav_preview": "Veri önizleme", "nav_cleaning": "Veri temizleme", "nav_overview": "Genel bakış",
 "nav_sales": "Satış analizi", "nav_products": "Ürün analizi", "nav_customers": "Müşteriler (sadık ve kaybedilen)", "nav_assistant": "Verinize sorun",
@@ -47,7 +51,7 @@ TR = {
 "mapping_title": "Sütun eşleştirme", "mapping_help": "Sütunlarınızı standart alanlarla eşleştirdik. Yanlış görünenleri düzeltin.",
 "not_mapped": "(dosyamda yok)", "apply_mapping": "Uygula",
 "f_date": "Tarih", "f_time": "Sipariş saati", "f_currency": "Para birimi", "f_order_id": "Sipariş no", "f_product": "Ürün", "f_category": "Kategori", "f_quantity": "Adet", "f_price": "Birim fiyat",
-"f_revenue": "Gelir", "f_cost": "Maliyet", "f_profit": "Kâr", "f_customer": "Müşteri", "f_city": "Şehir", "f_payment": "Ödeme yöntemi", "f_status": "Durum",
+"f_revenue": "Gelir", "f_cost": "Maliyet", "f_profit": "Kâr", "f_customer": "Müşteri", "f_city": "Şehir", "f_payment": "Ödeme yöntemi",  "f_status": "Durum", "f_discount": "İndirim", "f_channel": "Kanal", "f_salesperson": "Satış temsilcisi", "f_branch": "Şube", "f_supplier": "Tedarikçi", "f_stock": "Stok",
 "needs_data": "Önce bir dosya yükleyin veya demo verisini açın.", "go_to_upload": "Yüklemeye git",
 "preview_title": "Veri önizleme", "rows": "Satır", "columns": "Sütun", "date_range": "Tarih aralığı",
 "health": "Veri sağlığı puanı", "col_types": "Algılanan sütunlar", "what_we_can": "Bu veri neleri yanıtlayabilir", "cap_yes": "Var", "cap_no": "Eksik",
