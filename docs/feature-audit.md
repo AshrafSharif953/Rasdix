@@ -6,9 +6,11 @@
 
 ## الإجمالي
 
-- كامل: **119** من 200
-- جزئي: **51**
-- ناقص: **30**
+- كامل: **122** من 200
+- جزئي: **50**
+- ناقص: **28**
+
+آخر تحديث: 6 ديسمبر 2026 على الإصدار 0.70.0 (بعد تحديث صفوف التسرب والتشفير وقياس الأداء).
 
 | القسم | كامل | جزئي | ناقص |
 |---|---|---|---|
@@ -118,7 +120,7 @@
 | 64 | Customer Segmentation | كامل | customers.value_segments + rfm | — |
 | 65 | RFM Analysis | كامل | customers.rfm | — |
 | 66 | Customer Lifetime Value | كامل | `waznoun/clv.py` | قيمة العميل على المدة اللي اتشاهدت، والفجوات محسوبة |
-| 67 | Customer Churn Detection | جزئي | customers.rfm (At risk / Lost) | تصنيف RFM، مفيش كشف توقف صريح بقاعدة زمنية |
+| 67 | Customer Churn Detection | كامل | waznoun/churn.py: churn_table + صفحة العملاء والتقرير | — (قاعدة زمنية يحددها المستخدم، وسبب من اتنين بس) |
 | 68 | New Customer Analysis | كامل | customers.new_vs_returning | — |
 | 69 | Returning Customer Analysis | كامل | customers.new_vs_returning, repeat_summary | — |
 | 70 | Customer Retention Rate | كامل | `waznoun/retention.py` | نسبة اللي رجعوا الشهر اللي بعده وخلال 3 شهور |
@@ -244,7 +246,7 @@
 | 155 | Offline-First Architecture | كامل | webmode.is_web + تشغيل محلي | — |
 | 156 | Local Data Processing | كامل | كل التحليل محلي | — |
 | 157 | No Mandatory Cloud Upload | كامل | النسخة الأوفلاين مش بترفع حاجة | — |
-| 158 | Local Encryption | ناقص | — | الملفات المحلية مش مشفرة |
+| 158 | Local Encryption | كامل | waznoun/sealed.py + store.save_project | — (AES-256-GCM، مفتاح جهاز أو كلمة سر) |
 | 159 | Secure Database Credentials | كامل | dbconnect: keyring (OS keychain), redact | — |
 | 160 | Role-Based Access Control | كامل | accounts.can/set_role | — |
 | 161 | Audit Logs | كامل | audit.record/events + تصدير CSV | — |
@@ -282,9 +284,9 @@
 | 183 | Processing Progress Indicator | جزئي | شريط تقدم في رفع/فحص الجودة | مفيش تقدم لمراحل التحليل الطويلة |
 | 184 | Background Processing | جزئي | خيوط في عدّاد الفتح وفتح المتصفح | التحليل نفسه متزامن |
 | 185 | Memory-Efficient Processing | ناقص | — | مفيش تحويل أنواع لتقليل الذاكرة ولا معالجة على دفعات |
-| 186 | Performance Monitoring | ناقص | — | — |
+| 186 | Performance Monitoring | كامل | scripts/bench_large.py + docs/METHODOLOGY.md | — (قياس المسار كله وذروة الذاكرة) |
 | 187 | Detailed Error Messages | كامل | رسائل خطأ مترجمة لكل حالة مع السبب | — |
-| 188 | Automated Regression Tests | كامل | 375 تست + اختبار كل صفحة بلغتين في CI | — |
+| 188 | Automated Regression Tests | كامل | 549 تست + اختبار كل صفحة بلغتين في CI | — |
 | 189 | Data Integrity Validation | كامل | reconcile (قبل/بعد/داخل التحليل) | — |
 | 190 | Reproducible Analysis | كامل | المشروع بيحفظ الملف والتنظيف والفلاتر | — |
 | 191 | Calculation Transparency | كامل | trust.py + شرح كل نقطة في health + صيغ المؤشرات | — |
