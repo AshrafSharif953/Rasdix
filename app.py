@@ -125,14 +125,16 @@ def one_currency(df: pd.DataFrame | None) -> pd.DataFrame | None:
     return df[keep] if keep.any() else df
 
 
-def excluded_note() -> str:
-    """One line naming the rows the currency choice leaves out, for the report and the workbook.
+def excluded_note(df: pd.DataFrame | None = None) -> str:
+    """The lines the report and the workbook must carry: rows the currency choice leaves out, and rows
+    whose amount was turned round because the status says returned.
 
-    A report that silently drops rows reads as the whole truth. This says how many, and in which currency.
+    A report that silently drops rows reads as the whole truth, and a number that changed without a word
+    is worse. The return count describes the rows the figures come from, so a filtered report cannot
+    claim rows it left out.
     """
     fa = frame_all()
-    note = ""
-    note = uilabels.return_note(fa, lang(), schema.RETURN_FIX_COL)
+    note = uilabels.return_note(df if df is not None else fa, lang(), schema.RETURN_FIX_COL)
     if note:
         srcs = S("file_names") or []
         if len(srcs) == 1:
@@ -141,7 +143,7 @@ def excluded_note() -> str:
         return note
     cur = S("currency", "")
     if not cur:
-        return ""
+        return note
     codes = fa["currency"].fillna("").astype(str)
     keep = codes.eq(cur) | (codes.eq("") & (S("blank_currency_as", "") == cur))
     out = fa[~keep]
