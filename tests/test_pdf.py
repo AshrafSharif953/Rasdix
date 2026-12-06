@@ -7,7 +7,7 @@ import pytest
 import pandas as pd
 import pytest
 
-from masrin import reports
+from waznoun import reports
 
 ARABIC_LONG = "جهاز تنقية هواء منزلي بمؤين بلازما وفلتر هيبا ثلاثي المراحل موديل إكس ٩٠٠ برو"
 
@@ -62,7 +62,7 @@ def test_rtl_wrap_puts_the_bullet_at_the_start_of_the_line():
 
 def _small_frame():
     import pandas as pd
-    from masrin import schema
+    from waznoun import schema
     rows = [dict(order_id=f"o{i}", date="2025-01-05", product="A", quantity=2, price=100, cost=60,
                  status="Completed", customer=f"c{i%4}", revenue=200, profit=80) for i in range(12)]
     rows.append(dict(order_id="r1", date="2025-01-06", product="A", quantity=1, price=100, cost=60,
@@ -74,7 +74,7 @@ def _small_frame():
 def test_the_note_keeps_its_words_and_escapes_what_would_break_the_pdf():
     """A file name with & or < in it must not take the export down, and the sentence must survive."""
     from reportlab.lib.styles import ParagraphStyle
-    from masrin import brief
+    from waznoun import brief
     st = ParagraphStyle("w", fontName="DejaVu", fontSize=8.5, leading=12)
     got = brief.note_paragraph("2 rows & <sales>.xlsx", st, False, 400).getPlainText()
     assert "2 rows & <sales>.xlsx" in got
@@ -87,7 +87,7 @@ def test_the_note_keeps_its_words_and_escapes_what_would_break_the_pdf():
 def test_the_decisions_page_stays_one_page_with_a_long_note():
     """The page is called one page: a long data-quality line must not push the last item onto a second."""
     import re as _re
-    from masrin import brief
+    from waznoun import brief
     df = _small_frame()
     note = " · ".join([f"row {i} was counted as money back" for i in range(12)])
     for lang in ("ar", "en"):

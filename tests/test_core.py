@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from masrin import anomaly, assistant, cleaning, customers, forecast, i18n, insights, loader, metrics, products, reports, schema
+from waznoun import anomaly, assistant, cleaning, customers, forecast, i18n, insights, loader, metrics, products, reports, schema
 
 
 # ---- schema
@@ -259,7 +259,7 @@ def test_report_masks_customer_names(frame):
 
 def test_health_and_notes(frame):
     demo_df = frame
-    from masrin import health, insights
+    from waznoun import health, insights
     h = health.health_score(demo_df)
     assert 0 <= h["score"] <= 100 and h["parts"]
     assert "trend" in insights.chart_notes(demo_df)
@@ -267,7 +267,7 @@ def test_health_and_notes(frame):
 
 
 def test_shop_tools(frame):
-    from masrin import shop
+    from waznoun import shop
     assert "12" in shop.daily_summary(frame, "en") or len(shop.daily_summary(frame, "ar")) > 20
     assert not shop.stock_tools(frame).empty
     assert shop.goal_progress(frame, 1000)["target"] == 1000
@@ -276,7 +276,7 @@ def test_shop_tools(frame):
 
 
 def test_sim_and_due(frame):
-    from masrin import shop
+    from waznoun import shop
     p = frame["product"].iloc[0]
     r = shop.price_sim(frame, p, 10)
     assert r["new_rev"] >= 0
@@ -284,7 +284,7 @@ def test_sim_and_due(frame):
 
 
 def test_brief_and_quality(frame):
-    from masrin import brief, shop
+    from waznoun import brief, shop
     for lg in ("ar", "en"):
         pdf = brief.build_brief(frame, lg, "EGP", "Test")
         assert pdf[:4] == b"%PDF"
@@ -309,7 +309,7 @@ def test_egyptian_dialect(frame, q, key):
 
 
 def test_messy_header_and_totals():
-    from masrin import loader
+    from waznoun import loader
     csv = "تقرير المبيعات,,,\n,,,\nالتاريخ,المنتج,الكمية,الايراد\n2025-01-01,شاي,2,100\n2025-01-02,سكر,1,50\nالإجمالي,,3,150\n"
     lf = loader.load_bytes("m.csv", csv.encode("utf-8"))
     assert list(lf.df.columns)[:2] == ["التاريخ", "المنتج"]
@@ -317,7 +317,7 @@ def test_messy_header_and_totals():
 
 
 def test_debt_aging():
-    from masrin import debt
+    from waznoun import debt
     import pandas as pd
     d = debt.aging(pd.DataFrame({"customer": ["A", "B", "", "C"], "amount": [100, 50, 10, 0], "due": ["2026-01-01", "2026-03-10", "2026-01-01", "2026-01-01"]}), "2026-03-15")
     assert list(d["customer"]) == ["A", "B"]
@@ -328,7 +328,7 @@ def test_debt_aging():
 
 def test_locales_consistent():
     import re
-    from masrin import i18n
+    from waznoun import i18n
     for code in ("fr", "es", "tr"):
         d = i18n.STRINGS[code]
         for k, v in d.items():
@@ -337,7 +337,7 @@ def test_locales_consistent():
 
 
 def test_bridge_adds_up(frame):
-    from masrin import bridge
+    from waznoun import bridge
     b = bridge.bridge(frame)
     assert b is not None
     assert abs(b["volume"] + b["price"] + b["new"] + b["lost"] - b["total"]) < 1
@@ -347,13 +347,13 @@ def test_bridge_adds_up(frame):
 
 
 def test_detect_kind():
-    from masrin import schema
+    from waznoun import schema
     assert schema.detect_kind(["Employee", "Salary", "Department"])[0] == "payroll"
     assert schema.detect_kind(["order_id", "product", "revenue", "quantity"])[0] == "sales"
 
 
 def test_number_formatting_is_bidi_safe():
-    from masrin import i18n
+    from waznoun import i18n
     ar = i18n.fmt_money(-56774, "EGP", "ar")
     # the number is isolated left-to-right so the minus stays on the digits, and the unit sits outside it
     assert ar.startswith("\u2066") and "\u2069" in ar and ar.rstrip().endswith("جنيه")
@@ -368,7 +368,7 @@ def test_number_formatting_is_bidi_safe():
 
 
 def test_singular_plural_and_goal_wording():
-    from masrin import i18n
+    from waznoun import i18n
     one = i18n.tr("en", "hero_loss", n=1)
     assert "product(s)" not in one and "1 product is" in one
     many = i18n.tr("en", "hero_loss", n=3)
@@ -379,7 +379,7 @@ def test_singular_plural_and_goal_wording():
 
 def test_locales_have_matching_placeholders():
     import string
-    from masrin import i18n
+    from waznoun import i18n
 
     def fields(s):
         return sorted({f for _, f, _, _ in string.Formatter().parse(s) if f})
@@ -392,7 +392,7 @@ def test_locales_have_matching_placeholders():
 
 
 def test_all_locales_are_complete():
-    from masrin import i18n
+    from waznoun import i18n
     for lang in ("ar", "fr", "es", "tr"):
         missing = [k for k in i18n.EN if k not in i18n.STRINGS[lang]]
         assert missing == [], (lang, missing[:10])
@@ -409,7 +409,7 @@ def test_parse_hours_numeric_and_fraction():
 
 
 def test_peak_hours(frame):
-    from masrin import peak
+    from waznoun import peak
     assert peak.has_time(frame)
     g = peak.by_hour(frame)
     assert len(g) == 24
@@ -424,7 +424,7 @@ def test_peak_hours(frame):
 
 
 def test_peak_absent_without_time(frame):
-    from masrin import peak
+    from waznoun import peak
     bare = frame.drop(columns=["hour"])
     assert not peak.has_time(bare)
     assert peak.by_hour(bare).empty
@@ -439,7 +439,7 @@ def _mini(rows):
 
 
 def test_bridge_steps_reconcile_on_sample(frame):
-    from masrin import bridge
+    from waznoun import bridge
     b = bridge.bridge(frame)
     assert b is not None
     steps = b["volume"] + b["price"] + b["new"] + b["lost"]
@@ -448,7 +448,7 @@ def test_bridge_steps_reconcile_on_sample(frame):
 
 
 def test_bridge_decomposition_with_new_and_lost_products():
-    from masrin import bridge
+    from waznoun import bridge
     d = _mini([("2025-01-05", "A", 10, 100.0), ("2025-01-06", "B", 5, 50.0),
                ("2025-02-27", "A", 12, 132.0), ("2025-02-28", "C", 4, 40.0)])
     b = bridge.bridge(d)
@@ -491,7 +491,7 @@ def test_detect_currency_from_the_file():
 # ---- templates for files that are not sales
 def test_template_summary_on_expenses_file():
     from pathlib import Path as _P
-    from masrin import templates
+    from waznoun import templates
     raw = pd.read_csv(_P(__file__).resolve().parents[1] / "data" / "sample_expenses.csv")
     kind, conf = schema.detect_kind(raw.columns)
     assert kind == "invoices" and conf >= 0.5
@@ -505,7 +505,7 @@ def test_template_summary_on_expenses_file():
 
 
 def test_template_monthly_and_change():
-    from masrin import templates
+    from waznoun import templates
     d = pd.DataFrame({"date": pd.to_datetime(["2025-01-05", "2025-01-20", "2025-02-05", "2025-02-20"]),
                       "revenue": [100.0, 100.0, 150.0, 150.0], "cancelled": [False] * 4})
     m = templates.monthly(d)
@@ -515,7 +515,7 @@ def test_template_monthly_and_change():
 
 # ---- decision layer
 def test_decisions_are_ranked_by_money(frame, raw):
-    from masrin import decisions
+    from waznoun import decisions
     items = decisions.rank(frame, raw, 5)
     assert 1 <= len(items) <= 5
     # one scale per kind: money leaving now, then exposure, then past spend; biggest first inside each
@@ -534,7 +534,7 @@ def test_decisions_are_ranked_by_money(frame, raw):
 
 def test_decisions_work_for_a_non_sales_file():
     from pathlib import Path as _P
-    from masrin import decisions
+    from waznoun import decisions
     raw = pd.read_csv(_P(__file__).resolve().parents[1] / "data" / "sample_expenses.csv")
     fr = schema.standardize(raw, schema.detect_mapping(raw))
     items = decisions.rank(fr, raw, 5)
@@ -542,7 +542,7 @@ def test_decisions_work_for_a_non_sales_file():
 
 
 def test_decisions_pdf_builds_in_both_languages(frame, raw):
-    from masrin import brief
+    from waznoun import brief
     for lang in ("ar", "en"):
         pdf = brief.build_decisions(frame, lang, "EGP", raw)
         assert pdf[:5] == b"%PDF-"
@@ -560,7 +560,7 @@ def test_parse_hours_numeric_and_fraction():
 
 
 def test_peak_hours(frame):
-    from masrin import peak
+    from waznoun import peak
     assert peak.has_time(frame)
     g = peak.by_hour(frame)
     assert len(g) == 24
@@ -575,7 +575,7 @@ def test_peak_hours(frame):
 
 
 def test_peak_absent_without_time(frame):
-    from masrin import peak
+    from waznoun import peak
     bare = frame.drop(columns=["hour"])
     assert not peak.has_time(bare)
     assert peak.by_hour(bare).empty

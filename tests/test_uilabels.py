@@ -1,7 +1,7 @@
 """The wording app.py used to build inline, now testable without a page running."""
 import pytest
 
-from masrin import i18n, uilabels
+from waznoun import i18n, uilabels
 
 
 def test_money_keeps_the_currency_and_the_grouped_digits_in_both_languages():
@@ -55,7 +55,7 @@ def test_every_language_has_the_words_these_labels_use(lang):
 
 def test_the_return_note_counts_the_rows_and_says_nothing_when_there_are_none():
     import pandas as pd
-    from masrin import schema
+    from waznoun import schema
     df = pd.DataFrame({schema.RETURN_FIX_COL: [True, False, True]})
     note = uilabels.return_note(df, "ar", schema.RETURN_FIX_COL)
     assert "2" in note and i18n.tr("ar", "rep_return_fixed", n="2") == note
@@ -68,7 +68,7 @@ def test_the_return_note_counts_the_rows_and_says_nothing_when_there_are_none():
 def test_the_return_count_follows_the_rows_it_is_given():
     """A filtered report must not claim rows it left out, so the count is taken from its own frame."""
     import pandas as pd
-    from masrin import schema
+    from waznoun import schema
     full = pd.DataFrame({schema.RETURN_FIX_COL: [True, True, False], "product": ["A", "B", "A"]})
     part = full[full["product"] == "A"]
     assert "2" in uilabels.return_note(full, "ar", schema.RETURN_FIX_COL)

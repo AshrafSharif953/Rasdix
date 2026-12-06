@@ -7,7 +7,7 @@ app ever changes what revenue, profit, orders or the cancellation rate mean, one
 import pandas as pd
 import pytest
 
-from masrin import cleaning, metrics, schema, store
+from waznoun import cleaning, metrics, schema, store
 
 
 def frame(**over):
@@ -85,7 +85,7 @@ def test_an_exact_duplicate_row_is_removed_and_counted_in_the_log():
 
 
 def test_the_reconciliation_names_every_row_it_removed():
-    from masrin import reconcile
+    from waznoun import reconcile
 
     df = pd.concat([frame(), frame().iloc[[0]]], ignore_index=True)
     out, log = cleaning.apply_cleaning(df, {"drop_duplicates": True})

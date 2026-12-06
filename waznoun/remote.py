@@ -1,7 +1,7 @@
 """Sources that live off this machine: a published Google Sheet, a SQL server, the Shopify Admin API.
 
-These are the only places Masrin makes a network call, and only when the user connects one of them.
-Secrets are never saved by Masrin: a database address or an API token is read from an environment
+These are the only places Waznoun makes a network call, and only when the user connects one of them.
+Secrets are never saved by Waznoun: a database address or an API token is read from an environment
 variable, and only the NAME of that variable is stored. Nothing here is ever written back to the source.
 
 Honest status: the SQL path is tested on SQLite only (other databases need their own driver installed);
@@ -22,8 +22,8 @@ from . import loader
 
 MAX_ROWS = loader.MAX_ROWS
 TIMEOUT = 30
-DB_VAR = re.compile(r"^MASRIN_DB_[A-Z0-9_]{1,40}$")
-SHOP_VAR = re.compile(r"^MASRIN_SHOPIFY_[A-Z0-9_]{1,40}$")
+DB_VAR = re.compile(r"^WAZNOUN_DB_[A-Z0-9_]{1,40}$")
+SHOP_VAR = re.compile(r"^WAZNOUN_SHOPIFY_[A-Z0-9_]{1,40}$")
 SHOP_HOST = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}\.myshopify\.com$")
 GOOGLE_HOSTS = ("docs.google.com", "googleusercontent.com")
 SHOPIFY_VERSION = "2024-10"
@@ -56,7 +56,7 @@ class _Redirects(urllib.request.HTTPRedirectHandler):
 
 
 def _get(url: str, headers: dict | None = None, opener=None) -> tuple[bytes, dict]:
-    req = urllib.request.Request(url, headers=headers or {"User-Agent": "Masrin"})
+    req = urllib.request.Request(url, headers=headers or {"User-Agent": "Waznoun"})
     op = opener or urllib.request.build_opener()
     with op.open(req, timeout=TIMEOUT) as r:
         data = r.read(loader.MAX_BYTES + 1)
@@ -137,7 +137,7 @@ def read_shopify(shop: str, var: str, fetch=None, max_pages: int = 40) -> pd.Dat
     import json
     url = f"https://{shop.strip().lower()}/admin/api/{SHOPIFY_VERSION}/orders.json?status=any&limit=250"
     orders: list[dict] = []
-    getter = fetch or (lambda u: _get(u, {"X-Shopify-Access-Token": token, "User-Agent": "Masrin"}))
+    getter = fetch or (lambda u: _get(u, {"X-Shopify-Access-Token": token, "User-Agent": "Waznoun"}))
     for _ in range(max_pages):
         data, headers = getter(url)
         orders += json.loads(data.decode("utf-8")).get("orders", [])

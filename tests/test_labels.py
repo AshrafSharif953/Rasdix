@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from masrin import bridge, i18n, schema
+from waznoun import bridge, i18n, schema
 
 
 def test_every_mapping_field_has_a_label_in_all_five_languages():

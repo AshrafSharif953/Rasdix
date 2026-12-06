@@ -5,13 +5,13 @@ from datetime import datetime, timedelta
 import pandas as pd
 import pytest
 
-from masrin import imports, sources
+from waznoun import imports, sources
 
 
 @pytest.fixture
 def env(tmp_path, monkeypatch):
-    monkeypatch.setenv("MASRIN_DATA", str(tmp_path / "data"))
-    monkeypatch.setenv("MASRIN_SOURCES", str(tmp_path / "sources.json"))
+    monkeypatch.setenv("WAZNOUN_DATA", str(tmp_path / "data"))
+    monkeypatch.setenv("WAZNOUN_SOURCES", str(tmp_path / "sources.json"))
     return tmp_path
 
 

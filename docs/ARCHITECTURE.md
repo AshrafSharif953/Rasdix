@@ -1,6 +1,6 @@
 # Architecture
 
-Masrin is deliberately simple: a pure-Python core library (`masrin/`) plus a thin Streamlit UI (`app.py`).
+Waznoun is deliberately simple: a pure-Python core library (`waznoun/`) plus a thin Streamlit UI (`app.py`).
 
 ## Layers
 

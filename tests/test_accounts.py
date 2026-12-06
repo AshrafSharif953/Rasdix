@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from masrin import accounts
+from waznoun import accounts
 
 
 @pytest.fixture

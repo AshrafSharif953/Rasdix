@@ -6,11 +6,11 @@ Application page: https://signpath.org/apply.html · Conditions: https://signpat
 
 ## What the application is for
 
-A free code-signing certificate for the Masrin Windows build, issued to SignPath Foundation with the private key held in their HSM, so that `Masrin-Setup-<version>.exe` no longer trips SmartScreen. Nothing else about the build changes.
+A free code-signing certificate for the Waznoun Windows build, issued to SignPath Foundation with the private key held in their HSM, so that `Waznoun-Setup-<version>.exe` no longer trips SmartScreen. Nothing else about the build changes.
 
 ## Project description (to paste into the form)
 
-> Masrin is a free, offline-first business-analytics desktop application for small businesses. A shop or a small company exports its sales from whatever system it already uses (Excel or CSV), and Masrin cleans the file, finds what is wrong with it, and answers the questions an owner actually asks: what did I sell, what did I earn after cost, which products lose money, which customers stopped buying, why revenue moved, and what is next month likely to look like. It produces an Arabic or English PDF/Excel report that can be handed to someone else.
+> Waznoun is a free, offline-first business-analytics desktop application for small businesses. A shop or a small company exports its sales from whatever system it already uses (Excel or CSV), and Waznoun cleans the file, finds what is wrong with it, and answers the questions an owner actually asks: what did I sell, what did I earn after cost, which products lose money, which customers stopped buying, why revenue moved, and what is next month likely to look like. It produces an Arabic or English PDF/Excel report that can be handed to someone else.
 >
 > The application runs entirely on the user's own machine. There is no cloud account, no telemetry beyond one anonymous "the app was opened" counter that carries only the version and can be switched off, and no paid API. Data never leaves the device unless the user deliberately configures a read-only online source (Google Sheets, SQL, Shopify) or uses the optional hosted trial.
 >
@@ -18,12 +18,12 @@ A free code-signing certificate for the Masrin Windows build, issued to SignPath
 
 ## Links
 
-- Repository: https://github.com/AshrafSharif953/Masrin
-- Licence: https://github.com/AshrafSharif953/Masrin/blob/main/LICENSE (MIT)
-- Releases: https://github.com/AshrafSharif953/Masrin/releases
-- Build workflow: https://github.com/AshrafSharif953/Masrin/blob/main/.github/workflows/build-windows.yml
-- Documentation: https://github.com/AshrafSharif953/Masrin/blob/main/README.md (English and Arabic), `docs/USER_GUIDE.en.md`, `docs/USER_GUIDE.ar.md`, `docs/ARCHITECTURE.md`
-- Landing page: https://ashrafsharif953.github.io/Masrin/
+- Repository: https://github.com/AshrafSharif953/Waznoun
+- Licence: https://github.com/AshrafSharif953/Waznoun/blob/main/LICENSE (MIT)
+- Releases: https://github.com/AshrafSharif953/Waznoun/releases
+- Build workflow: https://github.com/AshrafSharif953/Waznoun/blob/main/.github/workflows/build-windows.yml
+- Documentation: https://github.com/AshrafSharif953/Waznoun/blob/main/README.md (English and Arabic), `docs/USER_GUIDE.en.md`, `docs/USER_GUIDE.ar.md`, `docs/ARCHITECTURE.md`
+- Landing page: https://ashrafsharif953.github.io/Waznoun/
 - Optional hosted trial: https://rasdix-app.onrender.com/
 
 ## How each condition is met
@@ -31,8 +31,8 @@ A free code-signing certificate for the Masrin Windows build, issued to SignPath
 | Condition | Evidence in the repository |
 | --- | --- |
 | OSI-approved licence, no dual licensing | MIT in `LICENSE`; nothing in the repository is offered under another licence |
-| No proprietary or closed components | All application code is in `masrin/` and `app.py`; dependencies are permissively licensed (Streamlit, pandas, numpy, reportlab, openpyxl) |
-| No malware, no potentially unwanted programs | No auto-update, no bundled installers, no adware. The only outbound request the app makes on its own is the anonymous open counter documented in the README, which can be disabled with `MASRIN_OPEN_COUNTER=off` |
+| No proprietary or closed components | All application code is in `waznoun/` and `app.py`; dependencies are permissively licensed (Streamlit, pandas, numpy, reportlab, openpyxl) |
+| No malware, no potentially unwanted programs | No auto-update, no bundled installers, no adware. The only outbound request the app makes on its own is the anonymous open counter documented in the README, which can be disabled with `WAZNOUN_OPEN_COUNTER=off` |
 | Actively maintained, with released versions | Public releases since v0.1; the version history is in the releases page and the repository log |
 | Documented functionality | README in two languages, user guides in both, architecture document, sample report and screenshots |
 | Verifiable automated builds from source | `.github/workflows/build-windows.yml` runs on `windows-latest`, runs the test suite and the page smoke test, builds the exe and zip from the tagged commit, and attaches them to a draft release; the maintainer is the only one who publishes a draft |
@@ -40,7 +40,7 @@ A free code-signing certificate for the Masrin Windows build, issued to SignPath
 
 ## Code signing policy (the short version, for the form)
 
-- What gets signed: `Masrin-Setup-<version>.exe` and `Masrin-windows-<version>.zip`, built by the GitHub Actions workflow from the commit being released.
+- What gets signed: `Waznoun-Setup-<version>.exe` and `Waznoun-windows-<version>.zip`, built by the GitHub Actions workflow from the commit being released.
 - Who approves: Ashraf Sharif, the project maintainer, approves each release by hand after the build and the tests pass.
 - What is never signed: local or experimental builds, builds from forks, anything not produced by the workflow above.
 - Where the release notes live: the GitHub release body, which states what changed and what is still untested.

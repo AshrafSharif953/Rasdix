@@ -1,10 +1,10 @@
 import os, sys, io, json, time, sqlite3, tempfile, traceback
 tmp = tempfile.mkdtemp()
-os.environ["MASRIN_USERS"] = tmp + "/users.json"; os.environ["MASRIN_SOURCES"] = tmp + "/sources.json"
-os.environ["MASRIN_PROJECTS"] = tmp + "/proj"
+os.environ["WAZNOUN_USERS"] = tmp + "/users.json"; os.environ["WAZNOUN_SOURCES"] = tmp + "/sources.json"
+os.environ["WAZNOUN_PROJECTS"] = tmp + "/proj"
 sys.path.insert(0, os.path.expanduser("~/BizLens-AI"))
 import pandas as pd, numpy as np
-from masrin import loader, schema, filters, autodash, reports, accounts, sources, cleaning, dashboards, store, decisions, health
+from waznoun import loader, schema, filters, autodash, reports, accounts, sources, cleaning, dashboards, store, decisions, health
 R = []
 def T(group, name, fn, expect_fail=None):
     """expect_fail: a LoadError key or None. Records pass/fail with the exact error."""
@@ -182,8 +182,8 @@ T("accounts", "duplicate user rejected", dup)
 def lastadmin():
     ok = accounts.delete_user("boss"); return f"deleted last admin={ok}; users left={[u['name'] for u in accounts.users()]}"
 T("accounts", "role change + change password", lambda: (accounts.set_role("ann","viewer"), accounts.change_password("ann","newpass99"), bool(accounts.check_password("ann","newpass99")))[-1])
-T("accounts", "password file not plaintext", lambda: ("pass1234" not in open(os.environ["MASRIN_USERS"]).read()))
-T("accounts", "users file permissions", lambda: oct(os.stat(os.environ["MASRIN_USERS"]).st_mode & 0o777))
+T("accounts", "password file not plaintext", lambda: ("pass1234" not in open(os.environ["WAZNOUN_USERS"]).read()))
+T("accounts", "users file permissions", lambda: oct(os.stat(os.environ["WAZNOUN_USERS"]).st_mode & 0o777))
 # projects isolation
 def iso():
     store.save_project("u1", raw=base.head(50)); store.save_project("u2", raw=base.head(20)); a = store.load_project("u1"); b = store.load_project("u2"); return f"u1={len(a['raw'])} u2={len(b['raw'])}"

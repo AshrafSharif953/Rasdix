@@ -87,7 +87,7 @@ TR = {
 "gen_brief": "Tek sayfalık yönetici özeti (PDF)", "dl_brief": "Özeti indir", "brief_title": "Yönetici özeti", "brief_sub": "Karar vericiler için tek sayfa",
 "brief_review": "İncelenecek ürünler", "brief_outlook": "Görünüm",
 "settings_title": "Ayarlar", "privacy_title": "Gizlilik ve sınırlar", "clear_data": "Bu oturumdaki tüm verileri sil", "cleared": "Oturum verileri silindi.",
-"about": "Masrin MIT lisansıyla ücretsiz ve açık kaynaklıdır: kullanabilir, kopyalayabilir, değiştirebilir ve ticari olarak da paylaşabilirsiniz. Ücretli sürüm ve lisans anahtarı yoktur.",
+"about": "Waznoun MIT lisansıyla ücretsiz ve açık kaynaklıdır: kullanabilir, kopyalayabilir, değiştirebilir ve ticari olarak da paylaşabilirsiniz. Ücretli sürüm ve lisans anahtarı yoktur.",
 "health_title": "İşletme sağlığı", "health_sub": "Marj, büyüme, iptaller, zarar ettiren ürünler ve tekrar alan müşterilerden 0-100 arası basit bir puan.",
 "h_margin": "Kâr marjı", "h_growth": "Aylık büyüme", "h_cancel": "İptal edilen siparişler", "h_losing": "Zarar ettiren ürünler", "h_repeat": "Tekrar alan müşteriler",
 "h_good": "Sağlıklı", "h_warn": "Dikkat gerekli", "h_risk": "Risk altında", "h_info": "Bilgi", "h_na": "Yeterli veri yok",
@@ -206,7 +206,7 @@ TR.update({
     "issue_fixable": "Düzeltilebilir",
     "issue_review": "Sizin incelemeniz gerekiyor",
     "kind_line": "Bu dosya şuna benziyor: {kind}.",
-    "kind_note": "Masrin bugün en iyi analizi satış verisinde veriyor. Diğer türler temizleme ve veri kalitesi kontrolünden yararlanır; özel panolar planlanıyor.",
+    "kind_note": "Waznoun bugün en iyi analizi satış verisinde veriyor. Diğer türler temizleme ve veri kalitesi kontrolünden yararlanır; özel panolar planlanıyor.",
     "lapsed_msg": "Merhaba! Sizi özledik. Bir sonraki siparişiniz için küçük bir teklifimiz var. Müşterimiz olduğunuz için teşekkürler.",
     "lapsed_msg_title": "Hazır mesaj (kopyalayıp WhatsApp'tan gönderin)",
     "lapsed_sub": "{days}+ gündür sipariş vermeyen iyi müşteriler. Önce onlarla iletişime geçin.",
@@ -228,7 +228,7 @@ TR.update({
     "period_b": "Dönem B",
     "prev_period": "Önceki dönem",
     "preview_fix": "Değişiklikleri önizle",
-    "privacy_text": "Masrin bilgisayarınızda çalışır. Dosyalar yalnızca veri olarak okunur: makro veya formül asla çalıştırılmaz. Yüklenen veriler bu oturum boyunca bellekte durur ve bir şey indirmediğiniz sürece kaydedilmez. Yukarıdaki isteğe bağlı yapay zekâ modelini açıp kabul etmediğiniz sürece hiçbir yere veri gönderilmez. Müşteri adları raporlarda gizlenebilir. Sınırlar: {mb} MB'a kadar dosya, {rows} satır. Tahminler ve öneriler istatistiksel tahminlerdir, garanti değildir.",
+    "privacy_text": "Waznoun bilgisayarınızda çalışır. Dosyalar yalnızca veri olarak okunur: makro veya formül asla çalıştırılmaz. Yüklenen veriler bu oturum boyunca bellekte durur ve bir şey indirmediğiniz sürece kaydedilmez. Yukarıdaki isteğe bağlı yapay zekâ modelini açıp kabul etmediğiniz sürece hiçbir yere veri gönderilmez. Müşteri adları raporlarda gizlenebilir. Sınırlar: {mb} MB'a kadar dosya, {rows} satır. Tahminler ve öneriler istatistiksel tahminlerdir, garanti değildir.",
     "rep_anomalies": "Olağandışı olaylar",
     "rep_customers": "Müşteri analizi",
     "rep_exec": "Yönetici özeti",
@@ -236,7 +236,7 @@ TR.update({
     "rep_exec_profit": " Kâr {profit} oldu (marj %{margin:.1f}).",
     "rep_exec_text": "{start} - {end} arasında ciro {rev} oldu, {orders} sipariş (ortalama sepet {aov}).{profit} Ciroya göre en iyi ürün {top} oldu.{cancel}",
     "rep_forecast": "Tahmin",
-    "rep_generated": "Masrin ile oluşturuldu",
+    "rep_generated": "Waznoun ile oluşturuldu",
     "rep_kpis": "Temel göstergeler",
     "rep_note": "Tüm rakamlar yüklenen dosyadan hesaplanır. Grafikler ve öneriler otomatik oluşturulur; karar vermeden önce gözden geçirilmelidir.",
     "rep_period": "Dönem",
@@ -266,7 +266,7 @@ TR.update({"c_severity": "Önem"})
 
 
 TR.update({
-    "app_name": "Masrin",
+    "app_name": "Waznoun",
     "kind_sales": "satış verisi",
     "kind_invoices": "faturalar ve ödemeler",
     "kind_inventory": "stok",
@@ -276,7 +276,7 @@ TR.update({
     "cash_zero": "Sabit maliyetler 0, bu yüzden sonuç gerçekten iyi görünüyor. Kira ve maaşları girin.",
     "c_usual_gap_days": "Olağan aralık (gün)",
     "c_days_since": "Son siparişten bu yana gün",
-    "brief_note": "Masrin ile oluşturuldu. Tahminler istatistikidir, garanti değildir.",
+    "brief_note": "Waznoun ile oluşturuldu. Tahminler istatistikidir, garanti değildir.",
     "trust_dupes": "Yinelenen satırlar",
     "trust_missing": "Eksik tarih veya ciro",
     "trust_coverage": "Kapsanan gün",
@@ -588,7 +588,7 @@ TR.update({
 TR.update({
     "nav_sources": "Kaynaklar",
     "src_title": "Veri kaynakları",
-    "src_intro": "Masrin'i bu makinedeki bir dosyaya, klasöre veya yerel veritabanına ya da isteğe bağlı olarak size ait salt okunur bir çevrimiçi kaynağa (Google Sheets, SQL, Shopify) bağlayın. Hiçbir yere yüklenmez.",
+    "src_intro": "Waznoun'i bu makinedeki bir dosyaya, klasöre veya yerel veritabanına ya da isteğe bağlı olarak size ait salt okunur bir çevrimiçi kaynağa (Google Sheets, SQL, Shopify) bağlayın. Hiçbir yere yüklenmez.",
     "src_saved": "Bağlı kaynaklar",
     "src_none": "Henüz bağlı bir şey yok. Aşağıdan ekleyin.",
     "src_add": "Kaynak ekle",
@@ -685,7 +685,7 @@ TR.update({
 })
 
 TR.update({
-    'guide_title': 'Masrin nasıl kullanılır (kısa rehber)',
+    'guide_title': 'Waznoun nasıl kullanılır (kısa rehber)',
 })
 
 TR.update({
@@ -693,18 +693,18 @@ TR.update({
     'src_kind_sql': 'SQL veritabanı (çevrimiçi, salt okunur)',
     'src_kind_shopify': 'Shopify mağazası (çevrimiçi)',
     'src_need_sheets': "Web'de yayımlanmış veya bağlantıya sahip herkesle paylaşılmış bir sayfa. Bağlantısını yapıştırın.",
-    'src_need_sql': 'Veritabanı adresi MASRIN_DB_xxx adlı bir ortam değişkeninde (asla kaydedilmez) ve bir SELECT sorgusu. Sürücü gerekir. Yalnızca SQLite ile denendi.',
-    'src_need_shopify': 'Mağaza adresi (ad.myshopify.com) ve sipariş okuma yetkili Admin API jetonunu tutan ortam değişkeninin ADI (MASRIN_SHOPIFY_xxx). Örnek veriyle denendi.',
+    'src_need_sql': 'Veritabanı adresi WAZNOUN_DB_xxx adlı bir ortam değişkeninde (asla kaydedilmez) ve bir SELECT sorgusu. Sürücü gerekir. Yalnızca SQLite ile denendi.',
+    'src_need_shopify': 'Mağaza adresi (ad.myshopify.com) ve sipariş okuma yetkili Admin API jetonunu tutan ortam değişkeninin ADI (WAZNOUN_SHOPIFY_xxx). Örnek veriyle denendi.',
     'src_path_file': 'Bu makinedeki yol',
     'src_path_folder': 'Bu makinedeki klasör',
     'src_path_sqlite': '.db dosyasının yolu',
     'src_path_sheets': 'Google Sheets bağlantısı',
-    'src_path_sql': 'Değişken adı (MASRIN_DB_...)',
+    'src_path_sql': 'Değişken adı (WAZNOUN_DB_...)',
     'src_path_shopify': 'Mağaza adresi (ad.myshopify.com)',
-    'src_query_shopify': 'Jeton değişkeni adı (MASRIN_SHOPIFY_...)',
+    'src_query_shopify': 'Jeton değişkeni adı (WAZNOUN_SHOPIFY_...)',
     'src_err_bad_sheet_url': 'Bu bir Google Sheets bağlantısı değil.',
     'src_err_sheet_private': 'Google giriş istedi. Sayfayı yayımlayın veya bağlantıyla paylaşın.',
-    'src_err_bad_var': 'Ad MASRIN_DB_ veya MASRIN_SHOPIFY_ ile başlamalı.',
+    'src_err_bad_var': 'Ad WAZNOUN_DB_ veya WAZNOUN_SHOPIFY_ ile başlamalı.',
     'src_err_var_unset': 'Bu ortam değişkeni tanımlı değil.',
     'src_err_driver_missing': 'Bu veritabanının sürücüsü kurulu değil.',
     'src_err_bad_shop': 'ad.myshopify.com kullanın.',
@@ -748,8 +748,8 @@ TR.update({
 TR.update({
     'nav_privacy': 'Gizlilik',
     'prv_title': 'Verileriniz nerede',
-    'prv_lead': 'Masrin, rakamların şirketten çıkmasına gerek kalmadan çalışır.',
-    'prv_off': 'Her şey bu bilgisayarda çalışır. Masrin sunucusu yok, bizde hesap yok, hiçbir şey yüklenmez.',
+    'prv_lead': 'Waznoun, rakamların şirketten çıkmasına gerek kalmadan çalışır.',
+    'prv_off': 'Her şey bu bilgisayarda çalışır. Waznoun sunucusu yok, bizde hesap yok, hiçbir şey yüklenmez.',
     'prv_store': "Çalışma bu makinede tek bir proje dosyasında ve yüklenen/değişen şeylerin yerel kaydında tutulur. İkisini de Ayarlar'dan silebilirsiniz.",
     'prv_out': 'Siz kendiniz çevrimiçi bir kaynak eklemedikçe (Google Sheets, SQL, Shopify) hiçbir şey bu makineden çıkmaz. Bunlar salt okunurdur ve yalnızca ayarın adı saklanır, parola asla.',
     'prv_count': 'Anonim açılış sayacı: uygulama açılırken, yalnızca açıldığını sayan tek bir istek gönderir. İstekte uygulama sürümü dışında hiçbir şey yoktur: dosya adı, dosya içeriği, müşteri, isim veya cihaz kimliği yoktur ve hiçbir IP adresi saklamayız. Uygulama internetsiz de aynı şekilde çalışır ve sayaç kapatılabilir.',
@@ -858,7 +858,7 @@ TR.update({
 TR.update({
     'sched_title': 'Zamanlanmış yenileme (çevrimdışı)',
     'sched_what': 'Küçük bir betik kayıtlı kaynaklarınızı yeniden okur, projeyi kurar ve günün Excel ve CSV raporlarını yazar. Windows Görev Zamanlayıcı bunu her sabah çalıştırabilir.',
-    'sched_steps': "1. Windows **Görev Zamanlayıcı**'yı açın ve **Basit Görev Oluştur**'u seçin.\n2. Adı *Masrin refresh* olsun, **Günlük** ve saati seçin.\n3. **Program başlat**'ı seçin ve `scripts\\\\refresh.bat` dosyasının tam yolunu yazın.\n4. Bitirin, göreve sağ tıklayıp **Çalıştır** ile deneyin.\n5. Raporlar `data\\\\reports` içine düşer, `refresh.log` her çalışmayı anlatır.\n6. Raporlar yerel dosya olarak kalır, hiçbir yere gönderilmez.",
+    'sched_steps': "1. Windows **Görev Zamanlayıcı**'yı açın ve **Basit Görev Oluştur**'u seçin.\n2. Adı *Waznoun refresh* olsun, **Günlük** ve saati seçin.\n3. **Program başlat**'ı seçin ve `scripts\\\\refresh.bat` dosyasının tam yolunu yazın.\n4. Bitirin, göreve sağ tıklayıp **Çalıştır** ile deneyin.\n5. Raporlar `data\\\\reports` içine düşer, `refresh.log` her çalışmayı anlatır.\n6. Raporlar yerel dosya olarak kalır, hiçbir yere gönderilmez.",
 })
 
 TR.update({
@@ -928,8 +928,8 @@ TR.update({
     "bk_import": "Yedeği geri yükle (.zip)",
     "bk_done": "{when} tarihli yedekten {n} dosya geri yüklendi.",
     "bk_skipped": "Bu bilgisayardaki kopya daha yeni olduğu için dokunulmadı: {names}",
-    "bk_bad": "Bu dosya bir Masrin yedeği değil.",
-    "bk_newer_app": "Bu yedek Masrin'in daha yeni bir sürümüyle alınmış. Önce uygulamayı güncelleyin.",
+    "bk_bad": "Bu dosya bir Waznoun yedeği değil.",
+    "bk_newer_app": "Bu yedek Waznoun'in daha yeni bir sürümüyle alınmış. Önce uygulamayı güncelleyin.",
     "names_sug_intro": "Dosyada aynı ürün iki adla duruyor gibi. Siz bir çifti işaretlemeden hiçbir şey değişmez.",
     "names_sug_pick": "Birleştirilecek çiftler",
     "names_sug_apply": "İşaretli çiftleri birleştir",
@@ -939,7 +939,7 @@ TR.update({
     "names_step": "Ad birleştirme",
     "rep_excluded": "Başka para birimindeki {n} satır ({detail}) bu sayılara dahil değil. Dahil etmek için Veri Temizleme sayfasında dönüştürün.",
     "rep_excluded_label": "Dışlanan satırlar",
-    "privacy_text": "Masrin bilgisayarınızda çalışır. Dosyalar yalnızca veri olarak okunur: makro veya formül asla çalıştırılmaz. Masaüstü uygulamasında yüklediğiniz dosya bu makinede yerel proje dosyası olarak tutulur; sayfayı kapatsanız da çalışmanız kaybolmaz ve Ayarlar'dan silebilirsiniz. Çevrimiçi sürüm verilerinizi yalnızca oturum boyunca bellekte tutar. Yukarıdaki isteğe bağlı yapay zekâ modelini açıp kabul etmediğiniz sürece hiçbir yere veri gönderilmez. Müşteri adları raporlarda gizlenebilir. Sınırlar: {mb} MB'a kadar dosya, {rows} satır. Tahminler ve öneriler istatistiksel tahminlerdir, garanti değildir."
+    "privacy_text": "Waznoun bilgisayarınızda çalışır. Dosyalar yalnızca veri olarak okunur: makro veya formül asla çalıştırılmaz. Masaüstü uygulamasında yüklediğiniz dosya bu makinede yerel proje dosyası olarak tutulur; sayfayı kapatsanız da çalışmanız kaybolmaz ve Ayarlar'dan silebilirsiniz. Çevrimiçi sürüm verilerinizi yalnızca oturum boyunca bellekte tutar. Yukarıdaki isteğe bağlı yapay zekâ modelini açıp kabul etmediğiniz sürece hiçbir yere veri gönderilmez. Müşteri adları raporlarda gizlenebilir. Sınırlar: {mb} MB'a kadar dosya, {rows} satır. Tahminler ve öneriler istatistiksel tahminlerdir, garanti değildir."
 })
 
 TR.update({
@@ -984,7 +984,7 @@ TR.update({
 
 TR.update({
     "wk_title": "Haftalık içe aktarma",
-    "wk_intro": "Bir kaynağı açın, Masrin haftada bir yeniden okur, tarihli bir kopya saklar ve günlüğe bir satır yazar. Üzerinde çalıştığınız verinin yerine asla geçmez: yeni kopyayı siz yüklersiniz.",
+    "wk_intro": "Bir kaynağı açın, Waznoun haftada bir yeniden okur, tarihli bir kopya saklar ve günlüğe bir satır yazar. Üzerinde çalıştığınız verinin yerine asla geçmez: yeni kopyayı siz yüklersiniz.",
     "wk_on": "Her hafta içe aktar",
     "wk_last": "Son içe aktarma: {when} · {rows} satır{chg}",
     "wk_next": "Sonraki: {date}",
@@ -1009,11 +1009,11 @@ TR.update({
     "wk_how_manual": "Düğme",
     "wk_ok": "Tamam",
     "wk_err": "Başarısız",
-    "wk_task": "Masrin kapalıyken bile Pazartesi 9:00'da da içe aktar (Windows Görev Zamanlayıcı)",
+    "wk_task": "Waznoun kapalıyken bile Pazartesi 9:00'da da içe aktar (Windows Görev Zamanlayıcı)",
     "wk_task_ok": "Tamam.",
     "wk_task_failed": "Windows zamanlamayı değiştirmeyi reddetti.",
     "wk_task_not_windows": "Zamanlama yalnızca Windows'ta vardır.",
-    "wk_task_not_installed": "Zamanlamayı kullanmak için Windows uygulamasını kurun. Masrin'i açmak yine de geciken içe aktarmayı çalıştırır.",
+    "wk_task_not_installed": "Zamanlamayı kullanmak için Windows uygulamasını kurun. Waznoun'i açmak yine de geciken içe aktarmayı çalıştırır.",
     "wk_new": "{source} kaynağından yeni bir haftalık içe aktarma hazır ({rows} satır). Kaynaklar sayfasından yükleyin.",
     "wk_caught": "Haftalık içe aktarma uygulama açılırken çalıştı: {n}."
 })
@@ -1047,7 +1047,7 @@ TR.update({
 
 TR.update({
     "src_kind_db": "Veritabanı (PostgreSQL, MySQL, SQL Server, SQLite)",
-    "src_need_db": "Erişilebilir bir veritabanı ve salt okunur kullanıcı. Masrin yalnızca okur.",
+    "src_need_db": "Erişilebilir bir veritabanı ve salt okunur kullanıcı. Waznoun yalnızca okur.",
     "db_kind": "Veritabanı türü",
     "db_port": "Port",
     "db_host": "Sunucu adresi",
@@ -1071,10 +1071,10 @@ TR.update({
     "db_sql": "SQL sorgusu",
     "db_no_keyring": "Parola bu makinede saklanamadı.",
     "src_err_bad_db": "Adres eksik.",
-    "src_err_driver_missing": "Bu veritabanının sürücüsü kurulu değil. SQL Server için gereken Microsoft ODBC Driver 18 for SQL Server'dır ve Masrin'ten ayrı kurulur.",
+    "src_err_driver_missing": "Bu veritabanının sürücüsü kurulu değil. SQL Server için gereken Microsoft ODBC Driver 18 for SQL Server'dır ve Waznoun'ten ayrı kurulur.",
     "db_odbc_found": "Bu makinede bulunan ODBC sürücüleri: {drivers}",
     "wk_task_note": "Görev, Windows oturumun açıkken çalışır. Kilit ekranında veya oturum kapalıyken çalışmaz.",
-    "data_folder_error": "Masrin veri klasörüne ({path}) yazamıyor, bu yüzden hiçbir şey kaydedilemez. Klasör iznini düzeltin veya MASRIN_DATA değişkenini yazılabilir bir klasöre ayarlayın.",
+    "data_folder_error": "Waznoun veri klasörüne ({path}) yazamıyor, bu yüzden hiçbir şey kaydedilemez. Klasör iznini düzeltin veya WAZNOUN_DATA değişkenini yazılabilir bir klasöre ayarlayın.",
     "src_err_net_error": "Sunucu yanıt vermedi.",
     "src_err_auth_error": "Kullanıcı adı veya parola reddedildi.",
     "src_err_no_password": "Kayıtlı parola yok.",
@@ -1093,7 +1093,7 @@ TR.update({
 })
 
 TR.update({
-    "db_safe_help": "Yalnızca okuma yetkili bir kullanıcı kullanın. Masrin yalnızca SELECT gönderir ve verinizi değiştirecek her şeyi reddeder; gerçek güvence salt okunur kullanıcıdır.",
+    "db_safe_help": "Yalnızca okuma yetkili bir kullanıcı kullanın. Waznoun yalnızca SELECT gönderir ve verinizi değiştirecek her şeyi reddeder; gerçek güvence salt okunur kullanıcıdır.",
 })
 
 TR.update({

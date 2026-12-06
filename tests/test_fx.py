@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 
-from masrin import fx, schema
+from waznoun import fx, schema
 
 
 def _frame():

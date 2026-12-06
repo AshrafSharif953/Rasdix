@@ -1,15 +1,15 @@
-# Masrin
+# Waznoun
 
 **Business analytics that runs on your own machine. Turn a messy sales export into clear answers, and get a report you can hand to someone.**
 
-Masrin reads a CSV or Excel sales file (orders, products, quantities, prices, costs, customers, branches, payment methods), finds what is wrong with it, cleans it, analyses it, and produces an Arabic or English PDF/Excel report. No cloud account, no paid API, no telemetry. A trial build also runs online in the browser, and says plainly that uploads go to the server and are kept only for the session.
+Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, costs, customers, branches, payment methods), finds what is wrong with it, cleans it, analyses it, and produces an Arabic or English PDF/Excel report. No cloud account, no paid API, no telemetry. A trial build also runs online in the browser, and says plainly that uploads go to the server and are kept only for the session.
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
 `Version 0.67.0` · `420 tests` · `Python 3.10+` · `Licence: MIT`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
-Landing page: https://ashrafsharif953.github.io/Masrin/ · Online trial: https://rasdix-app.onrender.com/
+Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
 
 ![Home page, Arabic](docs/screenshots/home_ar.png)
 
@@ -37,7 +37,7 @@ Landing page: https://ashrafsharif953.github.io/Masrin/ · Online trial: https:/
 |---|---|
 | ![Overview](docs/screenshots/overview_ar.png) | ![Arabic PDF report](docs/screenshots/report_ar.png) |
 
-A full report you can open before running anything: [sample Arabic PDF report](docs/sample/masrin-sample-report-ar.pdf) (built from the demo store, fake data).
+A full report you can open before running anything: [sample Arabic PDF report](docs/sample/waznoun-sample-report-ar.pdf) (built from the demo store, fake data).
 
 ---
 
@@ -86,9 +86,9 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 - The report states what it left out: rows in another currency, and the share of rows that have a cost, because profit without cost is not profit.
 
 **Bring it in on a schedule**
-- A saved source can be imported once a week: Masrin keeps a dated copy of each import, writes a log line
+- A saved source can be imported once a week: Waznoun keeps a dated copy of each import, writes a log line
   per import, and never replaces the file you are working on. You get a notice and load the new copy when
-  you want it. On Windows the weekly run is a Task Scheduler job (`Masrin.exe --import-due`).
+  you want it. On Windows the weekly run is a Task Scheduler job (`Waznoun.exe --import-due`).
 
 **Currency**
 - One currency at a time, or convert the whole file with rates you type. No rate is ever guessed, and the settings survive a reload.
@@ -96,25 +96,25 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 ## Run it
 
 ### Windows (offline, the real thing)
-Download from [Releases](https://github.com/AshrafSharif953/Masrin/releases/latest):
+Download from [Releases](https://github.com/AshrafSharif953/Waznoun/releases/latest):
 
-- `Masrin-Setup-<version>.exe` — installer, no admin rights needed.
-- `Masrin-windows-<version>.zip` — portable; unzip and run `Masrin.exe`.
+- `Waznoun-Setup-<version>.exe` — installer, no admin rights needed.
+- `Waznoun-windows-<version>.zip` — portable; unzip and run `Waznoun.exe`.
 
 The exe and the installer are built by CI on Windows Server for every version, and CI checks that every module of the app is inside the exe before the release is published. The build was run on a real Windows desktop on 2026-12-05: the installer went on, the app opened and worked. A newer build is published before anyone has opened it, so each release note says what has and has not been tried. They are not code-signed, so Windows SmartScreen will warn on first run.
 
 ### Windows from source
 ```bat
-git clone https://github.com/AshrafSharif953/Masrin.git
-cd Masrin
+git clone https://github.com/AshrafSharif953/Waznoun.git
+cd Waznoun
 setup.bat      :: once: creates .venv and installs requirements
 run.bat        :: starts the app
 ```
 
 ### Any OS from source
 ```bash
-git clone https://github.com/AshrafSharif953/Masrin.git
-cd Masrin
+git clone https://github.com/AshrafSharif953/Waznoun.git
+cd Waznoun
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
@@ -167,7 +167,7 @@ the free online tier (about 512 MB of memory) will be slower or fail sooner.
 - The online trial runs on a free tier with about 512 MB of memory, so a very large file can fail there while the desktop build handles it.
 - An uploaded file is capped at 25 MB (about 400,000 rows). Bigger tables come in through a database source, which reads them a page at a time.
 - The database drivers for the source code are in `requirements-extra.txt` (`pyodbc` for SQL Server, plus Microsoft's ODBC Driver 18 on the machine).
-- No POS integration and no live sync with a shop system; Masrin reads a file you export.
+- No POS integration and no live sync with a shop system; Waznoun reads a file you export.
 - The forecast and the recommendations are statistical estimates, not guarantees.
 - The online demos are trials: nothing is stored, and the data goes to the server.
 - Clicking a bar opens that product's details on the products page; the other charts are read-only, so use the filters there.
@@ -175,9 +175,9 @@ the free online tier (about 512 MB of memory) will be slower or fail sooner.
 
 ## Contact
 
-Bugs, questions and ideas: [open an issue](https://github.com/AshrafSharif953/Masrin/issues/new). That is the contact route for the project, and answers stay visible to everyone.
+Bugs, questions and ideas: [open an issue](https://github.com/AshrafSharif953/Waznoun/issues/new). That is the contact route for the project, and answers stay visible to everyone.
 
-Reviews: if you have used Masrin, tell us how it went through the [review form](https://github.com/AshrafSharif953/Masrin/issues/new?template=feedback.yml) or in the [Feedback discussions](https://github.com/AshrafSharif953/Masrin/discussions/categories/feedback-%D8%AA%D9%82%D9%8A%D9%8A%D9%85). Please do not paste real company or customer data.
+Reviews: if you have used Waznoun, tell us how it went through the [review form](https://github.com/AshrafSharif953/Waznoun/issues/new?template=feedback.yml) or in the [Feedback discussions](https://github.com/AshrafSharif953/Waznoun/discussions/categories/feedback-%D8%AA%D9%82%D9%8A%D9%8A%D9%85). Please do not paste real company or customer data.
 
 ## What the numbers do with returns and cancellations
 
@@ -190,9 +190,9 @@ Reviews: if you have used Masrin, tell us how it went through the [review form](
 
 - No telemetry, no tracking, no external calls in the core app.
 - Desktop: your file stays on your machine, saved as a local project so a reload does not lose the work.
-  Saved work lives in `%LOCALAPPDATA%\Masrin` (`~/Library/Application Support/Masrin` on macOS,
-  `~/.local/share/masrin` on Linux), not inside the program folder, so installing a new version or
-  removing the app does not take it with it. Set `MASRIN_DATA` to put it somewhere else.
+  Saved work lives in `%LOCALAPPDATA%\Waznoun` (`~/Library/Application Support/Waznoun` on macOS,
+  `~/.local/share/waznoun` on Linux), not inside the program folder, so installing a new version or
+  removing the app does not take it with it. Set `WAZNOUN_DATA` to put it somewhere else.
 - Online: the file goes to the server for the session and is not saved.
 - The optional AI model is opt-in, off by default, sends summary numbers only, and never raw rows.
 
@@ -204,7 +204,7 @@ python -m pytest -q                      # 420 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
-Layout: `app.py` (Streamlit UI), `masrin/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test and the bundle check, then uploads the installer to a **draft** release. A draft is not public and the download button does not point at it: it is published by hand once the batch of changes in it is finished, and the release notes say what has and has not been tried on Windows.
+Layout: `app.py` (Streamlit UI), `waznoun/` (cleaning, metrics, products, customers, anomalies, forecast, bridge, compare, reports, i18n, store, accounts), `tests/`, `installer/`, `scripts/`, `docs/`. CI builds the Windows app on every push to `main`, runs the tests, the page smoke test and the bundle check, then uploads the installer to a **draft** release. A draft is not public and the download button does not point at it: it is published by hand once the batch of changes in it is finished, and the release notes say what has and has not been tried on Windows.
 
 ## The build is not code signed
 
@@ -219,18 +219,18 @@ If Windows marked the file as blocked after the download, right-click it, choose
 
 If you would rather check before running: the whole source is in this repository, and the exe is built from it by GitHub Actions (`.github/workflows/build-windows.yml`), so the file you downloaded can be rebuilt from the same commit.
 
-What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. The one real free route for a project like this is the **SignPath Foundation** (https://signpath.org/), which signs open-source projects: an OSI-approved licence, a public repository, automated builds, MFA on the accounts, and at least one prior release. Acceptance is discretionary and every release is approved by hand. Masrin has applied to the SignPath Foundation; until that is approved, the build stays unsigned and the steps above apply. The draft application is in `docs/signpath-application.md`.
+What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. The one real free route for a project like this is the **SignPath Foundation** (https://signpath.org/), which signs open-source projects: an OSI-approved licence, a public repository, automated builds, MFA on the accounts, and at least one prior release. Acceptance is discretionary and every release is approved by hand. Waznoun has applied to the SignPath Foundation; until that is approved, the build stays unsigned and the steps above apply. The draft application is in `docs/signpath-application.md`.
 
 ## The open counter
 
 The app sends one anonymous request when it starts, so the number of opens is a real number and not a guess. The request carries the app version in the user agent and nothing else: no file name, no file content, no customer, no name, no device id, no cookie, and no IP address is kept by us. It is sent once per run in a background thread, it is never retried in the same run, and every failure is swallowed, so the app behaves exactly the same with no internet or with the counter service down. The in-app privacy page says the same thing in all five languages.
 
-It points at a free counter service (`https://abacus.jasoncameron.dev/hit/rasdix/opens`); the number is read from `https://abacus.jasoncameron.dev/get/masrin/opens`. To turn it off, or to point it somewhere you control:
+It points at a free counter service (`https://abacus.jasoncameron.dev/hit/rasdix/opens`); the number is read from `https://abacus.jasoncameron.dev/get/waznoun/opens`. To turn it off, or to point it somewhere you control:
 
 ```
-set MASRIN_OPEN_COUNTER=off          # nothing is sent at all
-set MASRIN_OPEN_COUNTER_URL=         # an empty url also turns it off
-set MASRIN_OPEN_COUNTER_URL=https://your-own-endpoint/hit
+set WAZNOUN_OPEN_COUNTER=off          # nothing is sent at all
+set WAZNOUN_OPEN_COUNTER_URL=         # an empty url also turns it off
+set WAZNOUN_OPEN_COUNTER_URL=https://your-own-endpoint/hit
 ```
 
 ## Licence
@@ -241,7 +241,7 @@ MIT. Free to use, copy, modify and distribute, including commercially, as long a
 
 ## بالعربي
 
-Masrin بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات واضحة وتقرير تقدر تسلّمه لحد.
+Waznoun بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات واضحة وتقرير تقدر تسلّمه لحد.
 
 - **بينضّف الملف بضغطة**: مسافات، تكرارات، صفوف من غير تاريخ أو إيراد، أرقام سالبة غلط، قيم متطرفة لكل عمود (تسيبها / تحدّها / تستبدلها بالوسيط / تشيلها)، وأسماء المنتج المكتوبة بأكتر من طريقة بتتوحد — ولو نفس المنتج مكتوب عربي وإنجليزي بتجمعهم بنفسك في سطر واحد.
 - **بيحلّل**: إيراد وربح وهامش وعملاء ومنتجات، ساعات الذروة، أحداث غير عادية، سبب تغيّر الإيراد، توقعات للفترة الجاية بحدود خطأ حقيقية، سيناريوهات، قرارات، ومتابعة.
@@ -255,7 +255,7 @@ Masrin بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات و�
 - **بيستورد لوحده كل أسبوع** من نفس المصدر لو فعّلت الخيار: نسخة بتاريخ لكل استيراد، وسجل بكل استيراد، والملف اللي بتشتغل عليه ما بيتغيّرش من غير موافقتك.
 - **رمضان والعيد جوه التوقع**: محسوبين أوفلاين من التقويم الهجري، وبيتستخدموا بس لو البيانات فيها موسمين على الأقل واختبار آخر موسم أثبت إنهم بيحسّنوا التوقع — والصفحة بتقول أي حالة حصلت. التواريخ الهجرية ممكن تفرق يوم عن الرؤية المعلنة.
 
-**تشغيل ويندوز**: من صفحة [Releases](https://github.com/AshrafSharif953/Masrin/releases/latest) نزّل `Masrin-Setup-<version>.exe` ودوس عليه دبل كليك، أو نزّل الـ zip وفكّه وشغّل `Masrin.exe`. البرنامج بيشتغل أوفلاين وبيحتفظ بالملف على جهازك.
+**تشغيل ويندوز**: من صفحة [Releases](https://github.com/AshrafSharif953/Waznoun/releases/latest) نزّل `Waznoun-Setup-<version>.exe` ودوس عليه دبل كليك، أو نزّل الـ zip وفكّه وشغّل `Waznoun.exe`. البرنامج بيشتغل أوفلاين وبيحتفظ بالملف على جهازك.
 
 **أونلاين للتجربة**: https://rasdix.streamlit.app/ أو https://rasdix-app.onrender.com/ — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ.
 

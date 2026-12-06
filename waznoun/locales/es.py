@@ -87,7 +87,7 @@ ES = {
 "gen_brief": "Resumen ejecutivo de una página (PDF)", "dl_brief": "Descargar el resumen", "brief_title": "Resumen ejecutivo", "brief_sub": "Una página para quien decide",
 "brief_review": "Productos a revisar", "brief_outlook": "Perspectiva",
 "settings_title": "Ajustes", "privacy_title": "Privacidad y límites", "clear_data": "Borrar todos los datos de esta sesión", "cleared": "Datos de la sesión borrados.",
-"about": "Masrin es gratuito y de código abierto con licencia MIT: úselo, cópielo, modifíquelo y compártalo, incluso comercialmente. No hay versión de pago ni clave de licencia.",
+"about": "Waznoun es gratuito y de código abierto con licencia MIT: úselo, cópielo, modifíquelo y compártalo, incluso comercialmente. No hay versión de pago ni clave de licencia.",
 "health_title": "Salud del negocio", "health_sub": "Una puntuación simple de 0 a 100 según margen, crecimiento, cancelaciones, productos con pérdidas y clientes recurrentes.",
 "h_margin": "Margen", "h_growth": "Crecimiento mensual", "h_cancel": "Pedidos cancelados", "h_losing": "Productos con pérdidas", "h_repeat": "Clientes recurrentes",
 "h_good": "Saludable", "h_warn": "Requiere atención", "h_risk": "En riesgo", "h_info": "Info", "h_na": "Datos insuficientes",
@@ -206,7 +206,7 @@ ES.update({
     "issue_fixable": "Se puede corregir",
     "issue_review": "Necesita su revisión",
     "kind_line": "Este archivo parece: {kind}.",
-    "kind_note": "Masrin da hoy su mejor análisis con datos de ventas. Los demás tipos tienen limpieza y control de calidad; hay paneles dedicados previstos.",
+    "kind_note": "Waznoun da hoy su mejor análisis con datos de ventas. Los demás tipos tienen limpieza y control de calidad; hay paneles dedicados previstos.",
     "lapsed_msg": "¡Hola! Le echamos de menos. Aquí tiene una pequeña oferta para su próximo pedido. Gracias por ser nuestro cliente.",
     "lapsed_msg_title": "Mensaje listo (copiar y enviar por WhatsApp)",
     "lapsed_sub": "Buenos clientes sin pedidos desde hace {days}+ días. Contáctelos primero.",
@@ -228,7 +228,7 @@ ES.update({
     "period_b": "Periodo B",
     "prev_period": "Periodo anterior",
     "preview_fix": "Ver los cambios",
-    "privacy_text": "Masrin funciona en su ordenador. Los archivos se leen solo como datos: nunca se ejecutan macros ni fórmulas. Los datos cargados viven en memoria durante esta sesión y no se guardan salvo que descargue algo. No se envía nada a ningún sitio salvo que active el modelo de IA opcional de arriba y lo acepte. Los nombres de clientes se pueden ocultar en los informes. Límites: archivos de hasta {mb} MB, {rows} filas. Las previsiones y recomendaciones son estimaciones estadísticas, no garantías.",
+    "privacy_text": "Waznoun funciona en su ordenador. Los archivos se leen solo como datos: nunca se ejecutan macros ni fórmulas. Los datos cargados viven en memoria durante esta sesión y no se guardan salvo que descargue algo. No se envía nada a ningún sitio salvo que active el modelo de IA opcional de arriba y lo acepte. Los nombres de clientes se pueden ocultar en los informes. Límites: archivos de hasta {mb} MB, {rows} filas. Las previsiones y recomendaciones son estimaciones estadísticas, no garantías.",
     "rep_anomalies": "Eventos inusuales",
     "rep_customers": "Análisis de clientes",
     "rep_exec": "Resumen ejecutivo",
@@ -236,7 +236,7 @@ ES.update({
     "rep_exec_profit": " El beneficio fue {profit} (margen {margin:.1f}%).",
     "rep_exec_text": "Entre {start} y {end}, los ingresos fueron {rev} de {orders} pedidos (ticket medio {aov}).{profit} El mejor producto por ingresos fue {top}.{cancel}",
     "rep_forecast": "Previsión",
-    "rep_generated": "Generado por Masrin",
+    "rep_generated": "Generado por Waznoun",
     "rep_kpis": "Indicadores clave",
     "rep_note": "Todas las cifras se calculan desde el archivo cargado. Los gráficos y recomendaciones se generan solos y conviene revisarlos antes de decidir.",
     "rep_period": "Periodo",
@@ -266,7 +266,7 @@ ES.update({"c_severity": "Gravedad"})
 
 
 ES.update({
-    "app_name": "Masrin",
+    "app_name": "Waznoun",
     "kind_sales": "datos de ventas",
     "kind_invoices": "facturas y pagos",
     "kind_inventory": "inventario",
@@ -276,7 +276,7 @@ ES.update({
     "cash_zero": "Los costes fijos son 0, así que esto parece mejor que la realidad. Escriba el alquiler y los sueldos.",
     "c_usual_gap_days": "Intervalo habitual (días)",
     "c_days_since": "Días desde el último pedido",
-    "brief_note": "Generado por Masrin. Las estimaciones son estadísticas, no garantías.",
+    "brief_note": "Generado por Waznoun. Las estimaciones son estadísticas, no garantías.",
     "trust_dupes": "Filas repetidas",
     "trust_missing": "Fechas o ingresos faltantes",
     "trust_coverage": "Días cubiertos",
@@ -591,7 +591,7 @@ ES.update({
 ES.update({
     "nav_sources": "Fuentes",
     "src_title": "Fuentes de datos",
-    "src_intro": "Conecta Masrin a un archivo, una carpeta o una base local de este equipo, o, si quieres, a una fuente en línea de solo lectura que sea tuya (Google Sheets, SQL, Shopify). No se sube nada a ningún sitio.",
+    "src_intro": "Conecta Waznoun a un archivo, una carpeta o una base local de este equipo, o, si quieres, a una fuente en línea de solo lectura que sea tuya (Google Sheets, SQL, Shopify). No se sube nada a ningún sitio.",
     "src_saved": "Fuentes conectadas",
     "src_none": "Todavía no hay nada conectado. Añade una abajo.",
     "src_add": "Añadir una fuente",
@@ -688,7 +688,7 @@ ES.update({
 })
 
 ES.update({
-    'guide_title': 'Cómo usar Masrin (guía corta)',
+    'guide_title': 'Cómo usar Waznoun (guía corta)',
 })
 
 ES.update({
@@ -696,18 +696,18 @@ ES.update({
     'src_kind_sql': 'Base SQL (en línea, solo lectura)',
     'src_kind_shopify': 'Tienda Shopify (en línea)',
     'src_need_sheets': 'Una hoja publicada en la web o compartida con cualquiera que tenga el enlace. Pega su enlace.',
-    'src_need_sql': 'La dirección de la base en una variable de entorno MASRIN_DB_xxx (nunca se guarda) y una consulta SELECT. Requiere el controlador. Probado solo con SQLite.',
-    'src_need_shopify': 'Dirección de la tienda (nombre.myshopify.com) y el NOMBRE de una variable de entorno con un token Admin API (MASRIN_SHOPIFY_xxx) de lectura de pedidos. Probado con datos de ejemplo.',
+    'src_need_sql': 'La dirección de la base en una variable de entorno WAZNOUN_DB_xxx (nunca se guarda) y una consulta SELECT. Requiere el controlador. Probado solo con SQLite.',
+    'src_need_shopify': 'Dirección de la tienda (nombre.myshopify.com) y el NOMBRE de una variable de entorno con un token Admin API (WAZNOUN_SHOPIFY_xxx) de lectura de pedidos. Probado con datos de ejemplo.',
     'src_path_file': 'Ruta en este equipo',
     'src_path_folder': 'Carpeta en este equipo',
     'src_path_sqlite': 'Ruta del archivo .db',
     'src_path_sheets': 'Enlace de Google Sheets',
-    'src_path_sql': 'Nombre de la variable (MASRIN_DB_...)',
+    'src_path_sql': 'Nombre de la variable (WAZNOUN_DB_...)',
     'src_path_shopify': 'Dirección de la tienda (nombre.myshopify.com)',
-    'src_query_shopify': 'Nombre de la variable del token (MASRIN_SHOPIFY_...)',
+    'src_query_shopify': 'Nombre de la variable del token (WAZNOUN_SHOPIFY_...)',
     'src_err_bad_sheet_url': 'No es un enlace de Google Sheets.',
     'src_err_sheet_private': 'Google pide iniciar sesión. Publica la hoja o compártela por enlace.',
-    'src_err_bad_var': 'El nombre debe empezar por MASRIN_DB_ o MASRIN_SHOPIFY_.',
+    'src_err_bad_var': 'El nombre debe empezar por WAZNOUN_DB_ o WAZNOUN_SHOPIFY_.',
     'src_err_var_unset': 'Esa variable de entorno no está definida.',
     'src_err_driver_missing': 'El controlador de esa base no está instalado.',
     'src_err_bad_shop': 'Usa nombre.myshopify.com.',
@@ -751,8 +751,8 @@ ES.update({
 ES.update({
     'nav_privacy': 'Privacidad',
     'prv_title': 'Dónde viven tus datos',
-    'prv_lead': 'Masrin está hecho para que los números no tengan que salir de la empresa.',
-    'prv_off': 'Todo se ejecuta en este equipo. No hay servidor de Masrin, no hay cuenta con nosotros y nada se sube.',
+    'prv_lead': 'Waznoun está hecho para que los números no tengan que salir de la empresa.',
+    'prv_off': 'Todo se ejecuta en este equipo. No hay servidor de Waznoun, no hay cuenta con nosotros y nada se sube.',
     'prv_store': 'El trabajo se guarda en un archivo de proyecto local, junto a un registro local de lo que se cargó y cambió. Puedes borrar ambos desde Ajustes.',
     'prv_out': 'Nada sale de este equipo salvo que añadas tú una fuente en línea (Google Sheets, SQL, Shopify). Son de solo lectura y solo se guarda el nombre del ajuste, nunca la contraseña.',
     'prv_count': 'Contador de aperturas anónimo: al arrancar, la aplicación envía una sola petición que solo cuenta que se abrió. Lleva la versión de la aplicación y nada más: ni nombre de archivo, ni contenido, ni cliente, ni nombre, ni identificador de dispositivo, y no guardamos ninguna dirección IP. La aplicación funciona igual sin internet, y el contador se puede desactivar.',
@@ -861,7 +861,7 @@ ES.update({
 ES.update({
     'sched_title': 'Actualización programada (sin conexión)',
     'sched_what': 'Un pequeño script vuelve a leer tus fuentes guardadas, reconstruye el proyecto y escribe los informes Excel y CSV del día. El Programador de tareas de Windows puede ejecutarlo cada mañana.',
-    'sched_steps': '1. Abre el **Programador de tareas** y elige **Crear tarea básica**.\n2. Ponle *Masrin refresh*, elige **Diariamente** y la hora.\n3. Elige **Iniciar un programa** y pon la ruta completa de `scripts\\\\refresh.bat`.\n4. Termina, haz clic derecho en la tarea y **Ejecutar** para probar.\n5. Los informes quedan en `data\\\\reports` y `refresh.log` cuenta qué pasó en cada ejecución.',
+    'sched_steps': '1. Abre el **Programador de tareas** y elige **Crear tarea básica**.\n2. Ponle *Waznoun refresh*, elige **Diariamente** y la hora.\n3. Elige **Iniciar un programa** y pon la ruta completa de `scripts\\\\refresh.bat`.\n4. Termina, haz clic derecho en la tarea y **Ejecutar** para probar.\n5. Los informes quedan en `data\\\\reports` y `refresh.log` cuenta qué pasó en cada ejecución.',
     'sched_out': 'El equipo tiene que estar encendido a esa hora. Nada sale de la máquina: los informes son archivos locales.',
 })
 
@@ -928,8 +928,8 @@ ES.update({
     "bk_import": "Restaurar una copia (.zip)",
     "bk_done": "{n} archivo(s) restaurados de una copia hecha el {when}.",
     "bk_skipped": "Sin tocar porque la copia de este equipo es más reciente: {names}",
-    "bk_bad": "Este archivo no es una copia de seguridad de Masrin.",
-    "bk_newer_app": "Esta copia se hizo con una versión más nueva de Masrin. Actualiza la app primero.",
+    "bk_bad": "Este archivo no es una copia de seguridad de Waznoun.",
+    "bk_newer_app": "Esta copia se hizo con una versión más nueva de Waznoun. Actualiza la app primero.",
     "names_sug_intro": "El archivo parece tener el mismo producto con dos nombres. Nada cambia hasta que marques un par.",
     "names_sug_pick": "Pares para unir",
     "names_sug_apply": "Unir los pares marcados",
@@ -939,7 +939,7 @@ ES.update({
     "names_step": "Unión de nombres",
     "rep_excluded": "{n} fila(s) en otra moneda ({detail}) no están en estas cifras. Conviértelas en la página de Limpieza para incluirlas.",
     "rep_excluded_label": "Filas excluidas",
-    "privacy_text": "Masrin funciona en su ordenador. Los archivos se leen solo como datos: nunca se ejecutan macros ni fórmulas. En la aplicación de escritorio el archivo cargado se guarda como proyecto local en este equipo, así que cerrar la página no pierde el trabajo, y puede borrarlo desde Ajustes. La versión en línea mantiene los datos en memoria solo durante la sesión. No se envía nada a ningún sitio salvo que active el modelo de IA opcional de arriba y lo acepte. Los nombres de clientes se pueden ocultar en los informes. Límites: archivos de hasta {mb} MB, {rows} filas. Las previsiones y recomendaciones son estimaciones estadísticas, no garantías."
+    "privacy_text": "Waznoun funciona en su ordenador. Los archivos se leen solo como datos: nunca se ejecutan macros ni fórmulas. En la aplicación de escritorio el archivo cargado se guarda como proyecto local en este equipo, así que cerrar la página no pierde el trabajo, y puede borrarlo desde Ajustes. La versión en línea mantiene los datos en memoria solo durante la sesión. No se envía nada a ningún sitio salvo que active el modelo de IA opcional de arriba y lo acepte. Los nombres de clientes se pueden ocultar en los informes. Límites: archivos de hasta {mb} MB, {rows} filas. Las previsiones y recomendaciones son estimaciones estadísticas, no garantías."
 })
 
 ES.update({
@@ -984,7 +984,7 @@ ES.update({
 
 ES.update({
     "wk_title": "Importación semanal",
-    "wk_intro": "Active una fuente y Masrin la vuelve a leer una vez por semana, guarda una copia con fecha y escribe una línea en el registro. Nunca reemplaza los datos con los que trabaja: usted carga la copia nueva.",
+    "wk_intro": "Active una fuente y Waznoun la vuelve a leer una vez por semana, guarda una copia con fecha y escribe una línea en el registro. Nunca reemplaza los datos con los que trabaja: usted carga la copia nueva.",
     "wk_on": "Importar cada semana",
     "wk_last": "Última importación: {when} · {rows} filas{chg}",
     "wk_next": "Próxima: {date}",
@@ -1009,11 +1009,11 @@ ES.update({
     "wk_how_manual": "Botón",
     "wk_ok": "Hecho",
     "wk_err": "Falló",
-    "wk_task": "Importar también los lunes a las 9:00 aunque Masrin esté cerrado (Programador de tareas de Windows)",
+    "wk_task": "Importar también los lunes a las 9:00 aunque Waznoun esté cerrado (Programador de tareas de Windows)",
     "wk_task_ok": "Hecho.",
     "wk_task_failed": "Windows rechazó cambiar la programación.",
     "wk_task_not_windows": "La programación solo existe en Windows.",
-    "wk_task_not_installed": "Instale la app de Windows para usar la programación. Al abrir Masrin igual se ejecuta una importación atrasada.",
+    "wk_task_not_installed": "Instale la app de Windows para usar la programación. Al abrir Waznoun igual se ejecuta una importación atrasada.",
     "wk_new": "Hay una nueva importación semanal de {source} lista ({rows} filas). Cárguela desde la página Fuentes.",
     "wk_caught": "La importación semanal se ejecutó al abrir la app: {n}."
 })
@@ -1047,7 +1047,7 @@ ES.update({
 
 ES.update({
     "src_kind_db": "Base de datos (PostgreSQL, MySQL, SQL Server, SQLite)",
-    "src_need_db": "Una base accesible y un usuario de solo lectura. Masrin solo lee.",
+    "src_need_db": "Una base accesible y un usuario de solo lectura. Waznoun solo lee.",
     "db_kind": "Tipo de base",
     "db_port": "Puerto",
     "db_host": "Dirección del servidor",
@@ -1071,10 +1071,10 @@ ES.update({
     "db_sql": "Consulta SQL",
     "db_no_keyring": "La contraseña no se pudo guardar en este equipo.",
     "src_err_bad_db": "La dirección está incompleta.",
-    "src_err_driver_missing": "El controlador de esta base no está instalado. Para SQL Server es el Microsoft ODBC Driver 18 for SQL Server, que se instala aparte de Masrin.",
+    "src_err_driver_missing": "El controlador de esta base no está instalado. Para SQL Server es el Microsoft ODBC Driver 18 for SQL Server, que se instala aparte de Waznoun.",
     "db_odbc_found": "Controladores ODBC encontrados en este equipo: {drivers}",
     "wk_task_note": "La tarea se ejecuta mientras tienes la sesión de Windows abierta. No se ejecuta en la pantalla de bloqueo ni con la sesión cerrada.",
-    "data_folder_error": "Masrin no puede escribir en su carpeta de datos ({path}), así que no se puede guardar nada. Corrige los permisos de la carpeta o indica una carpeta con permiso de escritura en la variable MASRIN_DATA.",
+    "data_folder_error": "Waznoun no puede escribir en su carpeta de datos ({path}), así que no se puede guardar nada. Corrige los permisos de la carpeta o indica una carpeta con permiso de escritura en la variable WAZNOUN_DATA.",
     "src_err_net_error": "El servidor no respondió.",
     "src_err_auth_error": "Usuario o contraseña rechazados.",
     "src_err_no_password": "No hay contraseña guardada.",
@@ -1088,12 +1088,12 @@ ES.update({
 
 ES.update({
     "db_upload_title": "Un archivo de base de datos (SQLite)",
-    "db_upload_help": "La versión en línea no puede conectarse a tu servidor: sube una copia del archivo y Masrin la lee aquí sin guardarla.",
+    "db_upload_help": "La versión en línea no puede conectarse a tu servidor: sube una copia del archivo y Waznoun la lee aquí sin guardarla.",
     "db_upload_pick": "Elige el archivo .db o .sqlite",
 })
 
 ES.update({
-    "db_safe_help": "Usa un usuario de solo lectura. Masrin solo envía SELECT y rechaza lo que cambiaría tus datos, pero el usuario de solo lectura es la garantía real.",
+    "db_safe_help": "Usa un usuario de solo lectura. Waznoun solo envía SELECT y rechaza lo que cambiaría tus datos, pero el usuario de solo lectura es la garantía real.",
 })
 
 ES.update({

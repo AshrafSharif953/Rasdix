@@ -1,4 +1,4 @@
-"""One file the user can keep: everything Masrin saved on this machine, and a way back.
+"""One file the user can keep: everything Waznoun saved on this machine, and a way back.
 
 The work lives in the user's own folder, which is good until the machine dies or they move to a new
 laptop. This writes a single .zip holding the saved projects, the accounts, the change log, the saved
@@ -17,12 +17,12 @@ from pathlib import Path
 
 from . import paths
 
-MANIFEST = "masrin-backup.json"
+MANIFEST = "waznoun-backup.json"
 FORMAT = 1
 
 
 def _places() -> list[tuple[str, Path, str]]:
-    """(name in the backup, folder, glob) for every kind of file Masrin keeps."""
+    """(name in the backup, folder, glob) for every kind of file Waznoun keeps."""
     from . import accounts, audit, dashboards, sources, store
 
     return [
@@ -70,7 +70,7 @@ def export_bytes(note: str = "") -> bytes:
                 written.append({"name": arc, "bytes": size})
         z.writestr(MANIFEST, json.dumps({
             "format": FORMAT,
-            "app": "Masrin",
+            "app": "Waznoun",
             "made_at": time.strftime("%Y-%m-%d %H:%M:%S"),
             "note": note,
             "files": written,

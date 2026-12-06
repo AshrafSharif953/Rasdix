@@ -1,5 +1,5 @@
 @echo off
-rem Starts Masrin on this computer and opens it in your browser. Nothing is sent anywhere.
+rem Starts Waznoun on this computer and opens it in your browser. Nothing is sent anywhere.
 setlocal
 cd /d "%~dp0"
 if not exist .venv\Scripts\activate.bat (

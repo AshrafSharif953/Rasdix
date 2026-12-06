@@ -5,10 +5,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "run_masrin.py"
-      - "masrin.spec"
+      - "run_waznoun.py"
+      - "waznoun.spec"
       - "app.py"
-      - "masrin/**"
+      - "waznoun/**"
       - "requirements.txt"
       - "installer/**"
       - ".github/workflows/build-windows.yml"
@@ -35,43 +35,43 @@ jobs:
           python -m pytest -q
           python scripts/apptest_all_pages.py ar en
       - name: Build
-        run: pyinstaller masrin.spec --noconfirm --clean
-      - name: Bundle check (every masrin module is inside the exe)
-        run: python scripts/check_bundle.py dist/Masrin/Masrin.exe
+        run: pyinstaller waznoun.spec --noconfirm --clean
+      - name: Bundle check (every waznoun module is inside the exe)
+        run: python scripts/check_bundle.py dist/Waznoun/Waznoun.exe
       - name: Version
         id: ver
         shell: pwsh
         run: |
-          $v = (Select-String -Path masrin/__init__.py -Pattern '__version__ = "([^"]+)"').Matches[0].Groups[1].Value
+          $v = (Select-String -Path waznoun/__init__.py -Pattern '__version__ = "([^"]+)"').Matches[0].Groups[1].Value
           "version=$v" >> $env:GITHUB_OUTPUT
       - name: Zip
-        run: Compress-Archive -Path dist/Masrin/* -DestinationPath dist/Masrin-windows-${{ steps.ver.outputs.version }}.zip -Force
+        run: Compress-Archive -Path dist/Waznoun/* -DestinationPath dist/Waznoun-windows-${{ steps.ver.outputs.version }}.zip -Force
       - name: Installer (Inno Setup)
         shell: pwsh
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
-          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" installer/masrin.iss
-          if (-not (Test-Path "dist/Masrin-Setup-${{ steps.ver.outputs.version }}.exe")) { throw "installer not built" }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" installer/waznoun.iss
+          if (-not (Test-Path "dist/Waznoun-Setup-${{ steps.ver.outputs.version }}.exe")) { throw "installer not built" }
       - uses: actions/upload-artifact@v4
         with:
-          name: Masrin-windows
+          name: Waznoun-windows
           path: |
-            dist/Masrin-Setup-${{ steps.ver.outputs.version }}.exe
-            dist/Masrin-windows-${{ steps.ver.outputs.version }}.zip
+            dist/Waznoun-Setup-${{ steps.ver.outputs.version }}.exe
+            dist/Waznoun-windows-${{ steps.ver.outputs.version }}.zip
           if-no-files-found: error
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}
-          name: Masrin ${{ steps.ver.outputs.version }} for Windows
+          name: Waznoun ${{ steps.ver.outputs.version }} for Windows
           body: |
-            Masrin ${{ steps.ver.outputs.version }} لويندوز.
-            حمّل Masrin-Setup-${{ steps.ver.outputs.version }}.exe ودوس عليه دبل كليك لتنصيب البرنامج (بدون صلاحيات أدمن). البرنامج بيشتغل على جهازك بدون إنترنت.
-            لو مش عايز تنصّب: حمّل الـ zip، فكه، وشغّل Masrin.exe.
+            Waznoun ${{ steps.ver.outputs.version }} لويندوز.
+            حمّل Waznoun-Setup-${{ steps.ver.outputs.version }}.exe ودوس عليه دبل كليك لتنصيب البرنامج (بدون صلاحيات أدمن). البرنامج بيشتغل على جهازك بدون إنترنت.
+            لو مش عايز تنصّب: حمّل الـ zip، فكه، وشغّل Waznoun.exe.
           files: |
-            dist/Masrin-Setup-${{ steps.ver.outputs.version }}.exe
-            dist/Masrin-windows-${{ steps.ver.outputs.version }}.zip
+            dist/Waznoun-Setup-${{ steps.ver.outputs.version }}.exe
+            dist/Waznoun-windows-${{ steps.ver.outputs.version }}.zip
           make_latest: true
           # a draft until someone has run the exe and said it works: the download button on the
           # landing page points at releases/latest, so nothing goes public unseen

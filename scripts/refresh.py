@@ -17,13 +17,13 @@ sys.path.insert(0, str(ROOT))
 
 import pandas as pd  # noqa: E402
 
-from masrin import reports, schema, sources, store  # noqa: E402
-from masrin.console import utf8_console  # noqa: E402
+from waznoun import reports, schema, sources, store  # noqa: E402
+from waznoun.console import utf8_console  # noqa: E402
 
 
 def main(argv=None) -> int:
     utf8_console()
-    ap = argparse.ArgumentParser(description="Refresh Masrin sources and write the reports, offline.")
+    ap = argparse.ArgumentParser(description="Refresh Waznoun sources and write the reports, offline.")
     ap.add_argument("--user", default="default", help="project name (the same name the app saves under)")
     ap.add_argument("--out", default=str(ROOT / "data" / "reports"), help="where the reports go")
     ap.add_argument("--lang", default="ar", help="report language: ar or en")
@@ -45,7 +45,7 @@ def main(argv=None) -> int:
 
     recs = sources.list_sources()
     if not recs:
-        note("لا يوجد مصدر محفوظ. افتح Masrin ← المصادر وضيف مصدر أولًا.")
+        note("لا يوجد مصدر محفوظ. افتح Waznoun ← المصادر وضيف مصدر أولًا.")
         return 2
 
     frames = []
@@ -81,8 +81,8 @@ def main(argv=None) -> int:
 
     stamp = datetime.date.today().isoformat()
     wrote = []
-    for name, blob in ((f"masrin-{stamp}.xlsx", reports.build_excel(frame, lang=a.lang, currency=currency)),
-                       (f"masrin-{stamp}.csv", reports.build_csv(frame))):
+    for name, blob in ((f"waznoun-{stamp}.xlsx", reports.build_excel(frame, lang=a.lang, currency=currency)),
+                       (f"waznoun-{stamp}.csv", reports.build_csv(frame))):
         try:
             (out / name).write_bytes(blob)
             wrote.append(name)

@@ -4,12 +4,12 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from masrin import store
+from waznoun import store
 
 
 @pytest.fixture(autouse=True)
 def tmp_projects(tmp_path, monkeypatch):
-    monkeypatch.setenv("MASRIN_PROJECTS", str(tmp_path / "projects"))
+    monkeypatch.setenv("WAZNOUN_PROJECTS", str(tmp_path / "projects"))
     yield tmp_path / "projects"
 
 
@@ -76,5 +76,5 @@ def test_file_is_private():
 def test_user_name_is_made_safe():
     store.save_project("../../etc/passwd", raw=frame())
     p = store.path_for("../../etc/passwd")
-    assert p.parent == Path(os.environ["MASRIN_PROJECTS"])
+    assert p.parent == Path(os.environ["WAZNOUN_PROJECTS"])
     assert "/" not in p.name and ".." not in p.name

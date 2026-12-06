@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from masrin import audit
+from waznoun import audit
 
 
 @pytest.fixture(autouse=True)
 def tmp_audit(tmp_path, monkeypatch):
-    monkeypatch.setenv("MASRIN_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("WAZNOUN_AUDIT", str(tmp_path / "audit.jsonl"))
     return tmp_path / "audit.jsonl"
 
 

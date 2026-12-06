@@ -18,15 +18,15 @@ def _flag(value) -> bool:
 def is_web() -> bool:
     """True when this process is the online trial.
 
-    Set MASRIN_MODE=web as an environment variable, or add MASRIN_MODE = "web" to the deployment's secrets.
+    Set WAZNOUN_MODE=web as an environment variable, or add WAZNOUN_MODE = "web" to the deployment's secrets.
     """
-    if _flag(os.environ.get("MASRIN_MODE")):
+    if _flag(os.environ.get("WAZNOUN_MODE")):
         return True
     try:
         import streamlit as st
 
         try:
-            return _flag(st.secrets.get("MASRIN_MODE", ""))
+            return _flag(st.secrets.get("WAZNOUN_MODE", ""))
         except Exception:                    # no secrets file at all on the offline app
             return False
     except Exception:
