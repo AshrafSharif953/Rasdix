@@ -149,8 +149,49 @@ def segment_changes(df: pd.DataFrame, dim: str = "city", drop_pct: float = 30.0)
     return sorted(out, key=lambda a: a.impact)[:8]
 
 
+def margin_erosion(df: pd.DataFrame, min_points: float = 3.0, window: int = 3) -> list[Anomaly]:
+    """Margin % sliding month after month while revenue holds: the one nobody notices.
+
+    A revenue drop is visible on the chart. A margin that falls three points a month while revenue stays
+    flat looks fine on the revenue line and quietly costs money. Compared over whole months, only when
+    there are enough of them, and only when revenue itself did not fall (a fall in both is the revenue
+    detector's job, and reporting it twice would bury the reason).
+    """
+    live = df[~df["cancelled"]] if "cancelled" in df else df
+    if live.empty or "month" not in live or "profit" not in live or "revenue" not in live:
+        return []
+    if not live["profit"].notna().any():
+        return []
+    g = live.groupby("month").agg(revenue=("revenue", "sum"), profit=("profit", "sum"))
+    g = g[g["revenue"] > 0]
+    if len(g) < window * 2:
+        return []
+    # a partial last month is not a month: it would read as a collapse in both revenue and margin
+    last_month = g.index[-1]
+    if "date" in live and (live["date"].max() - last_month).days < 20 and len(g) > 2:
+        g = g.iloc[:-1]
+    if len(g) < window * 2:
+        return []
+    g["margin"] = g["profit"] / g["revenue"] * 100
+    recent = g.tail(window)
+    before = g.iloc[-2 * window:-window]
+    m_now = float(recent["margin"].mean())
+    m_before = float(before["margin"].mean())
+    drop = m_before - m_now
+    if drop < min_points:
+        return []
+    rev_now = float(recent["revenue"].mean())
+    rev_before = float(before["revenue"].mean())
+    if rev_before > 0 and rev_now < rev_before * 0.95:
+        return []                      # revenue fell too: that is a revenue story, not a margin story
+    lost = (drop / 100) * float(recent["revenue"].sum())
+    sev = "high" if drop >= 8 else ("medium" if drop >= 5 else "low")
+    return [Anomaly("margin_erosion", recent.index[-1], "profit", m_now, m_before, drop, -lost, sev)]
+
+
 def detect_all(df: pd.DataFrame) -> list[Anomaly]:
     res = daily_revenue_anomalies(df) + cancellation_anomalies(df) + order_value_outliers(df) + price_shift_anomalies(df)
     res += segment_changes(df, "city") + segment_changes(df, "category")
+    res += margin_erosion(df)
     order = {"high": 0, "medium": 1, "low": 2}
     return sorted(res, key=lambda a: (order[a.severity], -abs(a.impact)))

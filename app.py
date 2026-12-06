@@ -28,6 +28,7 @@ from waznoun import charts, cleaning, compare, customers as cust, forecast as fc
 from waznoun import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
 from waznoun import status
 from waznoun import opens
+from waznoun import profiles, targets, discounts
 from waznoun import autodash
 from waznoun import dashboards as dash
 from waznoun import products as prod
@@ -936,6 +937,25 @@ def page_upload():
         st.subheader(t("mapping_title"))
         st.caption(t("mapping_help"))
         mapping = dict(S("mapping") or {})
+        _saved = profiles.names()
+        if _saved:
+            _pc1, _pc2 = st.columns([2, 1])
+            _pick = _pc1.selectbox(t("pf_pick"), [t("pf_none")] + _saved, key="pf_pick")
+            if _pick != t("pf_none"):
+                _prof = profiles.get(_pick) or {}
+                for _k2, _v2 in (profiles.apply(_prof, raw.columns) or {}).items():
+                    st.session_state[f"map_{_k2}"] = _v2          # set before the boxes exist this run
+                if _prof.get("dayfirst") is not None:
+                    st.session_state["date_order"] = "dmy" if _prof["dayfirst"] else "mdy"
+                if _pc2.button(t("pf_delete"), key="pf_delete_btn"):
+                    profiles.delete(_pick)
+                    st.session_state.pop("pf_pick", None)
+                    st.success(t("pf_deleted"))
+                    st.rerun()
+        else:
+            _auto, _share = profiles.match(raw.columns)
+            if _auto and _share >= 0.9:
+                st.caption(t("pf_match", name=_auto))
         opts = [None] + list(raw.columns)
         cols = st.columns(4)
         new = {}
@@ -956,6 +976,14 @@ def page_upload():
         if new != mapping:
             set_dataset(raw, S("file_names", []), new)
             st.rerun()
+        _sc1, _sc2 = st.columns([2, 1])
+        _pname = _sc1.text_input(t("pf_name"), key="pf_name_input")
+        if _sc2.button(t("pf_save"), key="pf_save_btn"):
+            try:
+                profiles.save(_pname, new, dayfirst=(S("date_order") == "dmy"), currency=S("currency", ""))
+                st.success(t("pf_saved", name=_pname.strip()))
+            except ValueError:
+                st.error(t("pf_need_name"))
         for p in S("problems", []):
             st.error(t(f"err_{p}"))
         currency_notice()
@@ -1370,6 +1398,111 @@ def reconcile_panel(expanded: bool = True):
             st.error(t("rec_bad"))
 
 
+def _fmt_kpi(key: str, v) -> str:
+    if v is None or (isinstance(v, float) and np.isnan(v)):
+        return "-"
+    if key == "margin":
+        return P(v)
+    if key in ("revenue", "profit", "aov"):
+        return M(v)
+    return f"{v:,.0f}"
+
+
+def targets_card(df, k=None):
+    """The numbers the user is aiming for, and where the current period stands against them."""
+    st.markdown("---")
+    st.subheader(t("tg_title"))
+    st.caption(t("tg_hint"))
+    tg = targets.kpi_targets()
+    labels = {"revenue": "k_revenue", "profit": "k_profit", "margin": "k_margin", "orders": "k_orders", "aov": "k_aov"}
+    cols = st.columns(len(targets.KPI_KEYS))
+    vals = {}
+    for col, key in zip(cols, targets.KPI_KEYS):
+        with col:
+            vals[key] = st.number_input(t(labels[key]), value=float(tg.get(key, 0.0)), min_value=0.0,
+                                        step=1.0, format="%.2f", key=f"tg_{key}")
+    if st.button(t("tg_save"), key="tg_save_btn"):
+        targets.set_kpi_targets({x: v for x, v in vals.items() if v > 0})
+        st.success(t("tg_saved"))
+    rows = targets.compare_kpis(k if k is not None else mt.kpis(df), tg)
+    if not rows:
+        st.caption(t("tg_none"))
+        return
+    view = pd.DataFrame([{"": t(labels[r["key"]]),
+                          t("tg_actual"): _fmt_kpi(r["key"], r["actual"]),
+                          t("tg_target"): _fmt_kpi(r["key"], r["target"]),
+                          t("tg_gap"): _fmt_kpi(r["key"], r["gap"]),
+                          t("tg_status"): t("tg_met") if r["met"] else t("tg_missed")} for r in rows])
+    if rtl():
+        view = view[list(reversed(list(view.columns)))]
+    st.dataframe(view, hide_index=True, width="stretch")
+
+
+def budget_card(df):
+    """Planned revenue per month against what the file actually shows, month by month."""
+    st.markdown("---")
+    st.subheader(t("bd_title"))
+    st.caption(t("bd_hint"))
+    saved = targets.budget()
+    months = []
+    if "month" in df and df["month"].notna().any():
+        months = sorted({pd.Timestamp(m).strftime("%Y-%m") for m in pd.to_datetime(df["month"]).dropna().unique()})[-6:]
+    months = sorted(set(months) | set(saved))
+    if not months:
+        st.caption(t("bd_none"))
+        return
+    cols = st.columns(min(len(months), 6))
+    vals = {}
+    for i, m in enumerate(months):
+        with cols[i % len(cols)]:
+            vals[m] = st.number_input(m, value=float(saved.get(m, 0.0)), min_value=0.0, step=1000.0,
+                                      format="%.0f", key=f"bd_{m}")
+    if st.button(t("bd_save"), key="bd_save_btn"):
+        targets.set_budget({m: v for m, v in vals.items() if v > 0})
+        st.success(t("bd_saved"))
+    cmp = targets.compare_months(df, saved)
+    if cmp.empty:
+        st.caption(t("bd_none"))
+        return
+    view = pd.DataFrame({
+        t("bd_month"): [i18n.month_label(pd.Timestamp(m), lang()) for m in cmp["month"]],
+        t("bd_actual"): [M(v) for v in cmp["actual"]],
+        t("bd_budget"): ["-" if pd.isna(v) else M(v) for v in cmp["budget"]],
+        t("bd_variance"): ["-" if pd.isna(v) else M(v) for v in cmp["variance"]],
+        t("tg_status"): ["-" if pd.isna(v) else (t("bd_over") if o else t("bd_under")) for v, o in zip(cmp["variance"], cmp["over"])],
+    })
+    if rtl():
+        view = view[list(reversed(list(view.columns)))]
+    st.dataframe(view, hide_index=True, width="stretch")
+
+
+def discounts_card(df):
+    """What the discounts cost and what they did to the margin. Only shown when the file has the column."""
+    if df is None or df.empty or "discount" not in df:
+        return
+    s = discounts.summary(df)
+    if not s.get("rows"):
+        return
+    st.markdown("---")
+    st.subheader(t("dc_title"))
+    st.caption(t("dc_hint"))
+    c = st.columns(4)
+    with c[0]:
+        kpi_card(t("dc_total"), M(s["total"]), None, t("dc_of_sales") + ": " + P(s["of_sales"]), "money")
+    with c[1]:
+        kpi_card(t("dc_rows"), f"{s['rows']:,}", None, t("c_share") + ": " + P(s["share_rows"]), "rows")
+    with c[2]:
+        kpi_card(t("dc_margin_disc"), P(s["margin_disc"]), None, t("dc_margin_plain") + ": " + P(s["margin_plain"]), "margin")
+    with c[3]:
+        kpi_card(t("dc_margin_gap"), P(s["margin_gap"]), None, "", "margin")
+    st.subheader(t("dc_top"))
+    tbl(discounts.by_product(df), money=("discount", "revenue", "profit"), pct=("share", "margin"))
+    risk = discounts.rows_at_risk(df)
+    if not risk.empty:
+        st.subheader(t("dc_risk"))
+        tbl(risk, money=("revenue", "discount", "profit"), pct=("discount_share",))
+
+
 def page_overview():
     page_title(t("overview_title"), PAGE_ICONS.get("overview_title", "chart"))
     if not need_data():
@@ -1471,6 +1604,7 @@ def page_overview():
             chart(charts.donut(cg, "category", "revenue", t("chart_by_category"), dark(), rtl()), "ov_cat")
     if not np.isnan(k["profit"]):
         trend_fig(mt.time_series(df, freq, "profit", trim=True), "profit", t("chart_profit_trend"), "ov_profit")
+    targets_card(df, k)
 
 
 
@@ -1556,6 +1690,7 @@ def page_sales():
     num = [c for c in cols if pd.api.types.is_numeric_dtype(df[c])]
     ycol = a2.selectbox(t("y_axis"), [None] + num, index=(num.index("revenue") + 1) if "revenue" in num else 0, key="ac_y")
     chart(charts.auto_chart(df, xcol, ycol, f"{xcol} / {ycol}" if ycol else str(xcol), dark(), rtl()), "s_auto")
+    budget_card(frame())
 
 
 def page_products():
@@ -1632,6 +1767,7 @@ def page_products():
     if "avg_price" in pt and "avg_unit_cost" in pt:
         tbl(pt[["product", "avg_price", "avg_unit_cost", "margin_pct"]].head(15), money=("avg_price", "avg_unit_cost"))
     product_panel(df, pt["product"].tolist(), clicked_name)
+    discounts_card(df)
 
 
 def page_customers():

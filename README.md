@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.67.0` · `390 tests` · `Python 3.10+` · `Licence: MIT`
+`Version 0.67.0` · `414 tests` · `Python 3.10+` · `Licence: MIT`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -46,6 +46,8 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 **Read the file**
 - CSV, Excel (multi-sheet), JSON, XML, Parquet, and a local SQLite file.
 - A real database, straight from the app: PostgreSQL, MySQL/MariaDB, SQL Server or a SQLite file. Test the connection, pick a table or a view, see the first rows, then say which column is the date, the revenue, the cost, the customer and the product. A query of your own is there as an advanced option, with a row cap and a time limit. Use a login that can only read: the app sends SELECT statements only and refuses anything that would change data (including SQL Server's SELECT ... INTO), but a read-only user is the guarantee that does not depend on the app.
+- Optional columns are used where they exist and ignored where they are not: discount, channel, salesperson, branch, supplier, stock.
+- Saved import profiles: the mapping you set once for a monthly export is kept under a name, and the app offers it the next time the same file arrives.
 - Automatic column detection with a manual mapping fallback for unusual headers. Arabic Windows-1256 files, Arabic-Indic digits, decimal commas and day-first dates are read correctly; when a date could be read two ways the app says so and asks.
 - A data-quality check before anything else: row count, missing values per column, duplicates, date coverage, cost coverage.
 
@@ -66,7 +68,10 @@ A full report you can open before running anything: [sample Arabic PDF report](d
 - Sales by period, weekday, category and branch; peak hours and dayparts when the file has an order time.
 - Products: margins, loss-makers, thin margins, price jumps, fading sellers.
 - Customers: segments, repeat rate, churn risk, top customers.
-- Anomalies with a plain explanation of why each one was flagged.
+- Anomalies with a plain explanation of why each one was flagged, including a margin that slips month after month while revenue holds.
+- Targets you type once: revenue, profit, margin, orders or average order, with the gap on the overview.
+- A budget for each month, next to what actually happened; a month with a budget and no sales stays in the table.
+- What the discounts cost: money given away, the margin on discounted sales against sales with no discount, the products where discounts are heaviest, and the rows where a big discount left no profit. The discount never quietly reduces revenue.
 - A revenue bridge that adds up: volume, price, new products, lost products, with a check that the parts equal the whole.
 - Period comparison over the same customers, the same products and the same weekdays, so an unequal number of Mondays cannot fake a trend.
 - Forecast for the next period with a range and the backtest error behind it, and a plain warning when the history is too short.
@@ -195,7 +200,7 @@ Reviews: if you have used Waznoun, tell us how it went through the [review form]
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 390 tests
+python -m pytest -q                      # 414 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
@@ -241,6 +246,9 @@ MIT. Free to use, copy, modify and distribute, including commercially, as long a
 - **بينضّف الملف بضغطة**: مسافات، تكرارات، صفوف من غير تاريخ أو إيراد، أرقام سالبة غلط، قيم متطرفة لكل عمود (تسيبها / تحدّها / تستبدلها بالوسيط / تشيلها)، وأسماء المنتج المكتوبة بأكتر من طريقة بتتوحد — ولو نفس المنتج مكتوب عربي وإنجليزي بتجمعهم بنفسك في سطر واحد.
 - **بيحلّل**: إيراد وربح وهامش وعملاء ومنتجات، ساعات الذروة، أحداث غير عادية، سبب تغيّر الإيراد، توقعات للفترة الجاية بحدود خطأ حقيقية، سيناريوهات، قرارات، ومتابعة.
 - **بيقارن فترتين** على نفس العملاء ونفس المنتجات ونفس أيام الأسبوع.
+- **مستهدفات وموازنة**: تكتب المستهدف مرة (إيراد/ربح/هامش/طلبات/متوسط طلب) والفرق بيظهر في النظرة العامة، ولكل شهر موازنة جنب اللي حصل فعلًا.
+- **الخصومات**: الفلوس اللي اتنازلت عنها، والهامش على المبيعات المخصومة مقابل اللي بدون خصم، والمنتجات اللي الخصم فيها أكبر، والسطور اللي خصم كبير سابها من غير ربح — والإيراد مش بيتخصم منه الخصم من غير ما تقول.
+- **ملفات استيراد محفوظة**: ربط الأعمدة اللي عملته مرة بيتحفظ باسم وبيتعرض عليك تاني لما نفس الملف يجي.
 - **بيطلّع تقرير** PDF عربي أو إنجليزي، وإكسل فيه صفحة التغييرات، وأسماء العملاء ممكن تتخفى.
 - **بيقول الحقيقة عن الأرقام**: لو فيه صفوف بعملة تانية مش داخلة في الحساب، أو صفوف ملهاش تكلفة، التقرير بيقول كده بالنص.
 - **بيوريك التسوية قبل التحليل**: الصفوف والإيراد والتكلفة والصافي قبل التنضيف وبعده، جنب بعض، وعدد الصفوف اللي اتشالت ولكل سبب.

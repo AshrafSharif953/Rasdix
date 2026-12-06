@@ -1554,6 +1554,9 @@ def render_anomaly(lang: str, a, currency: str = "") -> tuple[str, str]:
         why = tr(lang, "an_why_price_shift", subject=a.subject, value=fmt_num(a.value, 0), expected=fmt_num(a.expected, 0), score=a.score)
     elif a.kind == "big_order":
         why = tr(lang, "an_why_big_order", subject=a.subject, value=fmt_money(a.value, currency, lang), expected=fmt_money(a.expected, currency, lang))
+    elif a.kind == "margin_erosion":
+        why = tr(lang, "an_why_margin_erosion", value=fmt_pct(a.value, 1, lang), expected=fmt_pct(a.expected, 1, lang),
+                 impact=fmt_money(abs(a.impact), currency, lang))
     elif a.kind == "segment_drop":
         why = tr(lang, "an_why_segment_drop", subject=a.subject, value=fmt_money(a.value, currency, lang), expected=fmt_money(a.expected, currency, lang))
     else:
@@ -2025,4 +2028,115 @@ EN.update({
 
 AR.update({
     "db_safe_help": "استخدم مستخدم للقراءة بس. وَزْنون بيبعت استعلامات SELECT بس ويرفض أي حاجة تغيّر بياناتك، لكن المستخدم اللي للقراءة بس هو الضمان اللي مش معتمد على البرنامج.",
+})
+
+
+# ---- batch 1: import profiles, targets, budget, discounts, margin erosion
+EN.update({
+    'pf_title': 'Saved import profiles',
+    'pf_hint': 'Same export every month? Save the column mapping once, then pick it next time instead of redoing it.',
+    'pf_pick': 'Use a saved profile',
+    'pf_none': 'No saved profile',
+    'pf_save': 'Save this mapping',
+    'pf_name': 'Profile name',
+    'pf_saved': 'Saved as {name}. Next time pick it from the list.',
+    'pf_need_name': 'Type a name for the profile first.',
+    'pf_delete': 'Delete the selected profile',
+    'pf_deleted': 'Profile deleted.',
+    'pf_match': 'Looks like your saved profile {name}.',
+    'tg_title': 'Targets',
+    'tg_hint': 'Type the number you are aiming for. Leave a box at zero for no target.',
+    'tg_save': 'Save targets',
+    'tg_saved': 'Targets saved.',
+    'tg_none': 'No targets set yet.',
+    'tg_target': 'Target',
+    'tg_actual': 'Actual',
+    'tg_gap': 'Gap',
+    'tg_met': 'Met',
+    'tg_missed': 'Behind',
+    'tg_status': 'Status',
+    'bd_title': 'Budget against actual',
+    'bd_hint': 'Type the revenue you planned for each month. A month with a budget and no sales stays in the table.',
+    'bd_save': 'Save budget',
+    'bd_saved': 'Budget saved.',
+    'bd_none': 'No budget set yet.',
+    'bd_month': 'Month',
+    'bd_budget': 'Budget',
+    'bd_actual': 'Actual',
+    'bd_variance': 'Difference',
+    'bd_over': 'Above budget',
+    'bd_under': 'Below budget',
+    'dc_title': 'What the discounts cost',
+    'dc_hint': 'The money given away and what it did to the margin. Revenue is not reduced by the discount here, so the numbers stay comparable with the rest of the app.',
+    'dc_total': 'Given away',
+    'dc_rows': 'Rows with a discount',
+    'dc_of_sales': 'Of the sales it sits on',
+    'dc_margin_disc': 'Margin on discounted sales',
+    'dc_margin_plain': 'Margin on sales with no discount',
+    'dc_margin_gap': 'Margin lost to discounts',
+    'dc_top': 'Biggest discounts by product',
+    'dc_risk': 'Big discount, no profit left',
+    'dc_share': 'Share of the discount',
+    'c_share': 'Share %',
+    'c_date': 'Date',
+    'an_margin_erosion': 'Margin slipping while revenue holds',
+    'an_why_margin_erosion': 'The margin went from {expected} to {value} over the recent months and revenue did not fall. At this revenue that is about {impact} of profit gone.',
+})
+AR.update({
+    'pf_title': 'ملفات استيراد محفوظة',
+    'pf_hint': 'نفس ملف التصدير كل شهر؟ احفظ ربط الأعمدة مرة، وفي المرة الجاية اختاره بدل ما تعيده.',
+    'pf_pick': 'استخدم ملف محفوظ',
+    'pf_none': 'مفيش ملف محفوظ',
+    'pf_save': 'احفظ الربط ده',
+    'pf_name': 'اسم الملف',
+    'pf_saved': 'اتحفظ باسم {name}. المرة الجاية اختاره من القايمة.',
+    'pf_need_name': 'اكتب اسم للملف الأول.',
+    'pf_delete': 'امسح الملف المختار',
+    'pf_deleted': 'الملف اتمسح.',
+    'pf_match': 'شكله ملفك المحفوظ {name}.',
+    'tg_title': 'المستهدفات',
+    'tg_hint': 'اكتب الرقم اللي مستهدفه. سيب الخانة صفر لو مفيش مستهدف.',
+    'tg_save': 'احفظ المستهدفات',
+    'tg_saved': 'المستهدفات اتحفظت.',
+    'tg_none': 'لسه مفيش مستهدفات.',
+    'tg_target': 'المستهدف',
+    'tg_actual': 'الفعلي',
+    'tg_gap': 'الفرق',
+    'tg_met': 'وصلت',
+    'tg_missed': 'متأخر',
+    'tg_status': 'الحالة',
+    'bd_title': 'الموازنة مقابل الفعلي',
+    'bd_hint': 'اكتب الإيراد اللي كنت مخططه لكل شهر. الشهر اللي له موازنة ومفيش فيه مبيعات بيفضل في الجدول.',
+    'bd_save': 'احفظ الموازنة',
+    'bd_saved': 'الموازنة اتحفظت.',
+    'bd_none': 'لسه مفيش موازنة.',
+    'bd_month': 'الشهر',
+    'bd_budget': 'الموازنة',
+    'bd_actual': 'الفعلي',
+    'bd_variance': 'الفرق',
+    'bd_over': 'أعلى من الموازنة',
+    'bd_under': 'أقل من الموازنة',
+    'dc_title': 'الخصومات كلفتك كام',
+    'dc_hint': 'الفلوس اللي اتنازلت عنها وأثرها على الهامش. الإيراد هنا مش متخصوم منه الخصم، عشان الأرقام تفضل قابلة للمقارنة مع باقي البرنامج.',
+    'dc_total': 'اللي اتنازلت عنه',
+    'dc_rows': 'سطور عليها خصم',
+    'dc_of_sales': 'من المبيعات اللي عليها',
+    'dc_margin_disc': 'هامش المبيعات المخصومة',
+    'dc_margin_plain': 'هامش المبيعات بدون خصم',
+    'dc_margin_gap': 'هامش ضاع في الخصومات',
+    'dc_top': 'أكبر الخصومات حسب المنتج',
+    'dc_risk': 'خصم كبير ومسيبش ربح',
+    'dc_share': 'نصيبه من الخصم',
+    'c_share': 'النسبة %',
+    'c_date': 'التاريخ',
+    'an_margin_erosion': 'الهامش بينزل والإيراد ثابت',
+    'an_why_margin_erosion': 'الهامش نزل من {expected} لـ {value} في الشهور الأخيرة والإيراد ما نزلش. على نفس الإيراد ده حوالي {impact} ربح ضاع.',
+})
+
+EN.update({
+    "c_discount_share": "Discount share %",
+})
+
+AR.update({
+    "c_discount_share": "نصيب الخصم %",
 })
