@@ -12,7 +12,7 @@ Waznoun is owned by Ashraf Sharif. There is no registered company behind it and 
 
 ## 2. Licence
 
-The software is MIT licensed. You may use, copy, modify and distribute it, including commercially, as long as the copyright notice stays with it. There is no paid version and no licence key. The full text is in the LICENSE file, and that text governs if it disagrees with anything written here.
+The software is free to use and its source code is closed. You may install and use it; you may not copy, modify or redistribute it. There is no paid version and no licence key. Releases up to and including 0.69.x were published under MIT and stay under MIT for anyone who obtained them then. The full text is in the LICENSE file, and that text governs if it disagrees with anything written here.
 
 ## 3. Using it
 
