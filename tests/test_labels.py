@@ -46,3 +46,9 @@ def test_alt_dim_is_none_when_there_is_nothing_to_name():
     raw = _no_product_file()
     df = schema.standardize(raw, schema.detect_mapping(raw))
     assert bridge.alt_dim(df, bridge.bridge(df)) is None
+
+
+def test_the_positive_return_wording_exists_in_all_five_languages():
+    for lang, table in i18n.STRINGS.items():
+        assert table.get("issue_return_positive"), lang
+        assert "{n}" in table.get("rep_return_fixed", ""), lang

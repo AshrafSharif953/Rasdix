@@ -324,6 +324,7 @@ ES.update({
     "issue_negative_values": "Valores negativos",
     "issue_zero_values": "Valores en cero",
     "issue_cost_above_price": "Coste muy por encima del precio de venta",
+    "issue_return_positive": "Devoluciones escritas con importe positivo", "rep_return_src": "Origen: {src}", "rep_return_fixed": "{n} fila(s) están marcadas como devolución pero llevan un importe positivo: se cuentan como dinero devuelto.",
     "issue_extreme_values": "Valores extremos",
     "issue_inconsistent_names": "Nombres escritos de formas distintas",
     "issue_count": "{count} encontrados",

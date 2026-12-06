@@ -102,6 +102,19 @@ def _upgrade(data: dict) -> dict:
         df["cancelled"] = st_.isin(cancel).fillna(False).astype(bool)
         df["returned"] = st_.map(
             lambda v: any(schema._norm(w) in str(v) for w in schema.RETURN_WORDS)).fillna(False).astype(bool)
+        # a return written with a positive amount: the status column is the truth, so the amount is
+        # money going back. Frames saved before this rule keep the positive number, so it is fixed here
+        # once and the marker column says it happened, which is what the report note counts.
+        if "return_sign_fixed" not in df.columns:
+            fixed = df["returned"].copy()
+            if "revenue" in df.columns:
+                fixed = fixed & (df["revenue"].fillna(0) > 0)
+            df["return_sign_fixed"] = fixed.fillna(False).astype(bool)
+            for c in ("revenue", "profit", "quantity"):
+                if c in df.columns:
+                    flip = df["returned"] & (df[c] > 0)
+                    if bool(flip.any()):
+                        df.loc[flip, c] = -df.loc[flip, c]
         data[key] = df
     return data
 

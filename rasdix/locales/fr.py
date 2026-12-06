@@ -323,6 +323,7 @@ FR.update({
     "issue_negative_values": "Valeurs négatives",
     "issue_zero_values": "Valeurs à zéro",
     "issue_cost_above_price": "Coût très supérieur au prix de vente",
+    "issue_return_positive": "Retours saisis avec un montant positif", "rep_return_src": "Source : {src}", "rep_return_fixed": "{n} ligne(s) sont marquées comme retour mais portent un montant positif : elles sont comptées comme de l'argent rendu.",
     "issue_extreme_values": "Valeurs extrêmes",
     "issue_inconsistent_names": "Noms écrits de façons différentes",
     "issue_count": "{count} trouvé(s)",

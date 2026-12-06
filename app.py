@@ -135,8 +135,16 @@ def excluded_note() -> str:
     A report that silently drops rows reads as the whole truth. This says how many, and in which currency.
     """
     fa = frame_all()
+    note = ""
+    if fa is not None and "return_sign_fixed" in fa:
+        fixed = int(fa["return_sign_fixed"].fillna(False).sum())
+        if fixed:
+            note = t("rep_return_fixed", n=f"{fixed:,}")
+            srcs = S("file_names") or []
+            if len(srcs) == 1:
+                note += " " + t("rep_return_src", src=str(srcs[0]))
     if fa is None or "currency" not in fa or S("fx_on"):
-        return ""
+        return note
     cur = S("currency", "")
     if not cur:
         return ""
@@ -144,10 +152,11 @@ def excluded_note() -> str:
     keep = codes.eq(cur) | (codes.eq("") & (S("blank_currency_as", "") == cur))
     out = fa[~keep]
     if out.empty:
-        return ""
+        return note
     counts = out["currency"].fillna("").astype(str).replace("", "?").value_counts()
     detail = " · ".join(f"{c} {int(n):,}" for c, n in counts.items())
-    return t("rep_excluded", n=f"{len(out):,}", detail="\u2066" + detail + "\u2069")
+    line = t("rep_excluded", n=f"{len(out):,}", detail="\u2066" + detail + "\u2069")
+    return (line + " " + note).strip() if note else line
 
 
 def currency_notice():

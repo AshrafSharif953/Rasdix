@@ -408,6 +408,22 @@ def standardize(df: pd.DataFrame, mapping: dict[str, str | None], dayfirst: bool
     else:
         out["cancelled"] = False
         out["returned"] = False
+    # A row marked as a return that still carries a positive amount: the status column is the truth,
+    # so the amount is money going back and is counted as negative. The row is marked so the report can
+    # say how many rows were treated this way, instead of the number changing quietly.
+    if "returned" in out and bool(out["returned"].any()):
+        fixed = out["returned"].copy()
+        if "revenue" in out:
+            fixed = fixed & (out["revenue"].fillna(0) > 0)
+        out["return_sign_fixed"] = fixed
+        for c in ("revenue", "profit", "quantity"):
+            if c in out:
+                flip = out["returned"] & (out[c] > 0)
+                if bool(flip.any()):
+                    out.loc[flip, c] = -out.loc[flip, c]
+    else:
+        out["return_sign_fixed"] = False
+
     if "date" in out:
         out["month"] = out["date"].dt.to_period("M").dt.to_timestamp()
     out["currency"] = _row_currency(df, mapping)

@@ -7,7 +7,7 @@ app ever changes what revenue, profit, orders or the cancellation rate mean, one
 import pandas as pd
 import pytest
 
-from rasdix import cleaning, metrics, schema
+from rasdix import cleaning, metrics, schema, store
 
 
 def frame(**over):
@@ -102,3 +102,55 @@ def test_no_cost_column_means_no_invented_profit():
     k = metrics.kpis(df)
     assert k["revenue"] == pytest.approx(490)
     assert k["profit"] != k["profit"]          # NaN: unknown, not equal to revenue
+
+
+def raw_frame():
+    """The same six rows before standardize, so the return can be written the wrong way round."""
+    return pd.DataFrame([
+        dict(order_id="o1", date="2025-01-01", product="A", quantity=2, price=100, cost=60,
+             status="Completed", customer="c1", revenue=200, profit=80),
+        dict(order_id="o2", date="2025-01-02", product="A", quantity=3, price=100, cost=60,
+             status="Completed", customer="c2", revenue=300, profit=120),
+        dict(order_id="o3", date="2025-01-03", product="A", quantity=1, price=100, cost=60,
+             status="Returned", customer="c2", revenue=100, profit=40),
+    ])
+
+
+def test_a_return_written_with_a_positive_amount_is_counted_as_money_back():
+    """The status column is the truth: the amount goes out of revenue, and the row is marked."""
+    df = raw_frame()
+    out = schema.standardize(df, schema.detect_mapping(df))
+    row = out[out["order_id"] == "o3"].iloc[0]
+    assert row["revenue"] == pytest.approx(-100)
+    assert row["profit"] == pytest.approx(-40)
+    assert row["quantity"] == pytest.approx(-1)
+    assert bool(row["return_sign_fixed"]) is True
+    assert int(out["return_sign_fixed"].sum()) == 1
+    # 200 + 300 - 100 = 400, not 600
+    assert metrics.kpis(out)["revenue"] == pytest.approx(400)
+
+
+def test_a_return_already_written_negative_is_left_alone_and_not_flagged():
+    out = frame()
+    assert int(out["return_sign_fixed"].sum()) == 0
+    assert (out.loc[out["order_id"] == "o3", "revenue"] == -100).all()
+
+
+def test_the_issue_list_names_the_rows_that_needed_the_return_sign_fix():
+    df = raw_frame()
+    out = schema.standardize(df, schema.detect_mapping(df))
+    hit = [i for i in cleaning.detect_issues(out) if i.key == "return_positive"]
+    assert hit and hit[0].count == 1
+
+
+def test_an_old_saved_project_gets_the_same_return_fix_when_it_is_opened():
+    df = raw_frame()
+    df["cancelled"] = False          # what an old project stored: no returned column at all
+    data = store._upgrade({"raw": df.copy(), "clean": df.copy()})
+    for key in ("raw", "clean"):
+        got = data[key]
+        assert int(got["return_sign_fixed"].sum()) == 1
+        assert got.loc[got["order_id"] == "o3", "revenue"].iloc[0] == pytest.approx(-100)
+    # opening it a second time must not flip the same row back to positive
+    again = store._upgrade(data)
+    assert again["raw"].loc[again["raw"]["order_id"] == "o3", "revenue"].iloc[0] == pytest.approx(-100)

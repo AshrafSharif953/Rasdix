@@ -6,7 +6,7 @@ Rasdix reads a CSV or Excel sales file (orders, products, quantities, prices, co
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.66.3` · `312 tests` · `Python 3.10+` · `Licence: All rights reserved`
+`Version 0.66.4` · `317 tests` · `Python 3.10+` · `Licence: All rights reserved`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Rasdix/ · Online trial: https://rasdix-app.onrender.com/
@@ -153,6 +153,7 @@ Bugs, questions and ideas: [open an issue](https://github.com/AshrafSharif953/Ra
 
 - A **cancelled** order is not revenue: it is left out of revenue, profit, units and customers, and counted in the cancellation rate.
 - A **return** is not a cancellation: its row carries a negative amount and stays in revenue, so the totals show the money that came back. The cleaning step that repairs stray minus signs leaves return rows alone.
+- A row whose **status says returned but whose amount is positive**: the status column wins, so the amount is counted as money going back and comes off revenue. Nothing changes quietly: the report carries a line saying how many rows were treated this way and which file they came from, and the data-quality list shows the same count as its own item.
 - Five wrong passwords inside fifteen minutes stop that user name for five minutes. The count is kept in the data folder, and a good password clears it.
 
 ## Privacy
@@ -169,7 +170,7 @@ Bugs, questions and ideas: [open an issue](https://github.com/AshrafSharif953/Ra
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 312 tests
+python -m pytest -q                      # 317 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 

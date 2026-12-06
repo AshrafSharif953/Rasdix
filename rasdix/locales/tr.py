@@ -324,6 +324,7 @@ TR.update({
     "issue_negative_values": "Negatif değerler",
     "issue_zero_values": "Sıfır değerler",
     "issue_cost_above_price": "Maliyet satış fiyatının çok üstünde",
+    "issue_return_positive": "Pozitif tutarla yazılmış iadeler", "rep_return_src": "Kaynak: {src}", "rep_return_fixed": "{n} satır iade olarak işaretli ama pozitif tutar taşıyor: geri gelen para olarak sayılır.",
     "issue_extreme_values": "Uç değerler",
     "issue_inconsistent_names": "Farklı yazılmış adlar",
     "issue_count": "{count} bulundu",
