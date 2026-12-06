@@ -102,9 +102,9 @@ def css(dark: bool, rtl: bool, menu: str = "Menu", up_drop: str = "", up_browse:
         f'[data-testid="stTabs"] button[role="tab"] {{ color: {muted} !important; }} '
         f'[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {{ color: {text} !important; }} '
         f'[data-testid="stFileUploaderDropzone"] {{ background: {card} !important; border-color: {border} !important; }} '
-        f'[data-testid="stAlert"] {{ background: {card} !important; border-color: {border} !important; }} '
-        f'[data-testid="stAlert"] p {{ color: {text} !important; }} '
-        f'[data-testid="stAlert"] svg {{ fill: {accent_ink} !important; color: {accent_ink} !important; }} '
+        f'[data-testid="stAlertContainer"] {{ background: {card} !important; border: 1px solid {border} !important; }} '
+        f'[data-testid="stAlertContainer"] * {{ color: {accent_ink} !important; }} '
+        f'[data-testid="stAlertContainer"] svg {{ fill: {accent_ink} !important; color: {accent_ink} !important; }} '
     )
     up = ""
     if rtl and up_drop and up_browse and up_limit:
