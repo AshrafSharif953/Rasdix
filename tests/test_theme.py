@@ -44,3 +44,13 @@ def test_the_app_points_streamlits_own_theme_at_the_brand():
     src = open("app.py", encoding="utf-8").read()
     assert "_brand_theme(dark())" in src
     assert 'set_option(f"theme.' in src
+
+
+def test_dark_mode_repaints_the_widgets_streamlit_paints_itself():
+    """Streamlit's runtime theme change does not repaint a live page: a secondary button kept its
+    light surface and our light text on top of it. The dark sheet has to repaint it."""
+    css = theme.css(True, False, "Menu")
+    assert '[data-testid="stBaseButton-secondary"]' in css
+    assert theme.DARK_CARD in css.split('stBaseButton-secondary')[1][:200]
+    light = theme.css(False, False, "Menu")
+    assert "stBaseButton-secondary" not in light

@@ -83,6 +83,29 @@ def css(dark: bool, rtl: bool, menu: str = "Menu", up_drop: str = "", up_browse:
     align = "right" if rtl else "left"
     rtl_menu = ('@media (max-width: 760px) { [data-testid="stExpandSidebarButton"] { position: fixed !important; '
                 'top: .5rem; right: .5rem; left: auto !important; z-index: 1000000; } }') if rtl else ""
+    # Streamlit paints its own widgets from a theme it reads once at page load: changing theme.*
+    # at runtime does not repaint a running page, so a secondary button keeps its light surface
+    # and inherits our light text on top of it (white on white). These rules repaint the widgets
+    # that showed that in dark mode.
+    dk = "" if not dark else (
+        f'.stButton > button[kind="secondary"], [data-testid="stBaseButton-secondary"], '
+        f'.stDownloadButton > button[kind="secondary"] {{ background: {card} !important; color: {text} !important; '
+        f'border: 1px solid {border} !important; }} '
+        f'.stButton > button[kind="secondary"]:hover, [data-testid="stBaseButton-secondary"]:hover '
+        f'{{ background: {DARK_LINE} !important; color: {text} !important; }} '
+        f'[data-testid="stExpander"] {{ border-color: {border} !important; background: {card} !important; }} '
+        f'[data-testid="stExpander"] summary, [data-testid="stExpander"] summary * {{ color: {text} !important; }} '
+        f'[data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea, '
+        f'[data-testid="stNumberInput"] input {{ background: {card} !important; color: {text} !important; }} '
+        f'[data-baseweb="select"] > div {{ background: {card} !important; color: {text} !important; '
+        f'border-color: {border} !important; }} '
+        f'[data-testid="stTabs"] button[role="tab"] {{ color: {muted} !important; }} '
+        f'[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {{ color: {text} !important; }} '
+        f'[data-testid="stFileUploaderDropzone"] {{ background: {card} !important; border-color: {border} !important; }} '
+        f'[data-testid="stAlert"] {{ background: {card} !important; border-color: {border} !important; }} '
+        f'[data-testid="stAlert"] p {{ color: {text} !important; }} '
+        f'[data-testid="stAlert"] svg {{ fill: {accent_ink} !important; color: {accent_ink} !important; }} '
+    )
     up = ""
     if rtl and up_drop and up_browse and up_limit:
         up = (f'[data-testid="stFileUploaderDropzoneInstructions"] > div > span {{ display: none !important; }} '
@@ -145,7 +168,7 @@ h1 {{ font-weight: 800; letter-spacing: -0.01em; }}
 .stButton > button[kind="primary"] {{ background: {brand}; border: 0; }}
 .stButton > button[kind="primary"]:hover {{ background: {BRAND_HOVER}; }}
 [data-testid="stDataFrame"] {{ border: 1px solid {border}; border-radius: 12px; }}
-{rtl_side}{rtl_menu}{up}
+{rtl_side}{rtl_menu}{up}{dk}
 {main_dir}
 @media (max-width: 760px) {{ .bl-hero {{ padding: 22px 18px; }} .bl-hero h1 {{ font-size: 1.6rem; }} .bl-kpi .val {{ font-size: 1.3rem; }} }}
 </style>
