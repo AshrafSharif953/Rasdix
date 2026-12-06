@@ -5,12 +5,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kemti import anomaly, discounts, profiles, schema, targets
+from masrin import anomaly, discounts, profiles, schema, targets
 
 
 @pytest.fixture(autouse=True)
 def _data_dir(monkeypatch, tmp_path):
-    monkeypatch.setenv("KEMTI_DATA", str(tmp_path))
+    monkeypatch.setenv("MASRIN_DATA", str(tmp_path))
     monkeypatch.delenv("RASDIX_DATA", raising=False)
     return tmp_path
 
@@ -121,11 +121,13 @@ def _disc_frame():
 
 
 def test_discount_summary_reports_the_money_and_the_margin_gap():
-    s = discounts.summary(_disc_frame())
+    fr = _disc_frame()
+    s = discounts.summary(fr)
     assert s["rows"] == 2
     assert s["total"] == 120.0
     assert s["share_rows"] == pytest.approx(50.0)
-    assert s["of_sales"] == pytest.approx(120.0 / 500.0 * 100)
+    _disc_rev = float(fr.loc[fr["discount"] > 0, "revenue"].sum())
+    assert s["of_sales"] == pytest.approx(120.0 / _disc_rev * 100)   # share of the discounted sales only
     # discounted rows: revenue 300, profit 60 -> 20% ; plain rows: revenue 200, profit 90 -> 45%
     assert s["margin_disc"] == pytest.approx(20.0)
     assert s["margin_plain"] == pytest.approx(45.0)
@@ -202,8 +204,8 @@ def test_margin_erosion_is_part_of_detect_all():
 
 
 def test_margin_erosion_renders_percentages_not_money():
-    from kemti import i18n
-    from kemti.anomaly import Anomaly
+    from masrin import i18n
+    from masrin.anomaly import Anomaly
     a = Anomaly("margin_erosion", pd.Timestamp("2025-12-01"), "profit", 24.0, 30.0, 6.0, -12000.0, "medium")
     title_ar, why_ar = i18n.render_anomaly("ar", a, "جنيه")
     title_en, why_en = i18n.render_anomaly("en", a, "EGP")
@@ -241,7 +243,7 @@ def test_infinity_is_not_a_target_or_a_budget():
 def test_a_damaged_profile_entry_does_not_take_the_page_down():
     import os
     from pathlib import Path
-    d = Path(os.environ["KEMTI_DATA"])
+    d = Path(os.environ["MASRIN_DATA"])
     d.mkdir(parents=True, exist_ok=True)
     (d / "import_profiles.json").write_text(json.dumps({"good": {"mapping": {"date": "d"}}, "bad": None}),
                                             encoding="utf-8")
@@ -251,10 +253,10 @@ def test_a_damaged_profile_entry_does_not_take_the_page_down():
 
 def test_a_tie_in_matching_goes_to_the_newest_profile():
     profiles.save("older", {"date": "d", "revenue": "r"})
-    data = json.loads((__import__("pathlib").Path(__import__("os").environ["KEMTI_DATA"]) / "import_profiles.json").read_text(encoding="utf-8"))
+    data = json.loads((__import__("pathlib").Path(__import__("os").environ["MASRIN_DATA"]) / "import_profiles.json").read_text(encoding="utf-8"))
     data["older"]["saved"] = 1000.0
     profiles.save("newer", {"date": "d", "revenue": "r"})
-    p = __import__("pathlib").Path(__import__("os").environ["KEMTI_DATA"]) / "import_profiles.json"
+    p = __import__("pathlib").Path(__import__("os").environ["MASRIN_DATA"]) / "import_profiles.json"
     data = json.loads(p.read_text(encoding="utf-8"))
     data["older"]["saved"] = 1000.0
     data["newer"]["saved"] = 2000.0

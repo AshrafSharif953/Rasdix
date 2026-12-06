@@ -40,7 +40,7 @@ def summary(df: pd.DataFrame) -> dict:
     disc = live["discount"].fillna(0.0)
     hit = disc > 0
     total = float(disc[hit].sum())
-    rev = float(live["revenue"].sum()) if "revenue" in live else float("nan")
+    rev = float(live.loc[hit, "revenue"].sum()) if "revenue" in live else float("nan")   # the sales the discount sits on
     out = dict(empty)
     out["rows"] = int(hit.sum())
     out["share_rows"] = float(hit.mean() * 100) if len(live) else float("nan")
@@ -49,9 +49,10 @@ def summary(df: pd.DataFrame) -> dict:
     out["has_percent"] = "discount_pct" in live.columns
     if "profit" in live and "revenue" in live:
         def margin(part):
+            part = part[part["profit"].notna()]     # no cost means no margin, not a zero margin
             r = float(part["revenue"].sum())
-            p = float(part["profit"].sum()) if part["profit"].notna().any() else float("nan")
-            return (p / r * 100) if r and not np.isnan(p) else float("nan")
+            p = float(part["profit"].sum())
+            return (p / r * 100) if r else float("nan")
         out["margin_disc"] = margin(live[hit])
         out["margin_plain"] = margin(live[~hit])
         if not np.isnan(out["margin_disc"]) and not np.isnan(out["margin_plain"]):

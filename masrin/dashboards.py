@@ -17,7 +17,7 @@ MAX_WIDGETS = 12
 
 
 def _dir() -> Path:
-    env = os.environ.get("KEMTI_PROJECTS")
+    env = os.environ.get("MASRIN_PROJECTS")
     if env:
         return Path(env)
     return paths.migrate("projects", paths.data_dir() / "projects")

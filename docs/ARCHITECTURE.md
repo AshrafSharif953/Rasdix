@@ -1,6 +1,6 @@
 # Architecture
 
-KEMTI is deliberately simple: a pure-Python core library (`kemti/`) plus a thin Streamlit UI (`app.py`).
+Masrin is deliberately simple: a pure-Python core library (`masrin/`) plus a thin Streamlit UI (`app.py`).
 
 ## Layers
 

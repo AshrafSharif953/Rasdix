@@ -1,8 +1,8 @@
 """The preview page runs outside app.py, with a stand-in for Streamlit."""
 import pandas as pd
 
-from kemti import cleaning, i18n, schema, shop
-from kemti.ui import preview as ui_preview
+from masrin import cleaning, i18n, schema, shop
+from masrin.ui import preview as ui_preview
 
 
 class FakeSt:

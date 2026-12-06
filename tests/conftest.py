@@ -10,9 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 # never write into the real user data folder while testing
-os.environ.setdefault("KEMTI_DATA", tempfile.mkdtemp(prefix="kemti-tests-"))
+os.environ.setdefault("MASRIN_DATA", tempfile.mkdtemp(prefix="masrin-tests-"))
 
-from kemti import schema  # noqa: E402
+from masrin import schema  # noqa: E402
 
 
 @pytest.fixture(scope="session")

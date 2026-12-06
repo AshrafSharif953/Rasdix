@@ -4,7 +4,7 @@ import sqlite3
 import pandas as pd
 import pytest
 
-from kemti import remote, schema, sources
+from masrin import remote, schema, sources
 
 
 def test_sheets_url_accepts_only_google_https():
@@ -30,15 +30,15 @@ def test_sql_reads_select_only_from_env_var(tmp_path, monkeypatch):
     con.execute("create table orders(date text, product text, qty int)")
     con.executemany("insert into orders values (?,?,?)", [("2025-01-01", "A", 1), ("2025-01-02", "B", 2)])
     con.commit(); con.close()
-    monkeypatch.setenv("KEMTI_DB_TEST", f"sqlite:///{db}")
-    df = remote.read_sql("KEMTI_DB_TEST", "select * from orders")
+    monkeypatch.setenv("MASRIN_DB_TEST", f"sqlite:///{db}")
+    df = remote.read_sql("MASRIN_DB_TEST", "select * from orders")
     assert len(df) == 2 and list(df.columns) == ["date", "product", "qty"]
     with pytest.raises(ValueError):
-        remote.read_sql("PATH", "select 1")                       # only KEMTI_DB_ names can be read
+        remote.read_sql("PATH", "select 1")                       # only MASRIN_DB_ names can be read
     with pytest.raises(ValueError, match="var_unset"):
-        remote.read_sql("KEMTI_DB_NOPE", "select 1")
+        remote.read_sql("MASRIN_DB_NOPE", "select 1")
     with pytest.raises(ValueError, match="bad_query"):
-        remote.read_sql("KEMTI_DB_TEST", "insert into orders values ('x','y',1)")   # read-only connection refuses writes
+        remote.read_sql("MASRIN_DB_TEST", "insert into orders values ('x','y',1)")   # read-only connection refuses writes
     assert sqlite3.connect(db).execute("select count(*) from orders").fetchone()[0] == 2
 
 
@@ -46,9 +46,9 @@ def test_sql_row_cap(tmp_path, monkeypatch):
     db = tmp_path / "big.db"
     con = sqlite3.connect(db)
     con.execute("create table t(x int)"); con.executemany("insert into t values (?)", [(i,) for i in range(50)]); con.commit(); con.close()
-    monkeypatch.setenv("KEMTI_DB_BIG", f"sqlite:///{db}")
+    monkeypatch.setenv("MASRIN_DB_BIG", f"sqlite:///{db}")
     with pytest.raises(Exception):
-        remote.read_sql("KEMTI_DB_BIG", "select * from t", max_rows=10)
+        remote.read_sql("MASRIN_DB_BIG", "select * from t", max_rows=10)
 
 
 ORDERS = {"orders": [
@@ -59,13 +59,13 @@ ORDERS = {"orders": [
 
 
 def test_shopify_orders_flatten_and_map(monkeypatch):
-    monkeypatch.setenv("KEMTI_SHOPIFY_T", "tok")
+    monkeypatch.setenv("MASRIN_SHOPIFY_T", "tok")
     seen = {}
 
     def fetch(u):
         seen["u"] = u
         return json.dumps(ORDERS).encode(), {}
-    df = remote.read_shopify("demo-shop.myshopify.com", "KEMTI_SHOPIFY_T", fetch=fetch)
+    df = remote.read_shopify("demo-shop.myshopify.com", "MASRIN_SHOPIFY_T", fetch=fetch)
     assert seen["u"].startswith("https://demo-shop.myshopify.com/admin/api/")
     assert len(df) == 3 and df["Revenue"].sum() == 350
     m = schema.detect_mapping(df)
@@ -75,24 +75,24 @@ def test_shopify_orders_flatten_and_map(monkeypatch):
 
 
 def test_shopify_rejects_other_hosts_and_unprefixed_vars(monkeypatch):
-    monkeypatch.setenv("KEMTI_SHOPIFY_T", "tok")
+    monkeypatch.setenv("MASRIN_SHOPIFY_T", "tok")
     with pytest.raises(ValueError, match="bad_shop"):
-        remote.read_shopify("evil.example.com", "KEMTI_SHOPIFY_T", fetch=lambda u: (b"{}", {}))
+        remote.read_shopify("evil.example.com", "MASRIN_SHOPIFY_T", fetch=lambda u: (b"{}", {}))
     with pytest.raises(ValueError, match="bad_var"):
         remote.read_shopify("demo.myshopify.com", "HOME", fetch=lambda u: (b"{}", {}))
 
 
 def test_sources_store_names_never_secrets(tmp_path, monkeypatch):
-    monkeypatch.setenv("KEMTI_SOURCES", str(tmp_path / "s.json"))
-    monkeypatch.setenv("KEMTI_DB_Q", "sqlite:///secret-address.db")
-    r = sources.add("sql", "KEMTI_DB_Q", "select 1 as x", "q")
+    monkeypatch.setenv("MASRIN_SOURCES", str(tmp_path / "s.json"))
+    monkeypatch.setenv("MASRIN_DB_Q", "sqlite:///secret-address.db")
+    r = sources.add("sql", "MASRIN_DB_Q", "select 1 as x", "q")
     sources.add("sheets", "https://docs.google.com/spreadsheets/d/ABC/edit", None, "")
-    sources.add("shopify", "demo.myshopify.com", "KEMTI_SHOPIFY_T", "")
+    sources.add("shopify", "demo.myshopify.com", "MASRIN_SHOPIFY_T", "")
     saved = (tmp_path / "s.json").read_text(encoding="utf-8")
-    assert "secret-address" not in saved and "KEMTI_DB_Q" in saved
+    assert "secret-address" not in saved and "MASRIN_DB_Q" in saved
     df, err = sources.read_source(r)
     assert err is None and int(df["x"].iloc[0]) == 1
-    for args in (("sql", "PATH", "select 1"), ("sql", "KEMTI_DB_Q", "delete from t"), ("sheets", "https://evil.example/x", None),
-                 ("shopify", "evil.com", "KEMTI_SHOPIFY_T")):
+    for args in (("sql", "PATH", "select 1"), ("sql", "MASRIN_DB_Q", "delete from t"), ("sheets", "https://evil.example/x", None),
+                 ("shopify", "evil.com", "MASRIN_SHOPIFY_T")):
         with pytest.raises(ValueError):
             sources.add(*args)

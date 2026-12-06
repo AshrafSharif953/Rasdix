@@ -1,6 +1,6 @@
-"""Start KEMTI as a desktop app.
+"""Start Masrin as a desktop app.
 
-Double-click KEMTI.exe: the app opens in your browser on this machine and everything stays
+Double-click Masrin.exe: the app opens in your browser on this machine and everything stays
 local. No internet, no account, no server. Close the window to stop it.
 """
 from __future__ import annotations
@@ -21,12 +21,12 @@ def log_file() -> Path:
     """Where a start-up failure goes. A windowed exe has no console, so without this a crash on a
     Windows machine is completely silent: the window blinks and nothing else happens."""
     try:
-        from kemti.paths import data_dir
+        from masrin.paths import data_dir
         folder = data_dir() / "logs"
         folder.mkdir(parents=True, exist_ok=True)
-        return folder / "kemti.log"
+        return folder / "masrin.log"
     except Exception:
-        return Path(os.environ.get("TEMP") or ".") / "kemti.log"
+        return Path(os.environ.get("TEMP") or ".") / "masrin.log"
 
 
 def log(text: str) -> None:
@@ -43,7 +43,7 @@ def say(text: str) -> None:
     if sys.platform.startswith("win"):
         try:
             import ctypes
-            ctypes.windll.user32.MessageBoxW(None, text, "KEMTI", 0x10)
+            ctypes.windll.user32.MessageBoxW(None, text, "Masrin", 0x10)
         except Exception:
             pass
     else:
@@ -110,25 +110,25 @@ def main() -> int:
         sys.stderr = open(os.devnull, "w", encoding="utf-8")
 
     base = root()
-    from kemti.paths import data_dir as app_data_dir
+    from masrin.paths import data_dir as app_data_dir
     try:
         data = app_data_dir()             # one folder for everything the app writes, never the program folder
         data.mkdir(parents=True, exist_ok=True)
     except OSError as exc:
-        say("KEMTI cannot use its data folder.\n\n" + str(exc) +
-            "\n\nIf Windows is blocking writes to %LOCALAPPDATA%, fix the permission or set KEMTI_DATA "
+        say("Masrin cannot use its data folder.\n\n" + str(exc) +
+            "\n\nIf Windows is blocking writes to %LOCALAPPDATA%, fix the permission or set MASRIN_DATA "
             "to a folder you can write to.")
         return 1
     move_old_data(data)
-    os.environ.setdefault("KEMTI_PROJECTS", str(data / "projects"))
-    os.environ.setdefault("KEMTI_SOURCES", str(data / "sources.json"))
+    os.environ.setdefault("MASRIN_PROJECTS", str(data / "projects"))
+    os.environ.setdefault("MASRIN_SOURCES", str(data / "sources.json"))
     os.environ.setdefault("STREAMLIT_BROWSER_GATHER_USAGE_STATS", "false")
     os.environ.setdefault("STREAMLIT_GLOBAL_DEVELOPMENT_MODE", "false")
 
     if "--import-due" in sys.argv:
         # started by the Windows Task Scheduler: do the weekly imports that are due and exit, no window, no browser.
         # The exit code is what Task Scheduler shows as the last result, so a failure must not exit 0.
-        from kemti import imports
+        from masrin import imports
         try:
             done = imports.run_due(trigger="task")
             log(f"import-due: {len(done)} source(s) imported")
@@ -163,7 +163,7 @@ def main() -> int:
     except SystemExit:
         return 0
     except Exception as exc:  # a windowed exe has no console: the message has to be a dialog plus a log line
-        say("KEMTI could not start: " + str(exc) + "\n\nDetails were written to:\n" + str(log_file()) +
+        say("Masrin could not start: " + str(exc) + "\n\nDetails were written to:\n" + str(log_file()) +
             "\n\n" + traceback.format_exc(limit=3))
         return 1
     return 0

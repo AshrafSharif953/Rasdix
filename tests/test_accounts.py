@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from kemti import accounts
+from masrin import accounts
 
 
 @pytest.fixture

@@ -3,7 +3,7 @@ whether the seasons are allowed into the forecast."""
 import numpy as np
 import pandas as pd
 
-from kemti import forecast, seasons
+from masrin import forecast, seasons
 
 
 def _series(seed: int, lift: float, days: int = 1095) -> pd.DataFrame:

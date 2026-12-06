@@ -4,13 +4,13 @@ import urllib.error
 
 import pytest
 
-from kemti import opens
+from masrin import opens
 
 
 @pytest.fixture(autouse=True)
 def _clean(monkeypatch):
-    monkeypatch.delenv("KEMTI_OPEN_COUNTER", raising=False)
-    monkeypatch.delenv("KEMTI_OPEN_COUNTER_URL", raising=False)
+    monkeypatch.delenv("MASRIN_OPEN_COUNTER", raising=False)
+    monkeypatch.delenv("MASRIN_OPEN_COUNTER_URL", raising=False)
     opens.reset_for_tests()
     yield
     opens.reset_for_tests()
@@ -35,7 +35,7 @@ def test_nothing_about_the_user_goes_with_it(monkeypatch):
 
 
 def test_off_means_off(monkeypatch):
-    monkeypatch.setenv("KEMTI_OPEN_COUNTER", "off")
+    monkeypatch.setenv("MASRIN_OPEN_COUNTER", "off")
     called = []
     monkeypatch.setattr(opens, "_send", lambda *a, **k: called.append(1))
     assert opens.record_open("0.66.9", block=True) is False
@@ -44,7 +44,7 @@ def test_off_means_off(monkeypatch):
 
 
 def test_an_empty_url_turns_it_off_too(monkeypatch):
-    monkeypatch.setenv("KEMTI_OPEN_COUNTER_URL", "")
+    monkeypatch.setenv("MASRIN_OPEN_COUNTER_URL", "")
     assert opens.enabled() is False
     assert opens.record_open("0.66.9", block=True) is False
 

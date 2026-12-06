@@ -1,4 +1,4 @@
-# Privacy policy — KEMTI
+# Privacy policy — Masrin
 
 Last updated: 5 December 2026
 
@@ -9,7 +9,7 @@ On the Windows build, nothing leaves your machine and nobody receives your data.
 ## 1. The Windows build (on your machine)
 
 - It runs offline. There is no call to any server of ours, because there is no server of ours.
-- Saved work (the project, accounts, change log, saved sources, dashboards) lives in your user data folder: `%LOCALAPPDATA%\KEMTI` on Windows. You can delete it from File Explorer at any time, or move it with the `KEMTI_DATA` variable.
+- Saved work (the project, accounts, change log, saved sources, dashboards) lives in your user data folder: `%LOCALAPPDATA%\Masrin` on Windows. You can delete it from File Explorer at any time, or move it with the `MASRIN_DATA` variable.
 - No analytics, no tracking, no usage statistics.
 - The optional AI model is off by default. If you turn it on and enter your own key, it sends the provider you chose a summary of numbers (revenue, margin, row counts), never your rows. You can switch it off at any time.
 
@@ -49,4 +49,4 @@ If this policy changes, the change is written in this same file in the repositor
 
 ## 9. Contact
 
-Any privacy question: open an issue in the repository on GitHub: https://github.com/AshrafSharif953/KEMTI
+Any privacy question: open an issue in the repository on GitHub: https://github.com/AshrafSharif953/Masrin

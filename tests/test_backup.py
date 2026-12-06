@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from kemti import accounts, audit, backup, store
+from masrin import accounts, audit, backup, store
 
 
 def _frame():
@@ -18,11 +18,11 @@ def _frame():
 @pytest.fixture
 def env(monkeypatch, tmp_path):
     data = tmp_path / "data"
-    monkeypatch.setenv("KEMTI_DATA", str(data))
-    monkeypatch.setenv("KEMTI_PROJECTS", str(data / "projects"))
-    monkeypatch.setenv("KEMTI_AUDIT", str(data / "audit.jsonl"))
-    monkeypatch.setenv("KEMTI_USERS", str(data / "users.json"))
-    monkeypatch.setenv("KEMTI_SOURCES", str(data / "sources.json"))
+    monkeypatch.setenv("MASRIN_DATA", str(data))
+    monkeypatch.setenv("MASRIN_PROJECTS", str(data / "projects"))
+    monkeypatch.setenv("MASRIN_AUDIT", str(data / "audit.jsonl"))
+    monkeypatch.setenv("MASRIN_USERS", str(data / "users.json"))
+    monkeypatch.setenv("MASRIN_SOURCES", str(data / "sources.json"))
     return data
 
 
@@ -74,7 +74,7 @@ def test_a_stranger_file_is_refused_and_nothing_is_written(env):
     assert backup.restore_bytes(b"hello")["error"] == "not_a_backup"
     bad = io.BytesIO()
     with zipfile.ZipFile(bad, "w") as z:
-        z.writestr("readme.txt", "nothing to do with kemti")
+        z.writestr("readme.txt", "nothing to do with masrin")
     assert backup.restore_bytes(bad.getvalue())["error"] == "not_a_backup"
 
 

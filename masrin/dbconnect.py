@@ -282,7 +282,7 @@ def secret_name(parts: dict) -> str:
     """A stable keychain entry name for one connection, with no password inside it."""
     import hashlib
     raw = "|".join(str(parts.get(k) or "") for k in ("dialect", "host", "port", "database", "user"))
-    return "kemti-db-" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+    return "masrin-db-" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def keyring_available() -> bool:
@@ -310,7 +310,7 @@ def save_password(name: str, password: str) -> bool:
         return False
     try:
         import keyring
-        keyring.set_password("KEMTI", name, password)
+        keyring.set_password("Masrin", name, password)
         return True
     except Exception:
         return False
@@ -319,7 +319,7 @@ def save_password(name: str, password: str) -> bool:
 def get_password(name: str) -> str | None:
     try:
         import keyring
-        return keyring.get_password("KEMTI", name)
+        return keyring.get_password("Masrin", name)
     except Exception:
         return None
 
@@ -327,7 +327,7 @@ def get_password(name: str) -> str | None:
 def forget_password(name: str) -> bool:
     try:
         import keyring
-        keyring.delete_password("KEMTI", name)
+        keyring.delete_password("Masrin", name)
         return True
     except Exception:
         return False

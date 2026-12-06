@@ -5,8 +5,8 @@ dates, opening the page with no data, or picking a period that runs backwards.
 """
 import pandas as pd
 
-from kemti import compare, i18n, schema
-from kemti.ui import compare_page as ui_compare
+from masrin import compare, i18n, schema
+from masrin.ui import compare_page as ui_compare
 
 LANGS = list(i18n.LANG_NAMES)
 

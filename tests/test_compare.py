@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kemti import compare, schema
+from masrin import compare, schema
 
 
 def _frame():

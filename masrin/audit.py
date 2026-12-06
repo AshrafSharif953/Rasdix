@@ -20,7 +20,7 @@ ACTIONS = ("sign_in", "sign_out", "upload", "clean", "undo_clean", "export_pdf",
 
 
 def _file() -> Path:
-    env = os.environ.get("KEMTI_AUDIT")
+    env = os.environ.get("MASRIN_AUDIT")
     if env:
         return Path(env)
     return paths.migrate("audit.jsonl", paths.data_dir() / "audit.jsonl")

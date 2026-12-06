@@ -6,7 +6,7 @@ user agent. No file name, no file content, no customer, no IP stored by us, no d
 no session id. The app works exactly the same when the request fails, when there is no network, or
 when the counter is turned off, and nothing here ever blocks the page.
 
-Turning it off: set KEMTI_OPEN_COUNTER=off (or point KEMTI_OPEN_COUNTER_URL somewhere else, or to
+Turning it off: set MASRIN_OPEN_COUNTER=off (or point MASRIN_OPEN_COUNTER_URL somewhere else, or to
 an empty string) and the module does nothing at all.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ import threading
 import urllib.request
 
 # A free counter service, no account and no key. It answers {"value": n}. Swap it with
-# KEMTI_OPEN_COUNTER_URL; an empty value turns counting off.
+# MASRIN_OPEN_COUNTER_URL; an empty value turns counting off.
 DEFAULT_URL = "https://abacus.jasoncameron.dev/hit/rasdix/opens"
 # The counter's own key stays "rasdix" on purpose: the service counts per key, so renaming it would
 # throw away every count already made and start again from zero. The key is not shown to anyone.
@@ -28,14 +28,14 @@ _counted = False
 
 def enabled() -> bool:
     """Whether this build should count at all."""
-    for var in ("KEMTI_OPEN_COUNTER", "WAZNOUN_OPEN_COUNTER"):     # the old name still works
+    for var in ("MASRIN_OPEN_COUNTER", "KEMTI_OPEN_COUNTER", "WAZNOUN_OPEN_COUNTER"):     # the old name still works
         if os.environ.get(var, "").strip().lower() in ("off", "0", "false", "no"):
             return False
     return bool(_url())
 
 
 def _url() -> str:
-    for var in ("KEMTI_OPEN_COUNTER_URL", "WAZNOUN_OPEN_COUNTER_URL"):
+    for var in ("MASRIN_OPEN_COUNTER_URL", "KEMTI_OPEN_COUNTER_URL", "WAZNOUN_OPEN_COUNTER_URL"):
         if var in os.environ:
             return os.environ[var].strip()
     return DEFAULT_URL

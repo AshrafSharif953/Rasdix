@@ -1,15 +1,15 @@
 import os, sys, json, tempfile, time
 tmp = tempfile.mkdtemp()
-os.environ["KEMTI_USERS"] = tmp + "/users.json"; os.environ["KEMTI_SOURCES"] = tmp + "/sources.json"; os.environ["KEMTI_PROJECTS"] = tmp + "/proj"
+os.environ["MASRIN_USERS"] = tmp + "/users.json"; os.environ["MASRIN_SOURCES"] = tmp + "/sources.json"; os.environ["MASRIN_PROJECTS"] = tmp + "/proj"
 ROOT = os.path.expanduser("~/BizLens-AI"); sys.path.insert(0, ROOT); os.chdir(ROOT)
 import pandas as pd
 from streamlit.testing.v1 import AppTest
-from kemti import schema, accounts
+from masrin import schema, accounts
 PAGES = ["home","data","upload","preview","cleaning","overview","sales","products","customers","insights","dashboards","shop","assistant","reports","sources","settings","privacy"]
 DATA = {"sales (sample_store.csv)": "data/sample_store.csv", "expenses (non-sales)": "data/sample_expenses.csv", "messy": "data/sample_messy.csv"}
 R = []
 def mk(lang, df=None, user=None):
-    os.environ["KEMTI_LANG"] = lang
+    os.environ["MASRIN_LANG"] = lang
     at = AppTest.from_file(ROOT + "/app.py", default_timeout=120); 
     if df is not None:
         m = schema.detect_mapping(df); fr = schema.standardize(df, m)

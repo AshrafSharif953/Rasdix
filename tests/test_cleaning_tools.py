@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from kemti import cleaning, outliers, reports, webmode
+from masrin import cleaning, outliers, reports, webmode
 
 
 def messy():
@@ -96,9 +96,9 @@ def test_cleaned_csv_is_the_cleaned_frame():
 
 
 def test_web_mode_follows_the_environment(monkeypatch):
-    monkeypatch.delenv("KEMTI_MODE", raising=False)
+    monkeypatch.delenv("MASRIN_MODE", raising=False)
     assert webmode.is_web() is False
-    monkeypatch.setenv("KEMTI_MODE", "web")
+    monkeypatch.setenv("MASRIN_MODE", "web")
     assert webmode.is_web() is True
-    monkeypatch.setenv("KEMTI_MODE", "offline")
+    monkeypatch.setenv("MASRIN_MODE", "offline")
     assert webmode.is_web() is False

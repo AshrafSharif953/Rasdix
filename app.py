@@ -1,9 +1,9 @@
-"""KEMTI - See Your Business Clearly.
+"""Masrin - See Your Business Clearly.
 
 Run with:  streamlit run app.py
 
 The online trial and the Windows build run this same file. Where they differ (saving, the trial
-banner, accounts) it is decided by kemti/webmode.py, never by a separate copy of the app.
+banner, accounts) it is decided by masrin/webmode.py, never by a separate copy of the app.
 """
 from __future__ import annotations
 
@@ -15,26 +15,26 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-from kemti import icons, ui as ui_pages, uilabels
-from kemti.ui import preview as ui_preview
-from kemti.ui import compare_page as ui_compare
-from kemti import __version__
-from kemti import anomaly as anom
-from kemti import imports
-from kemti import dbconnect
-from kemti import reconcile
-from kemti import assistant as asst
-from kemti import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
-from kemti import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
-from kemti import status
-from kemti import opens
-from kemti import profiles, targets, discounts
-from kemti import autodash
-from kemti import dashboards as dash
-from kemti import products as prod
-from kemti import templates as tpl
-from kemti import reports, schema, theme
-from kemti.filters import Filters, apply_filters, previous_period
+from masrin import icons, ui as ui_pages, uilabels
+from masrin.ui import preview as ui_preview
+from masrin.ui import compare_page as ui_compare
+from masrin import __version__
+from masrin import anomaly as anom
+from masrin import imports
+from masrin import dbconnect
+from masrin import reconcile
+from masrin import assistant as asst
+from masrin import charts, cleaning, compare, customers as cust, forecast as fc, i18n, brief, insights, llm, loader, metrics as mt, shop
+from masrin import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
+from masrin import status
+from masrin import opens
+from masrin import profiles, targets, discounts
+from masrin import autodash
+from masrin import dashboards as dash
+from masrin import products as prod
+from masrin import templates as tpl
+from masrin import reports, schema, theme
+from masrin.filters import Filters, apply_filters, previous_period
 
 ROOT = Path(__file__).parent
 DEMOS = {"demo_store": "sample_store.csv", "demo_messy": "sample_messy.csv", "demo_arabic": "sample_store_ar.xlsx",
@@ -42,7 +42,7 @@ DEMOS = {"demo_store": "sample_store.csv", "demo_messy": "sample_messy.csv", "de
 PAGES = ["home", "data", "upload", "preview", "cleaning", "overview", "sales", "products", "customers", "insights", "compare", "dashboards", "assistant", "shop", "reports", "sources", "settings", "privacy"]
 NEEDS_DATA = set(PAGES) - {"home", "upload", "settings"}
 
-st.set_page_config(page_title="KEMTI — تحليل مبيعات وتقارير Excel", page_icon="static/icon.png", layout="wide", initial_sidebar_state="auto")
+st.set_page_config(page_title="Masrin — تحليل مبيعات وتقارير Excel", page_icon="static/icon.png", layout="wide", initial_sidebar_state="auto")
 
 
 # ------------------------------------------------------------------ state and helpers
@@ -51,13 +51,13 @@ def S(key, default=None):
 
 
 def init_state():
-    for k, v in {"lang": os.environ.get("KEMTI_LANG", "ar") if os.environ.get("KEMTI_LANG", "ar") in i18n.STRINGS else "ar", "dark": False, "currency": "EGP", "page": "home", "chat": [], "llm_on": False, "raw": None, "mapping": None,
+    for k, v in {"lang": os.environ.get("MASRIN_LANG", "ar") if os.environ.get("MASRIN_LANG", "ar") in i18n.STRINGS else "ar", "dark": False, "currency": "EGP", "page": "home", "chat": [], "llm_on": False, "raw": None, "mapping": None,
                  "frame_orig": None, "clean_frame": None, "clean_log": [], "file_names": []}.items():
         st.session_state.setdefault(k, v)
 
 
 def lang() -> str:
-    return S("lang", os.environ.get("KEMTI_LANG", "ar"))
+    return S("lang", os.environ.get("MASRIN_LANG", "ar"))
 
 
 def t(key: str, **kw) -> str:
@@ -374,7 +374,7 @@ def auth_gate():
     if pick != lang():
         st.session_state["lang"] = pick
         st.rerun()
-    st.markdown("#### \U0001f50d KEMTI | \u0631\u0635\u062f\u0643\u0633")
+    st.markdown("#### \U0001f50d Masrin | \u0631\u0635\u062f\u0643\u0633")
     page_title(t("auth_title"), PAGE_ICONS.get("auth_title", "chart"))
     st.caption(t("auth_sub"))
     if not accounts.has_users():
@@ -672,7 +672,7 @@ def product_panel(df, names, clicked=None):
         view = view[view.columns[::-1]]
     st.dataframe(view.head(200), hide_index=True, width="stretch")
     st.download_button(t("drill_dl"), data=rows.to_csv(index=False).encode("utf-8-sig"),
-                       file_name=f"kemti_product_{name}.csv".replace(" ", "_"), mime="text/csv",
+                       file_name=f"masrin_product_{name}.csv".replace(" ", "_"), mime="text/csv",
                        key=f"dl_prod_{name}")
 
 
@@ -837,7 +837,7 @@ def page_home():
     if not webmode.is_web():
         for _r in imports.unseen():
             st.info(t("wk_new", source=_r.get("label") or _r.get("path"), rows=f"{_r.get('last_import_rows') or 0:,}"))
-    st.markdown(f'<div class="bl-hero"><h1>KEMTI</h1><p style="font-size:1.25rem;font-weight:700;margin-bottom:6px">{t("tagline")}</p>'
+    st.markdown(f'<div class="bl-hero"><h1>Masrin</h1><p style="font-size:1.25rem;font-weight:700;margin-bottom:6px">{t("tagline")}</p>'
                 f'<p>{tw("hero_sub")}</p></div>', unsafe_allow_html=True)
     st.caption(t("home_seo"))     # the words people actually search for, in plain text on the page
     if frame() is not None:
@@ -943,19 +943,28 @@ def page_upload():
             _pc1, _pc2 = st.columns([2, 1])
             _pick = _pc1.selectbox(t("pf_pick"), [t("pf_none")] + _saved, key="pf_pick")
             if _pick != t("pf_none"):
-                _prof = profiles.get(_pick) or {}
-                _want = profiles.apply(_prof, raw.columns) or {}
-                for _k2 in schema.CANONICAL:                     # every box follows the profile, none keeps a stale pick
-                    st.session_state[f"map_{_k2}"] = _want.get(_k2)   # set before the boxes exist this run
-                if _prof.get("dayfirst") is not None:
-                    st.session_state["date_order"] = "dmy" if _prof["dayfirst"] else "mdy"
-                if _prof.get("currency"):
-                    st.session_state["currency"] = _prof["currency"]   # the file's money unit travels with the mapping
+                if st.session_state.get("pf_applied") != _pick:
+                    _prof = profiles.get(_pick) or {}
+                    _want = profiles.apply(_prof, raw.columns) or {}
+                    for _k2 in schema.CANONICAL:                 # every box follows the profile, none keeps a stale pick
+                        st.session_state[f"map_{_k2}"] = _want.get(_k2)   # set before the boxes exist this run
+                    if _prof.get("dayfirst") is not None:
+                        st.session_state["date_order"] = "dmy" if _prof["dayfirst"] else "mdy"
+                    if _prof.get("currency"):
+                        st.session_state["currency"] = _prof["currency"]   # the money unit travels with the mapping
+                    st.session_state["pf_applied"] = _pick
+                    st.rerun()                                  # once, on selection: a later manual edit is not undone
                 if _pc2.button(t("pf_delete"), key="pf_delete_btn"):
                     profiles.delete(_pick)
                     st.session_state.pop("pf_pick", None)
-                    st.success(t("pf_deleted"))
+                    st.session_state.pop("pf_applied", None)
+                    st.session_state["pf_msg"] = t("pf_deleted")
                     st.rerun()
+            else:
+                st.session_state.pop("pf_applied", None)
+        _pf_msg = st.session_state.pop("pf_msg", None)
+        if _pf_msg:
+            st.success(_pf_msg)
         if _pick == t("pf_none"):
             _auto, _share = profiles.match(raw.columns)
             if _auto and _share >= 0.9:
@@ -1209,9 +1218,9 @@ def page_cleaning():
         st.caption(t("after"))
         st.dataframe(cur.drop(columns=["month"], errors="ignore").head(100), width="stretch", hide_index=True, height=260)
     e1, e2 = st.columns(2)
-    e1.download_button(t("dl_clean_xlsx"), reports.build_data_excel(cur, change_rows, lang()), "kemti_cleaned.xlsx",
+    e1.download_button(t("dl_clean_xlsx"), reports.build_data_excel(cur, change_rows, lang()), "masrin_cleaned.xlsx",
                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", width="stretch")
-    e2.download_button(t("dl_clean_csv"), reports.build_csv(cur), "kemti_cleaned.csv", "text/csv", width="stretch")
+    e2.download_button(t("dl_clean_csv"), reports.build_csv(cur), "masrin_cleaned.csv", "text/csv", width="stretch")
 
 
 def _orders_series(df: pd.DataFrame, freq: str) -> pd.DataFrame:
@@ -2555,12 +2564,12 @@ def page_dashboards():
 
 
 def backup_panel():
-    """Keep a copy of everything KEMTI saved, and put it back on a new machine."""
+    """Keep a copy of everything Masrin saved, and put it back on a new machine."""
     with st.expander(t("bk_title")):
         info = backup.summary()
         st.caption(t("bk_what", n=f"{info['files']:,}", size=f"{info['bytes'] / 1024 / 1024:.1f}"))
         st.download_button(t("bk_export"), data=backup.export_bytes(),
-                           file_name=f"kemti-backup-{time.strftime('%Y%m%d-%H%M')}.zip",
+                           file_name=f"masrin-backup-{time.strftime('%Y%m%d-%H%M')}.zip",
                            mime="application/zip", width="stretch")
         up = st.file_uploader(t("bk_import"), type=["zip"], key="bk_upload")
         if up is not None:
@@ -2648,7 +2657,7 @@ def page_settings():
                                    t("audit_detail"): r.get("detail", "")} for r in rows])
             st.dataframe(table, width="stretch", hide_index=True)
             e1, e2 = st.columns([1, 1])
-            e1.download_button(t("audit_download"), audit.as_csv(), "kemti_audit.csv", "text/csv", width="stretch")
+            e1.download_button(t("audit_download"), audit.as_csv(), "masrin_audit.csv", "text/csv", width="stretch")
             if e2.button(t("audit_clear"), width="stretch"):
                 audit.clear()
                 st.rerun()
@@ -2723,7 +2732,7 @@ def main():
         auth_gate()
         return
     with st.sidebar:
-        st.markdown(f"## KEMTI")
+        st.markdown(f"## Masrin")
         if frame() is not None:
             st.caption(_iso(f"{', '.join(S('file_names', []))} · {len(frame_all()):,} {t('rows')}"))
         codes = list(i18n.LANG_NAMES)

@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from kemti import accounts, audit
+from masrin import accounts, audit
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -12,8 +12,8 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 def test_role_change_and_sign_in_are_logged(tmp_path, monkeypatch):
     users = tmp_path / "users.json"
     monkeypatch.setattr(accounts, "USERS_PATH", users)
-    monkeypatch.setenv("KEMTI_AUDIT", str(tmp_path / "audit.jsonl"))
-    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path / "projects"))
+    monkeypatch.setenv("MASRIN_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("MASRIN_PROJECTS", str(tmp_path / "projects"))
     accounts.create_user("ashraf", "demo12345", "admin")
     accounts.create_user("mona", "demo12345", "analyst")
 

@@ -1,7 +1,7 @@
 """A currency that arrives in its own column must be read, so the totals never mix currencies."""
 import pandas as pd
 
-from kemti import schema
+from masrin import schema
 
 
 def _file(values, col="currency"):

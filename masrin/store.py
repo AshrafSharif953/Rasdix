@@ -21,7 +21,7 @@ FORMAT = 1
 
 
 def _dir() -> Path:
-    env = os.environ.get("KEMTI_PROJECTS")
+    env = os.environ.get("MASRIN_PROJECTS")
     if env:
         return Path(env)
     # outside the program folder: an update or an uninstall must not delete the saved work

@@ -4,15 +4,15 @@ from pathlib import Path
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
-from kemti import store
+from masrin import store
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
 
 def _app_with_dollars(tmp_path, monkeypatch):
-    monkeypatch.setenv("KEMTI_PROJECTS", str(tmp_path / "projects"))
-    monkeypatch.setenv("KEMTI_AUDIT", str(tmp_path / "audit.jsonl"))
-    monkeypatch.setenv("KEMTI_USERS", str(tmp_path / "users.json"))
+    monkeypatch.setenv("MASRIN_PROJECTS", str(tmp_path / "projects"))
+    monkeypatch.setenv("MASRIN_AUDIT", str(tmp_path / "audit.jsonl"))
+    monkeypatch.setenv("MASRIN_USERS", str(tmp_path / "users.json"))
     frame = pd.DataFrame({"date": pd.to_datetime(["2026-01-01", "2026-01-02", "2026-01-03"]),
                           "product": ["a", "b", "c"], "qty": [1, 2, 3],
                           "price": [100.0, 5.0, 7.0], "cost": [60.0, 3.0, 4.0],

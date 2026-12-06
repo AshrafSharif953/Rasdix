@@ -1,5 +1,5 @@
 """A page that lives outside app.py can be run on its own, with a stand-in for Streamlit."""
-from kemti import i18n, ui
+from masrin import i18n, ui
 
 
 class FakeSt:

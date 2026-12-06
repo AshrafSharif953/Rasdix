@@ -5,12 +5,12 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from kemti import sources
+from masrin import sources
 
 
 @pytest.fixture(autouse=True)
 def tmp_sources(tmp_path, monkeypatch):
-    monkeypatch.setenv("KEMTI_SOURCES", str(tmp_path / "sources.json"))
+    monkeypatch.setenv("MASRIN_SOURCES", str(tmp_path / "sources.json"))
     return tmp_path
 
 
@@ -123,5 +123,5 @@ def test_refresh_remembers_rows(csv_file):
 @pytest.mark.skipif(os.name == "nt", reason="Windows has no POSIX modes; access follows the user's profile ACL")
 def test_file_is_private(csv_file):
     sources.add("file", str(csv_file))
-    mode = os.stat(os.environ["KEMTI_SOURCES"]).st_mode & 0o777
+    mode = os.stat(os.environ["MASRIN_SOURCES"]).st_mode & 0o777
     assert mode == 0o600
