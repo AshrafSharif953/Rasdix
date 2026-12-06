@@ -4,13 +4,13 @@ Last updated: 5 December 2026
 
 ## In short
 
-On the Windows build, nothing leaves your machine and nobody receives your data. On the online trial, the file you upload goes to the server so it can be analysed, stays for the session only, and is not kept, sold or shared. We run no tracking and no ads.
+On the Windows build, nothing leaves your machine and nobody receives your data. The only things the app sends on its own are two anonymous counters: one request the first time this copy runs, which counts the device, and one each time you build a report. Both carry the app version and nothing else, and both can be switched off. On the online trial, the file you upload goes to the server so it can be analysed, stays for the session only, and is not kept, sold or shared. We run no tracking and no ads.
 
 ## 1. The Windows build (on your machine)
 
 - It runs offline. There is no call to any server of ours, because there is no server of ours.
 - Saved work (the project, accounts, change log, saved sources, dashboards) lives in your user data folder: `%LOCALAPPDATA%\Waznoun` on Windows. You can delete it from File Explorer at any time, or move it with the `WAZNOUN_DATA` variable.
-- No analytics, no tracking, no usage statistics.
+- No tracking, no analytics, no account. Two anonymous counters count devices and reports: one request the first time this copy runs, and one per report you build. Each carries only the app version, the anonymous hash that recognises the device stays on your machine, and both can be switched off with `WAZNOUN_COUNTER=off`.
 - The optional AI model is off by default. If you turn it on and enter your own key, it sends the provider you chose a summary of numbers (revenue, margin, row counts), never your rows. You can switch it off at any time.
 
 ## 2. The online version (the trial)

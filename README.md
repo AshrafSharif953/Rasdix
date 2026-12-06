@@ -2,7 +2,7 @@
 
 **Business analytics that runs on your own machine. Turn a messy sales export into clear answers, and get a report you can hand to someone.**
 
-Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, costs, customers, branches, payment methods), finds what is wrong with it, cleans it, analyses it, and produces an Arabic or English PDF/Excel report. No cloud account, no paid API, no telemetry. A trial build also runs online in the browser, and says plainly that uploads go to the server and are kept only for the session.
+Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, costs, customers, branches, payment methods), finds what is wrong with it, cleans it, analyses it, and produces an Arabic or English PDF/Excel report. No cloud account, no paid API, no tracking and no ads. Two anonymous counters (one per device, one per report) send the app version and nothing else, and both can be switched off. A trial build also runs online in the browser, and says plainly that uploads go to the server and are kept only for the session.
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
@@ -192,7 +192,7 @@ Reviews: if you have used Waznoun, tell us how it went through the [review form]
 
 ## Privacy
 
-- No telemetry, no tracking, no external calls in the core app.
+- No tracking, no ads, no account. The only outbound calls the app makes on its own are the two anonymous counters described below, which carry the app version and nothing else and can be switched off.
 - Desktop: your file stays on your machine, saved as a local project so a reload does not lose the work.
   Saved work lives in `%LOCALAPPDATA%\Waznoun` (`~/Library/Application Support/Waznoun` on macOS,
   `~/.local/share/waznoun` on Linux), not inside the program folder, so installing a new version or
@@ -272,7 +272,7 @@ Waznoun بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات و
 
 **تشغيل ويندوز**: من صفحة [Releases](https://github.com/AshrafSharif953/Waznoun/releases/latest) نزّل `Waznoun-Setup-<version>.exe` ودوس عليه دبل كليك، أو نزّل الـ zip وفكّه وشغّل `Waznoun.exe`. البرنامج بيشتغل أوفلاين وبيحتفظ بالملف على جهازك.
 
-**أونلاين للتجربة**: https://rasdix.streamlit.app/ أو https://rasdix-app.onrender.com/ — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ.
+**أونلاين للتجربة**: https://rasdix.streamlit.app/ أو https://rasdix-app.onrender.com/ — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ. السيرفر مجاني، فأول تحميل ممكن ياخد لحد دقيقة وهو بيصحى.
 
 **الحدود**: نسخة ويندوز اتجربت على جهاز ويندوز حقيقي يوم 5 ديسمبر (التنصيب اشتغل والبرنامج فتح واشتغل)، وأي نسخة أحدث بتتنشر قبل ما حد يفتحها — وكل إصدار بيقول إيه اللي اتجرب وإيه اللي لسه. الملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 
