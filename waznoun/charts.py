@@ -8,22 +8,22 @@ import plotly.graph_objects as go
 
 from .theme import BLUE, GREEN, NAVY, ORANGE, PALETTE, RED
 
-FONT = "Cairo, Inter, system-ui, sans-serif"
+FONT = "Plex Arabic, Plex, system-ui, sans-serif"
 
 
 def _style(fig: go.Figure, dark: bool, height: int = 340, rtl: bool = False) -> go.Figure:
-    fg = "#E8EEF8" if dark else "#0B1F3A"
-    grid = "#223556" if dark else "#E8EEF6"
+    fg = "#E9E4D8" if dark else "#0F211C"
+    grid = "#223A32" if dark else "#E2D9C6"
     fig.update_layout(
         template="plotly_dark" if dark else "plotly_white",
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family=FONT, color=fg, size=13), height=height,
         margin=dict(l=10, r=10, t=44, b=10), colorway=PALETTE,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right" if not rtl else "left", x=1 if not rtl else 0),
-        title=dict(x=0.0 if not rtl else 1.0, xanchor="left" if not rtl else "right", font=dict(size=15)),
+        title=dict(x=0.0 if not rtl else 1.0, xanchor="left" if not rtl else "right", font=dict(size=15, color=fg)),
     )
-    fig.update_xaxes(gridcolor=grid, zeroline=False)
-    fig.update_yaxes(gridcolor=grid, zeroline=False)
+    fig.update_xaxes(gridcolor=grid, zeroline=False, tickfont=dict(size=11, color=fg))
+    fig.update_yaxes(gridcolor=grid, zeroline=False, tickfont=dict(size=11, color=fg))
     return fig
 
 
@@ -45,7 +45,7 @@ def trend(ts: pd.DataFrame, value: str, title: str, dark=False, rtl=False, compa
     if compare is not None and not compare.empty:
         n = min(len(ts), len(compare))
         fig.add_trace(go.Scatter(x=ts["period"].iloc[:n], y=compare[value].iloc[:n].values, name=cmp_label, mode="lines",
-                                 line=dict(color="#9FB0CC", width=2, dash="dot")))
+                                 line=dict(color="#9FB0A6", width=2, dash="dot")))
     fig.add_trace(go.Scatter(x=ts["period"], y=ts[value], name=title, mode="lines", line=dict(color=BLUE, width=3),
                              fill="tozeroy", fillcolor="rgba(47,128,237,.10)"))
     fig.update_layout(title=title, showlegend=compare is not None)
@@ -111,13 +111,13 @@ def scatter_margin(t: pd.DataFrame, title: str, dark=False, rtl=False) -> go.Fig
                      color=np.where(t["margin_pct"] < 0, "loss", np.where(t["margin_pct"] < 10, "thin", "ok")),
                      color_discrete_map={"loss": RED, "thin": ORANGE, "ok": GREEN})
     fig.update_layout(showlegend=False, xaxis_title=None, yaxis_title=None)
-    fig.add_hline(y=0, line_dash="dot", line_color="#9FB0CC")
+    fig.add_hline(y=0, line_dash="dot", line_color="#9FB0A6")
     return _style(fig, dark, 360, rtl)
 
 
 def forecast_fig(hist: pd.DataFrame, fcast: pd.DataFrame, title: str, labels: dict, dark=False, rtl=False) -> go.Figure:
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=hist["period"], y=hist["actual"], name=labels["actual"], mode="lines", line=dict(color=NAVY if not dark else "#E8EEF8", width=2.5)))
+    fig.add_trace(go.Scatter(x=hist["period"], y=hist["actual"], name=labels["actual"], mode="lines", line=dict(color=NAVY if not dark else "#E9E4D8", width=2.5)))
     if not fcast.empty:
         fig.add_trace(go.Scatter(x=pd.concat([fcast["period"], fcast["period"][::-1]]), y=pd.concat([fcast["upper"], fcast["lower"][::-1]]),
                                  fill="toself", fillcolor="rgba(47,128,237,.16)", line=dict(color="rgba(0,0,0,0)"), name=labels["range"], hoverinfo="skip"))
@@ -139,7 +139,7 @@ def weekday_fig(wd: pd.DataFrame, names: list[str], title: str, dark=False, rtl=
 
 def heatmap(df: pd.DataFrame, x: str, y: str, z: str, title: str, dark=False, rtl=False) -> go.Figure:
     p = df.pivot_table(index=y, columns=x, values=z, aggfunc="sum", fill_value=0)
-    fig = px.imshow(p, aspect="auto", color_continuous_scale=[[0, "#EAF2FF"], [1, BLUE]], title=title)
+    fig = px.imshow(p, aspect="auto", color_continuous_scale=[[0, "#F1ECDF"], [1, BLUE]], title=title)
     return _style(fig, dark, 360, rtl)
 
 
@@ -149,7 +149,7 @@ def monthly_compare(df: pd.DataFrame, a_label: str, b_label: str, a: float, b: f
     return _style(fig, dark, 300, rtl)
 
 
-BLUE_GREY = "#9FB0CC"
+BLUE_GREY = "#9FB0A6"
 
 
 def auto_chart(df: pd.DataFrame, x: str, y: str | None, title: str, dark=False, rtl=False) -> go.Figure | None:
@@ -200,7 +200,7 @@ def bridge_waterfall(labels, deltas, start, end, start_label, end_label, title: 
     fig = go.Figure(go.Waterfall(
         orientation="h", measure=["absolute"] + ["relative"] * len(deltas) + ["total"],
         x=[float(start)] + [float(d) for d in deltas] + [float(end)], y=names, cliponaxis=False,
-        connector=dict(line=dict(color="#9FB0CC", width=1)),
+        connector=dict(line=dict(color="#9FB0A6", width=1)),
         increasing=dict(marker=dict(color=GREEN)), decreasing=dict(marker=dict(color=RED)),
         totals=dict(marker=dict(color=NAVY))))
     fig.update_yaxes(tickmode="array", tickvals=names, ticktext=cats, automargin=True, autorange="reversed",
@@ -250,7 +250,7 @@ def waterfall(labels, deltas, start, end, title: str, fmt, dark=False, rtl=False
     fig = go.Figure(go.Waterfall(
         orientation="h", measure=measures, x=x, y=names,
         text=None, cliponaxis=False,
-        connector=dict(line=dict(color="#9FB0CC", width=1)),
+        connector=dict(line=dict(color="#9FB0A6", width=1)),
         increasing=dict(marker=dict(color=GREEN)), decreasing=dict(marker=dict(color=RED)),
         totals=dict(marker=dict(color=NAVY)),
     ))

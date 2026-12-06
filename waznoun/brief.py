@@ -41,15 +41,15 @@ def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business
     except Exception:
         pass
     W = A4[0] - 3.6 * cm
-    NAVY, BLUE = colors.HexColor("#0B1F3A"), colors.HexColor("#2F80ED")
+    NAVY, BLUE = colors.HexColor("#0E3B2E"), colors.HexColor("#0E3B2E")
     al = 2 if rtl else 0
     h1 = ParagraphStyle("h1", fontName=bold, fontSize=20, textColor=NAVY, alignment=al, leading=26)
     h2 = ParagraphStyle("h2", fontName=bold, fontSize=12.5, textColor=BLUE, alignment=al, spaceBefore=10, spaceAfter=4, leading=18)
-    pp = ParagraphStyle("p", fontName=font, fontSize=10, textColor=colors.HexColor("#1D2B44"), alignment=al, leading=15)
-    sm = ParagraphStyle("s", fontName=font, fontSize=8, textColor=colors.HexColor("#5B6B85"), alignment=al, leading=11)
+    pp = ParagraphStyle("p", fontName=font, fontSize=10, textColor=colors.HexColor("#0F211C"), alignment=al, leading=15)
+    sm = ParagraphStyle("s", fontName=font, fontSize=8, textColor=colors.HexColor("#5C6B62"), alignment=al, leading=11)
     kv = ParagraphStyle("k", fontName=bold, fontSize=15, textColor=NAVY, alignment=1, leading=20)
-    warn = ParagraphStyle("w", fontName=font, fontSize=8.5, textColor=colors.HexColor("#B3261E"), alignment=al, leading=12)
-    kl = ParagraphStyle("kl", fontName=font, fontSize=8, textColor=colors.HexColor("#5B6B85"), alignment=1, leading=11)
+    warn = ParagraphStyle("w", fontName=font, fontSize=8.5, textColor=colors.HexColor("#A93A2C"), alignment=al, leading=12)
+    kl = ParagraphStyle("kl", fontName=font, fontSize=8, textColor=colors.HexColor("#5C6B62"), alignment=1, leading=11)
 
     def clean(text):
         return str(text).translate({c: None for c in (0x2066, 0x2067, 0x2068, 0x2069, 0x200e, 0x200f)})
@@ -79,7 +79,7 @@ def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business
     if rtl:
         items = items[::-1]
     tbl = Table([[cell(v, kv) for _, v in items], [cell(l, kl) for l, _ in items]], colWidths=[W / 4] * 4)
-    tbl.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#D5DDEB")), ("INNERGRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#E2E8F2")),
+    tbl.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#E2D9C6")), ("INNERGRID", (0, 0), (-1, -1), 0.3, colors.HexColor("#EDE5D6")),
                              ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
     story += [Spacer(1, 8), tbl, para(T("today_title"), h2)]
     for r in insights.recommendations(df, 12)[:3]:
@@ -125,11 +125,11 @@ def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw:
         pass
     W = A4[0] - 3.6 * cm
     al = 2 if rtl else 0
-    NAVY = colors.HexColor("#0B1F3A")
+    NAVY = colors.HexColor("#0E3B2E")
     h1 = ParagraphStyle("h1", fontName=bold, fontSize=19, textColor=NAVY, alignment=al, leading=25)
-    pp = ParagraphStyle("p", fontName=font, fontSize=10.5, textColor=colors.HexColor("#1D2B44"), alignment=al, leading=16)
-    sm = ParagraphStyle("s", fontName=font, fontSize=8, textColor=colors.HexColor("#5B6B85"), alignment=al, leading=11)
-    warn = ParagraphStyle("w", fontName=font, fontSize=8.5, textColor=colors.HexColor("#B3261E"), alignment=al, leading=12)
+    pp = ParagraphStyle("p", fontName=font, fontSize=10.5, textColor=colors.HexColor("#0F211C"), alignment=al, leading=16)
+    sm = ParagraphStyle("s", fontName=font, fontSize=8, textColor=colors.HexColor("#5C6B62"), alignment=al, leading=11)
+    warn = ParagraphStyle("w", fontName=font, fontSize=8.5, textColor=colors.HexColor("#A93A2C"), alignment=al, leading=12)
     T = lambda k, **kw: i18n.tr(lang, k, **kw)
 
     def clean(text):

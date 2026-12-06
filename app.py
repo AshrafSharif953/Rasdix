@@ -281,11 +281,11 @@ def bar(pct: float, label: str = "") -> None:
     p = max(0.0, min(float(pct or 0), 100.0))
     side = "right" if rtl() else "left"
     if label:
-        st.markdown(f'<div style="font-size:.82rem;font-weight:700;color:#2563EB;text-align:{side}">{label}</div>',
+        st.markdown(f'<div style="font-size:.82rem;font-weight:700;color:{theme.BRAND};text-align:{side}">{label}</div>',
                     unsafe_allow_html=True)
     st.markdown(
-        f'<div style="position:relative;height:10px;border-radius:999px;background:#E7EDF7;overflow:hidden;margin:6px 0">'
-        f'<div style="position:absolute;{side}:0;top:0;bottom:0;width:{p:.1f}%;background:#2563EB;border-radius:999px"></div>'
+        f'<div style="position:relative;height:10px;border-radius:999px;background:{theme.BRAND_SOFT};overflow:hidden;margin:6px 0">'
+        f'<div style="position:absolute;{side}:0;top:0;bottom:0;width:{p:.1f}%;background:{theme.BRAND};border-radius:999px"></div>'
         f'</div>', unsafe_allow_html=True)
 
 
@@ -820,9 +820,9 @@ def five_lines(df):
         rows.append(t("fl_do", action=i18n.render_decision(lang(), top[0], S("currency", ""))))
     if not rows:
         return
-    body = "".join(f'<div style="margin:4px 0"><span style="color:#2563EB;font-weight:800">{i}.</span> {r}</div>'
+    body = "".join(f'<div style="margin:4px 0"><span style="color:{theme.BRAND};font-weight:800">{i}.</span> {r}</div>'
                    for i, r in enumerate(rows, 1))
-    st.markdown(f'<div class="bl-card" style="border-inline-start:6px solid #2563EB">'
+    st.markdown(f'<div class="bl-card" style="border-inline-start:6px solid {theme.BRAND}">'
                 f'<div class="lbl" style="font-weight:800;margin-bottom:6px">{t("fl_title")}</div>{body}</div>',
                 unsafe_allow_html=True)
 
@@ -1291,7 +1291,7 @@ def health_card(df):
     h = health.health_score(df)
     if h["score"] is None:
         return
-    col = {"good": "#16A34A", "warn": "#F59E0B", "risk": "#DC2626", "na": "#64748B"}[h["level"]]
+    col = {"good": theme.OK, "warn": theme.WARN, "risk": theme.BAD, "na": theme.MUTED}[h["level"]]
     chips = "".join(f'<span class="bl-pill bl-info" style="margin:2px 4px">{t(p["key"])}: {p["points"]:g}/{p["max"]}</span>' for p in h["parts"])
     pv = lambda v: (f"\u2066{v:.1f}%\u2069" if v == v else "-")
     weak = min(h["parts"], key=lambda p: p["points"] / p["max"]) if len(h["parts"]) > 1 else None
@@ -1797,7 +1797,7 @@ def page_sales():
         cb = mt.cancellation_by(df, dim)
         if not cb.empty:
             with col:
-                chart(charts.bars(cb.rename(columns={"rate": "rate"}), dim, "rate", t(key), dark(), rtl(), color="#F2994A"), f"s_{dim}_c")
+                chart(charts.bars(cb.rename(columns={"rate": "rate"}), dim, "rate", t(key), dark(), rtl(), color=theme.ACCENT), f"s_{dim}_c")
     st.subheader(t("compare_two"))
     if "date" in df:
         lo, hi = frame()["date"].min().date(), frame()["date"].max().date()
@@ -1851,8 +1851,9 @@ def page_products():
         _tot = float(df["revenue"].sum()) if "revenue" in df else 0.0
         for _i, (_, lr) in enumerate(prod.losing_money(pt).head(3).iterrows()):
             _lv = decisions.severity("loss", abs(float(lr["profit"])), _tot, allow_red=_i == 0)
-            _c = {"risk": "#DC2626", "warn": "#F59E0B", "info": "#2563EB"}[_lv]
-            st.markdown(f'''<div class="bl-rec" style="border-inline-start:6px solid {_c};background:rgba(220,38,38,.06)">
+            _c = {"risk": theme.BAD, "warn": theme.WARN, "info": theme.INFO}[_lv]
+            _tint = {"risk": "rgba(163,58,50,.08)", "warn": "rgba(180,84,31,.08)", "info": "rgba(46,110,142,.08)"}[_lv]
+            st.markdown(f'''<div class="bl-rec" style="border-inline-start:3px solid {_c};background:{_tint}">
               <b style="color:{_c}">{t("alert_loss", name=lr["product"])}</b><br>{t("alert_loss_sub", loss=M(abs(lr["profit"])))}</div>''', unsafe_allow_html=True)
     pa = health.product_actions(df)
     if not pa.empty:
@@ -1948,8 +1949,8 @@ def page_customers():
             nr = cust.new_vs_returning(df)
             if not nr.empty:
                 fig = charts.go.Figure()
-                fig.add_bar(x=nr["month"], y=nr["new"], name=t("new"), marker_color="#2F80ED")
-                fig.add_bar(x=nr["month"], y=nr["returning"], name=t("returning"), marker_color="#27AE60")
+                fig.add_bar(x=nr["month"], y=nr["new"], name=t("new"), marker_color=theme.BRAND)
+                fig.add_bar(x=nr["month"], y=nr["returning"], name=t("returning"), marker_color=theme.ACCENT)
                 fig.update_layout(barmode="stack", title=t("cust_new_ret"))
                 fig.update_xaxes(tickvals=list(nr["month"]),
                                  ticktext=[i18n.month_label(m, lang(), True) for m in nr["month"]],
@@ -2746,7 +2747,7 @@ def backup_panel():
 def page_settings():
     page_title(t("settings_title"), PAGE_ICONS.get("settings_title", "chart"))
     c1, c2, c3 = st.columns(3)
-    c1.caption("🌙 " + t("dark_where"))
+    c1.caption(t("dark_where"))
     c2.text_input(t("currency"), key="currency", help=t("currency_help"))
     c3.markdown(f"{t('version')}: `{__version__}`")
     backup_panel()
@@ -2875,8 +2876,28 @@ def _pick(g):
         st.session_state["nav_radio"] = v
 
 
+def _brand_theme(is_dark: bool) -> None:
+    """Point Streamlit's own theme at the brand tokens, so widgets, tables and charts agree.
+
+    The page CSS is ours; this covers the parts Streamlit paints itself (data tables, inputs,
+    popovers), which otherwise stay Streamlit's white or navy in the middle of a brand page.
+    """
+    if is_dark:
+        opts = {"primaryColor": theme.DARK_BRAND, "backgroundColor": "#0B1A15",
+                "secondaryBackgroundColor": "#12261E", "textColor": "#F2EEE2"}
+    else:
+        opts = {"primaryColor": theme.BRAND, "backgroundColor": theme.PAPER,
+                "secondaryBackgroundColor": theme.CARD, "textColor": theme.INK}
+    for k, v in opts.items():
+        try:
+            st._config.set_option(f"theme.{k}", v)
+        except Exception:
+            pass          # a theme that cannot be set at runtime must never break a page
+
+
 def main():
     init_state()
+    _brand_theme(dark())
     if not S("_open_counted"):
         # one anonymous count per device, once ever, in the background: nothing happens if it fails
         st.session_state["_open_counted"] = True
@@ -2896,7 +2917,8 @@ def main():
         auth_gate()
         return
     with st.sidebar:
-        st.markdown(f"## Waznoun")
+        st.markdown('<div class="wz-logo"><img src="app/static/waznoun-lockup-white.svg" alt="Waznoun"></div>',
+                    unsafe_allow_html=True)
         if frame() is not None:
             st.caption(_iso(f"{', '.join(S('file_names', []))} · {len(frame_all()):,} {t('rows')}"))
         codes = list(i18n.LANG_NAMES)
@@ -2926,7 +2948,7 @@ def main():
             st.button(t("auth_signout"), on_click=_sign_out, width="stretch")
     st.markdown(theme.css(dark(), rtl(), i18n.tr(lang(), "menu_label"), t("up_drop"), t("up_browse"), t("up_limit")), unsafe_allow_html=True)
     if webmode.is_web():
-        st.warning(t("web_banner"), icon="⚠️")
+        st.warning(t("web_banner"))
     mobile_nav()
     if S("page", "home") in ("home", "data"):
         restore_offer()

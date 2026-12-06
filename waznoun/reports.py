@@ -210,13 +210,13 @@ def build_pdf(df: pd.DataFrame, lang: str = "en", currency: str = "", business: 
             return _Paragraph(_esc(_mixed(text)), style)
         return _Paragraph(_rtl_wrap(text, style, W), style)
     M = lambda v: i18n.fmt_money(v, currency)
-    NAVY, BLUE = colors.HexColor("#0B1F3A"), colors.HexColor("#2F80ED")
+    NAVY, BLUE = colors.HexColor("#0E3B2E"), colors.HexColor("#0E3B2E")
     align = 2 if rtl else 0
     st_h1 = ParagraphStyle("h1", fontName=bold, fontSize=22, textColor=NAVY, alignment=align, spaceAfter=4, leading=28)
     st_h2 = ParagraphStyle("h2", fontName=bold, fontSize=14, textColor=BLUE, alignment=align, spaceBefore=12, spaceAfter=6, leading=20)
-    st_p = ParagraphStyle("p", fontName=font, fontSize=10.5, textColor=colors.HexColor("#1D2B44"), alignment=align, leading=16)
-    st_small = ParagraphStyle("s", fontName=font, fontSize=8.5, textColor=colors.HexColor("#5B6B85"), alignment=align, leading=12)
-    st_warn = ParagraphStyle("w", fontName=bold, fontSize=9, textColor=colors.HexColor("#B3261E"), alignment=align, leading=13, spaceBefore=6)
+    st_p = ParagraphStyle("p", fontName=font, fontSize=10.5, textColor=colors.HexColor("#0F211C"), alignment=align, leading=16)
+    st_small = ParagraphStyle("s", fontName=font, fontSize=8.5, textColor=colors.HexColor("#5C6B62"), alignment=align, leading=12)
+    st_warn = ParagraphStyle("w", fontName=bold, fontSize=9, textColor=colors.HexColor("#A93A2C"), alignment=align, leading=13, spaceBefore=6)
 
     W = A4[0] - 3.6 * cm
     c = _collect(df, lang, currency, mask)
@@ -236,7 +236,7 @@ def build_pdf(df: pd.DataFrame, lang: str = "en", currency: str = "", business: 
         story.append(Paragraph(T("rep_cost_cov", pct=f"{c['cost_cov'] * 100:.0f}"), st_warn))
     story.append(Spacer(1, 8))
 
-    st_cell = ParagraphStyle("cell", fontName=font, fontSize=8.5, textColor=colors.HexColor("#1D2B44"), alignment=align, leading=11)
+    st_cell = ParagraphStyle("cell", fontName=font, fontSize=8.5, textColor=colors.HexColor("#0F211C"), alignment=align, leading=11)
     st_head = ParagraphStyle("head", fontName=bold, fontSize=8.5, textColor=colors.white, alignment=align, leading=11)
 
     def _cell(text, width, head=False):
@@ -258,7 +258,7 @@ def build_pdf(df: pd.DataFrame, lang: str = "en", currency: str = "", business: 
         rows = [[_cell(c, widths[j] if j < len(widths) else W / ncol, head=(i == 0 and header)) for j, c in enumerate(r)]
                 for i, r in enumerate(rows)]
         t = Table(rows, colWidths=widths, repeatRows=1 if header else 0)
-        style = [("FONTNAME", (0, 0), (-1, -1), font), ("FONTSIZE", (0, 0), (-1, -1), 9), ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#D5DDEA")),
+        style = [("FONTNAME", (0, 0), (-1, -1), font), ("FONTSIZE", (0, 0), (-1, -1), 9), ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#E2D9C6")),
                  ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F5F8FC")]),
                  ("ALIGN", (0, 0), (-1, -1), "RIGHT" if rtl else "LEFT"), ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4)]
         if header:
@@ -366,7 +366,7 @@ def build_pdf(df: pd.DataFrame, lang: str = "en", currency: str = "", business: 
     def footer(canvas, doc_):
         canvas.saveState()
         canvas.setFont(font, 8)
-        canvas.setFillColor(colors.HexColor("#5B6B85"))
+        canvas.setFillColor(colors.HexColor("#5C6B62"))
         canvas.drawCentredString(A4[0] / 2, 0.9 * cm, _shape_ar(f"Waznoun  |  {doc_.page}"))
         canvas.restoreState()
 
