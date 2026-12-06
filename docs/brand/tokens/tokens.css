@@ -1,0 +1,52 @@
+/* Waznoun design tokens — direction 01 "The Plumb"
+   Fonts: Alexandria (SIL OFL 1.1), IBM Plex Sans Arabic (SIL OFL 1.1), IBM Plex Sans / Mono (SIL OFL 1.1) */
+:root{
+  /* brand */
+  --wz-brand:#0E3B2E;        /* primary surface, headers, primary button */
+  --wz-brand-hover:#14493A;
+  --wz-brand-press:#0A2E24;
+  --wz-brand-soft:#E7EEE8;   /* tint for selected states */
+  --wz-accent:#C9A24B;       /* decorative only: rules, marks, chart series */
+  --wz-accent-ink:#6B5320;   /* brass when it must carry text */
+  /* neutrals */
+  --wz-ink:#0F211C;
+  --wz-muted:#5C6B62;
+  --wz-line:#E2D9C6;
+  --wz-paper:#F6F1E6;
+  --wz-card:#FFFDF7;
+  /* states */
+  --wz-ok:#1F7A55;
+  --wz-warn:#C9852A;  --wz-warn-ink:#8A5A14;
+  --wz-bad:#A93A2C;
+  --wz-info:#2E6E8E;
+  /* chart series */
+  --wz-s1:#0E3B2E; --wz-s2:#C9A24B; --wz-s3:#7FA08F;
+  --wz-s4:#B0724F; --wz-s5:#46606F; --wz-s6:#D9C79B;
+  /* type */
+  --wz-font-display:'Alexandria','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --wz-font-text:'IBM Plex Sans Arabic','IBM Plex Sans',system-ui,sans-serif;
+  --wz-font-num:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --wz-fs-12:12px; --wz-fs-13:13px; --wz-fs-14:14px; --wz-fs-15:15px; --wz-fs-16:16px;
+  --wz-fs-18:18px; --wz-fs-20:20px; --wz-fs-24:24px; --wz-fs-28:28px; --wz-fs-32:32px;
+  --wz-fs-40:40px; --wz-fs-48:48px; --wz-fs-56:56px;
+  /* space + shape */
+  --wz-1:4px; --wz-2:8px; --wz-3:12px; --wz-4:16px; --wz-5:20px; --wz-6:24px; --wz-8:32px; --wz-10:40px; --wz-12:48px;
+  --wz-r-sm:6px; --wz-r-md:10px; --wz-r-lg:14px; --wz-r-xl:20px; --wz-r-pill:999px;
+  --wz-shadow-1:0 1px 2px rgba(15,33,28,.06), 0 1px 1px rgba(15,33,28,.04);
+  --wz-shadow-2:0 6px 20px rgba(15,33,28,.08), 0 2px 6px rgba(15,33,28,.05);
+}
+[data-theme="dark"]{
+  --wz-brand:#1C5C48;
+  --wz-brand-hover:#236E57;
+  --wz-brand-soft:#16342B;
+  --wz-accent:#D8B25C;
+  --wz-accent-ink:#E0BE72;
+  --wz-ink:#E9E4D8;
+  --wz-muted:#9FB0A6;
+  --wz-line:#223A32;
+  --wz-paper:#0B1815;
+  --wz-card:#10231D;
+  --wz-ok:#43A97F; --wz-warn:#D99A3E; --wz-warn-ink:#E8B267; --wz-bad:#CF6252; --wz-info:#5E9CBC;
+  --wz-s1:#7FA08F; --wz-s2:#D8B25C; --wz-s3:#A8C4B4; --wz-s4:#C68B63; --wz-s5:#7E98A8; --wz-s6:#E3D4AE;
+  --wz-shadow-1:0 1px 2px rgba(0,0,0,.5); --wz-shadow-2:0 8px 24px rgba(0,0,0,.45);
+}
