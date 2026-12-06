@@ -259,6 +259,8 @@ TR.update({
     "fa_actual": "Gerçek",
     "fa_err": "Hata %",
     "fa_sum": "{n} dönem ölçüldü. Ortalama hata {mae}, ağırlıklı {wape}.",
+    "aff_support": "Sipariş payı",
+    "aff_min": "Yalnızca en az {n} siparişi paylaşan çiftler gösterilir.",
     "ret_title": "Müşteri elde tutma",
     "ret_sub": "Bir ay alışveriş yapan müşterilerden kaçı sonraki ay, kaçı üç ay içinde geri geldi.",
     "ret_m1": "Sonraki ay geri gelenler",

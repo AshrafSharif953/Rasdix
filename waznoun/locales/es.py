@@ -259,6 +259,8 @@ ES.update({
     "fa_actual": "Real",
     "fa_err": "Error %",
     "fa_sum": "{n} periodos evaluados. Error medio {mae}, ponderado {wape}.",
+    "aff_support": "Cuota de pedidos",
+    "aff_min": "Solo se muestran las parejas que comparten al menos {n} pedidos.",
     "ret_title": "Retención de clientes",
     "ret_sub": "De los clientes que compraron un mes, cuántos volvieron al mes siguiente y cuántos dentro de tres meses.",
     "ret_m1": "Volvieron al mes siguiente",

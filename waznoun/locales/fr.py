@@ -260,6 +260,8 @@ FR.update({
     "fa_actual": "Réel",
     "fa_err": "Erreur %",
     "fa_sum": "{n} périodes évaluées. Erreur moyenne {mae}, pondérée {wape}.",
+    "aff_support": "Part des commandes",
+    "aff_min": "Seules les paires qui partagent au moins {n} commandes sont affichées.",
     "ret_title": "Fidélisation des clients",
     "ret_sub": "Parmi les clients qui ont acheté un mois, combien sont revenus le mois suivant, et combien dans les trois mois.",
     "ret_m1": "Revenus le mois suivant",

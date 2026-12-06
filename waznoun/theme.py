@@ -37,6 +37,7 @@ DARK_CARD = "#10231D"
 
 FONT_DISPLAY = "'Alexandria', 'Plex Arabic', system-ui, sans-serif"
 FONT_TEXT = "'Plex Arabic', 'Plex', system-ui, sans-serif"
+FONT_NUM = "'Plex Mono', 'Plex', ui-monospace, monospace"
 
 # The older names, kept so every module speaks the same colour language. They now resolve to the
 # brand: the primary surface and the first chart series are the deep green, brass is the accent.
@@ -53,6 +54,7 @@ _FACES = """
 @font-face {{ font-family: 'Plex Arabic'; src: url('app/static/IBMPlexSansArabic-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }}
 @font-face {{ font-family: 'Plex Arabic'; src: url('app/static/IBMPlexSansArabic-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }}
 @font-face {{ font-family: 'Plex Arabic'; src: url('app/static/IBMPlexSansArabic-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }}
+@font-face {{ font-family: 'Plex Mono'; src: url('app/static/IBMPlexMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }}
 @font-face {{ font-family: 'Plex'; src: url('app/static/IBMPlexSans.ttf') format('truetype'); font-weight: 100 700; font-display: swap; }}
 """
 
@@ -123,7 +125,7 @@ h1 {{ font-weight: 800; letter-spacing: -0.01em; }}
 .bl-kpi .lbl {{ color: {muted}; font-size: .82rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }}
 .bl-ic-k {{ width: 15px; height: 15px; flex: 0 0 15px; color: {brand}; opacity: .9; }}
 [dir="rtl"] .bl-ic-k[data-dir="1"] {{ transform: scaleX(-1); }}
-.bl-kpi .val {{ font-family: {FONT_TEXT}; font-size: 1.65rem; font-weight: 800; line-height: 1.25; margin-top: 2px; font-variant-numeric: tabular-nums; }}
+.bl-kpi .val {{ font-family: {FONT_NUM}; font-size: 1.65rem; font-weight: 800; line-height: 1.25; margin-top: 2px; font-variant-numeric: tabular-nums; }}
 .bl-kpi .dlt {{ font-size: .82rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }}
 .bl-up {{ color: {OK}; }} .bl-down {{ color: {BAD}; }} .bl-flat {{ color: {muted}; }}
 .bl-hero {{ background: {brand}; color: #fff; border-radius: 20px; padding: 34px 32px; margin-bottom: 18px; border-bottom: 4px solid {ACCENT}; }}

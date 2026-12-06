@@ -590,7 +590,7 @@ def tbl(df: pd.DataFrame, money: tuple = (), pct: tuple = (), height: int | None
     if rtl():  # Arabic tables read right to left: first column on the right
         d = d[list(reversed(list(d.columns)))]
     kw = {"height": height} if height else {}
-    st.dataframe(d, width="stretch", hide_index=True, **kw)
+    st.dataframe(d, width="stretch", hide_index=True, row_height=44, **kw)
 
 
 def trend_fig(ts: pd.DataFrame, value: str, title: str, key: str, **kw):
@@ -1875,10 +1875,12 @@ def page_products():
     else:
         av = pd.DataFrame({t("aff_a"): ap["a"], t("aff_b"): ap["b"],
                            t("aff_orders"): ap["orders"].map(lambda v: f"{int(v):,}"),
+                           t("aff_support"): ap["support"].map(lambda v: f"{float(v) * 100:.1f}%"),
                            t("aff_lift"): ap["lift"].map(
                                lambda v: "—" if v is None or pd.isna(v) else f"{float(v):.1f}×")})
         st.dataframe(av, hide_index=True, width="stretch", height=min(80 + 36 * len(av), 420))
         st.caption(t("aff_note"))
+        st.caption(t("aff_min", n=3))
     if has_profit:
         c3, c4 = st.columns(2)
         with c3:
