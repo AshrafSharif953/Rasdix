@@ -44,14 +44,14 @@ Customer value, twelve months:
 - سلمى: 2 live orders, 150 revenue, average order 75, first order 2026-01-05, 62 days = 2.037 months,
   1 interval, so 0.491 per month, so 75 x 0.491 x 12 = **441.87**
 
-Retention: the January cohort is سلمى and محمود (2 customers); only سلمى bought again in February, so
+Retention: the January cohort is سلمى and محمود (2 customers); only محمود bought again in February (order A4; سلمى's only February order, A6, is cancelled), so
 month 1 = **0.5**. The February cohort is نور (1 customer); نور bought again in March, so month 1 =
-**1.0**. Average month 1 = **0.75**. Month 3 is blank: April is not in the file.
+**1.0**. Average of the two cohort rates = **0.75** (unweighted). Pooled over all 3 customers, 2 of 3 bought again = **0.667**. Month 3 is blank: April is not in the file.
 
 ## One thing to watch: a `cost` column
 
 The file's cost column is read as **the cost of that row**, not the cost of one unit. That is why the
-profit above is 600 and not 350. When the header says "unit cost", "cost per item" or "سعر الشراء",
+profit above is 600 and not 350. Be aware: in this very file the cost looks per-unit (30 on both quantity 2 and quantity 1, 60 on both quantity 1 and 3), and under that reading profit would be 350 and margin 39.3%. The numbers above are for the plain reading, which the app takes when eight rows are too few to tell. When the header says "unit cost", "cost per item" or "سعر الشراء",
 or when the data itself shows a cost that does not grow with quantity across enough rows, the app
 switches to per-unit and multiplies by the quantity. With eight rows it cannot tell, so it takes the
 plain reading and shows it.
@@ -63,3 +63,15 @@ before importing, and the totals will match your own arithmetic.
 
 Open an issue with the row you think is wrong, the number you expected, and how you worked it out.
 Please use this made-up file or your own anonymised one, never a real company file.
+
+## The same numbers in the PDF and the workbook
+
+The screen, the PDF and the Excel file all read the same figure once, so they cannot drift apart
+without a test failing. `tests/test_report_matches_dashboard.py` builds both files from the app's own
+sample file, reads the numbers back out of the finished PDF and the finished workbook, and compares
+them with the figures the dashboard shows: revenue, profit, orders, average order, margin, customers,
+cancellation rate, and the monthly sheet's total against the yearly total. It also checks that the
+Arabic workbook opens right-to-left and the English one does not.
+
+That test runs on every build, before the installer is made. If you ever see a report that disagrees
+with the screen, the build that produced it should not have passed.
