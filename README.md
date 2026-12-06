@@ -172,6 +172,8 @@ the free online tier (about 512 MB of memory) will be slower or fail sooner.
 
 Bugs, questions and ideas: [open an issue](https://github.com/AshrafSharif953/Rasdix/issues/new). That is the contact route for the project, and answers stay visible to everyone.
 
+Reviews: if you have used Rasdix, tell us how it went through the [review form](https://github.com/AshrafSharif953/Rasdix/issues/new?template=feedback.yml) or in the [Feedback discussions](https://github.com/AshrafSharif953/Rasdix/discussions/categories/feedback-%D8%AA%D9%82%D9%8A%D9%8A%D9%85). Please do not paste real company or customer data.
+
 ## What the numbers do with returns and cancellations
 
 - A **cancelled** order is not revenue: it is left out of revenue, profit, units and customers, and counted in the cancellation rate.
@@ -212,7 +214,7 @@ If Windows marked the file as blocked after the download, right-click it, choose
 
 If you would rather check before running: the whole source is in this repository, and the exe is built from it by GitHub Actions (`.github/workflows/build-windows.yml`), so the file you downloaded can be rebuilt from the same commit.
 
-What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. The one real free route for a project like this is the **SignPath Foundation** (https://signpath.org/), which signs open-source projects: an OSI-approved licence, a public repository, automated builds, MFA on the accounts, and at least one prior release. Acceptance is discretionary and every release is approved by hand. Rasdix has applied to the SignPath Foundation; until that is approved, the build stays unsigned and the steps above apply. The draft application is in `docs/signpath-application.md`.
+What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. The one real free route for a project like this is the **SignPath Foundation** (https://signpath.org/), which signs open-source projects: an OSI-approved licence, a public repository, automated builds, MFA on the accounts, and at least one prior release. Acceptance is discretionary and every release is approved by hand. It is not set up here yet.
 
 ## The open counter
 
