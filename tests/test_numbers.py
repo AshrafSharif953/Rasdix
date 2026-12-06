@@ -124,15 +124,15 @@ def test_a_return_written_with_a_positive_amount_is_counted_as_money_back():
     assert row["revenue"] == pytest.approx(-100)
     assert row["profit"] == pytest.approx(-40)
     assert row["quantity"] == pytest.approx(-1)
-    assert bool(row["return_sign_fixed"]) is True
-    assert int(out["return_sign_fixed"].sum()) == 1
+    assert bool(row[schema.RETURN_FIX_COL]) is True
+    assert int(out[schema.RETURN_FIX_COL].sum()) == 1
     # 200 + 300 - 100 = 400, not 600
     assert metrics.kpis(out)["revenue"] == pytest.approx(400)
 
 
 def test_a_return_already_written_negative_is_left_alone_and_not_flagged():
     out = frame()
-    assert int(out["return_sign_fixed"].sum()) == 0
+    assert int(out[schema.RETURN_FIX_COL].sum()) == 0
     assert (out.loc[out["order_id"] == "o3", "revenue"] == -100).all()
 
 
@@ -149,8 +149,67 @@ def test_an_old_saved_project_gets_the_same_return_fix_when_it_is_opened():
     data = store._upgrade({"raw": df.copy(), "clean": df.copy()})
     for key in ("raw", "clean"):
         got = data[key]
-        assert int(got["return_sign_fixed"].sum()) == 1
+        assert int(got[schema.RETURN_FIX_COL].sum()) == 1
         assert got.loc[got["order_id"] == "o3", "revenue"].iloc[0] == pytest.approx(-100)
     # opening it a second time must not flip the same row back to positive
     again = store._upgrade(data)
     assert again["raw"].loc[again["raw"]["order_id"] == "o3", "revenue"].iloc[0] == pytest.approx(-100)
+
+
+def test_a_row_with_a_negative_revenue_but_a_positive_profit_is_still_marked_and_reported():
+    """The note counts rows whose numbers changed, not only rows whose revenue was positive."""
+    df = raw_frame()
+    df.loc[df["order_id"] == "o3", "revenue"] = -100
+    out = schema.standardize(df, schema.detect_mapping(df))
+    row = out[out["order_id"] == "o3"].iloc[0]
+    assert row["revenue"] == pytest.approx(-100)      # already the right way round
+    assert row["profit"] == pytest.approx(-40)        # this one was not
+    assert row["quantity"] == pytest.approx(-1)
+    assert bool(row[schema.RETURN_FIX_COL]) is True
+    hit = [i for i in cleaning.detect_issues(out) if i.key == "return_positive"]
+    assert hit and hit[0].count == 1
+
+
+def test_an_empty_or_missing_status_is_not_a_return_and_does_not_break_anything():
+    df = raw_frame()
+    df.loc[df["order_id"] == "o3", "status"] = None
+    out = schema.standardize(df, schema.detect_mapping(df))
+    assert not bool(out.loc[out["order_id"] == "o3", "returned"].iloc[0])
+    assert out.loc[out["order_id"] == "o3", "revenue"].iloc[0] == pytest.approx(100)
+    assert int(out[schema.RETURN_FIX_COL].sum()) == 0
+
+
+def test_an_old_project_that_happens_to_have_a_column_called_return_sign_fixed_still_gets_fixed():
+    """A user file could carry that name; the upgrade must not mistake it for proof the fix was done."""
+    df = raw_frame()
+    df["cancelled"] = False
+    df["return_sign_fixed"] = False
+    data = store._upgrade({"raw": df.copy(), "clean": df.copy()})
+    got = data["raw"]
+    assert got.loc[got["order_id"] == "o3", "revenue"].iloc[0] == pytest.approx(-100)
+    assert bool(got.loc[got["order_id"] == "o3", schema.RETURN_FIX_COL].iloc[0]) is True
+
+
+def test_a_status_that_denies_a_return_is_not_read_as_a_return():
+    df = raw_frame()
+    df.loc[df["order_id"] == "o3", "status"] = "غير مرتجع"
+    out = schema.standardize(df, schema.detect_mapping(df))
+    assert not bool(out.loc[out["order_id"] == "o3", "returned"].iloc[0])
+    assert out.loc[out["order_id"] == "o3", "revenue"].iloc[0] == pytest.approx(100)
+    df.loc[df["order_id"] == "o3", "status"] = "Not returned"
+    out = schema.standardize(df, schema.detect_mapping(df))
+    assert not bool(out.loc[out["order_id"] == "o3", "returned"].iloc[0])
+
+
+def test_the_column_normaliser_gives_the_same_answer_as_the_one_row_version():
+    """The fast pass and the old per-row function must agree on every awkward status, or a project can
+    read one way on import and another way when it is opened again."""
+    corpus = ["Returned", "مرتجع", "مردود", "غير مرتجع", "  Completed  ", "a_b", "a.b", "a  b", "a _ b",
+              "مُرتجع", "Retourné", "İade", "", " ", "Cancelled", "ملغي", None]
+    fast = schema._norm_series(pd.Series(corpus, dtype="object"))
+    slow = [schema._norm(v) for v in corpus]
+    for got, want, raw in zip(fast.tolist(), slow, corpus):
+        if raw is None:
+            assert got is pd.NA or got is None or (isinstance(got, float) and got != got)
+        else:
+            assert got == want, (raw, got, want)

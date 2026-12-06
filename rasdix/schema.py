@@ -60,22 +60,41 @@ _ALIAS_LOOKUP = {k: {_norm(a) for a in v} for k, v in ALIASES.items()}
 
 # the same normalising as _norm, done over a whole column at once: one row-at-a-time python loop over
 # a million status values was the slowest step of a big import (see the performance table in the README)
-_NORM_STEPS = ((r"[_\-\.]+", " "), (r"\s+", " "), ("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ة", "ه"), ("ى", "ي"))
+# (pattern, replacement, is_a_regular_expression) - the flag is spelled out: reading it off the pattern
+# once made the whitespace step a literal search for the text backslash-s, which quietly stopped the
+# collapsing that _norm does.
+_NORM_STEPS = ((r"[_\-\.]+", " ", True), (r"\s+", " ", True),
+               ("أ", "ا", False), ("إ", "ا", False), ("آ", "ا", False), ("ة", "ه", False), ("ى", "ي", False))
 
 
 def _norm_series(s: pd.Series) -> pd.Series:
     out = s.astype("string").str.lower()
-    for pat, rep in _NORM_STEPS:
-        out = out.str.replace(pat, rep, regex=pat.startswith("["))
+    for pat, rep, is_re in _NORM_STEPS:
+        out = out.str.replace(pat, rep, regex=is_re)
     return out.str.strip()
 
 
 def _words_regex(words) -> str:
-    """One alternation that matches any of the words as a substring, the way `w in text` did."""
-    return "|".join(re.escape(_norm(w)) for w in words if str(w).strip())
+    """One alternation that matches any of the words as a substring, the way `w in text` did.
+
+    An empty list gives a pattern that matches nothing: an empty alternation would match every row.
+    """
+    parts = [re.escape(_norm(w)) for w in words if str(w).strip()]
+    return "|".join(parts) if parts else "(?!)"
 
 
 _RETURN_RX = _words_regex(RETURN_WORDS)
+
+# The column that marks a row whose amount was turned round because its status says returned. The name
+# carries the app's own prefix on purpose: a file the user imported could have a column called
+# return_sign_fixed, and an upgrade that trusted such a column would skip the fix and change nothing.
+RETURN_FIX_COL = "rasdix_return_fixed"
+
+# A status can name a return and deny it in the same label: "غير مرتجع" and "not returned" both contain
+# a return word. Matching the word alone would turn a completed sale into money going back, so a label
+# carrying one of these is read as not a return.
+NEGATION_WORDS = ("غير", "لم ", "لا ", "بدون", "not ", "no ", "non ")
+_NEG_RX = _words_regex(NEGATION_WORDS)
 
 
 def detect_mapping(df: pd.DataFrame) -> dict[str, str | None]:
@@ -423,25 +442,32 @@ def standardize(df: pd.DataFrame, mapping: dict[str, str | None], dayfirst: bool
         cancel = {_norm(w) for w in CANCEL_WORDS}
         out["cancelled"] = status.isin(cancel).fillna(False).astype(bool)
         # a return is not a cancellation: it keeps its negative row in the totals
-        out["returned"] = status.str.contains(_RETURN_RX, regex=True, na=False).astype(bool)
+        said_return = status.str.contains(_RETURN_RX, regex=True, na=False)
+        denied = status.str.contains(_NEG_RX, regex=True, na=False)
+        out["returned"] = (said_return & ~denied).astype(bool)
     else:
         out["cancelled"] = False
         out["returned"] = False
     # A row marked as a return that still carries a positive amount: the status column is the truth,
     # so the amount is money going back and is counted as negative. The row is marked so the report can
     # say how many rows were treated this way, instead of the number changing quietly.
-    if "returned" in out and bool(out["returned"].any()):
-        fixed = out["returned"].copy()
-        if "revenue" in out:
-            fixed = fixed & (out["revenue"].fillna(0) > 0)
-        out["return_sign_fixed"] = fixed
-        for c in ("revenue", "profit", "quantity"):
-            if c in out:
-                flip = out["returned"] & (out[c] > 0)
-                if bool(flip.any()):
-                    out.loc[flip, c] = -out.loc[flip, c]
+    amount_cols = [c for c in ("revenue", "profit", "quantity") if c in out]
+    if "returned" in out and bool(out["returned"].any()) and amount_cols:
+        positive = None
+        for c in amount_cols:
+            positive = (out[c] > 0) if positive is None else (positive | (out[c] > 0))
+        moved = (out["returned"] & positive).fillna(False).astype(bool)
+        # a frame that was already standardised keeps the mark: re-running this must not erase the
+        # note while the numbers stay changed
+        if RETURN_FIX_COL in df.columns:
+            moved = moved | df[RETURN_FIX_COL].fillna(False).astype(bool).reindex(out.index, fill_value=False)
+        out[RETURN_FIX_COL] = moved
+        for c in amount_cols:
+            flip = out["returned"] & (out[c] > 0)
+            if bool(flip.any()):
+                out.loc[flip, c] = -out.loc[flip, c]
     else:
-        out["return_sign_fixed"] = False
+        out[RETURN_FIX_COL] = False
 
     if "date" in out:
         out["month"] = out["date"].dt.to_period("M").dt.to_timestamp()

@@ -132,8 +132,8 @@ def excluded_note() -> str:
     """
     fa = frame_all()
     note = ""
-    if fa is not None and "return_sign_fixed" in fa:
-        fixed = int(fa["return_sign_fixed"].fillna(False).sum())
+    if fa is not None and schema.RETURN_FIX_COL in fa:
+        fixed = int(fa[schema.RETURN_FIX_COL].fillna(False).sum())
         if fixed:
             note = t("rep_return_fixed", n=f"{fixed:,}")
             srcs = S("file_names") or []

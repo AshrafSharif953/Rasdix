@@ -80,8 +80,8 @@ def detect_issues(frame: pd.DataFrame) -> list[Issue]:
                 issues.append(Issue("negative_values", neg, c))
             if zero and c != "quantity":
                 issues.append(Issue("zero_values", zero, c, fixable=False))
-    if "return_sign_fixed" in frame:
-        fixed = int(frame["return_sign_fixed"].fillna(False).sum())
+    if schema.RETURN_FIX_COL in frame:
+        fixed = int(frame[schema.RETURN_FIX_COL].fillna(False).sum())
         if fixed:
             # a return written with a positive amount: counted as money back, and said out loud
             issues.append(Issue("return_positive", fixed, "revenue", fixable=False))

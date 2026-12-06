@@ -100,21 +100,22 @@ def _upgrade(data: dict) -> dict:
         st_ = df["status"].astype("string").str.lower().map(schema._norm)
         cancel = {schema._norm(w) for w in schema.CANCEL_WORDS}
         df["cancelled"] = st_.isin(cancel).fillna(False).astype(bool)
-        df["returned"] = st_.map(
-            lambda v: any(schema._norm(w) in str(v) for w in schema.RETURN_WORDS)).fillna(False).astype(bool)
+        df["returned"] = (st_.str.contains(schema._RETURN_RX, regex=True, na=False)
+                          & ~st_.str.contains(schema._NEG_RX, regex=True, na=False)).astype(bool)
         # a return written with a positive amount: the status column is the truth, so the amount is
         # money going back. Frames saved before this rule keep the positive number, so it is fixed here
         # once and the marker column says it happened, which is what the report note counts.
-        if "return_sign_fixed" not in df.columns:
-            fixed = df["returned"].copy()
-            if "revenue" in df.columns:
-                fixed = fixed & (df["revenue"].fillna(0) > 0)
-            df["return_sign_fixed"] = fixed.fillna(False).astype(bool)
-            for c in ("revenue", "profit", "quantity"):
-                if c in df.columns:
-                    flip = df["returned"] & (df[c] > 0)
-                    if bool(flip.any()):
-                        df.loc[flip, c] = -df.loc[flip, c]
+        cols = [c for c in ("revenue", "profit", "quantity") if c in df.columns]
+        if schema.RETURN_FIX_COL not in df.columns and cols:
+            num = {c: pd.to_numeric(df[c], errors="coerce") for c in cols}
+            positive = None
+            for c in cols:
+                positive = (num[c] > 0) if positive is None else (positive | (num[c] > 0))
+            df[schema.RETURN_FIX_COL] = (df["returned"] & positive).fillna(False).astype(bool)
+            for c in cols:
+                flip = df["returned"] & (num[c] > 0)
+                if bool(flip.any()):
+                    df.loc[flip, c] = -num[c][flip]
         data[key] = df
     return data
 
