@@ -1,3 +1,5 @@
+> Note: this file describes the source at version 0.70.2. The latest published release is 0.70.0, which still divides margin by all live revenue and has no recurring-patterns view.
+
 # How each number is worked out
 
 Every figure comes from your own file with the arithmetic below. Where a number cannot be honest,
@@ -7,7 +9,7 @@ page "How the numbers work".
 | Number | Arithmetic | Code |
 | --- | --- | --- |
 | Revenue | sum of revenue, cancelled orders left out | `metrics.kpis` |
-| Profit and margin | sum of profit on the same rows; margin = profit / revenue × 100 on the rows that carry a cost | `metrics.kpis`, `breakeven.margin_pct` |
+| Profit and margin | sum of profit on the rows that carry a cost; margin = profit / revenue of those same rows × 100. Deliberate correction in 0.70.2: before, the divisor was all live revenue, which understated margin when costs were missing. The dashboard also shows the share of revenue that has a cost | `metrics.kpis`, `breakeven.margin_pct` |
 | Orders and average order | distinct order numbers; average = revenue / orders | `metrics.kpis` |
 | Cancellation rate | cancelled orders / all orders × 100 | `metrics.kpis` |
 | Growth | (current − previous) / \|previous\| × 100 | `metrics.growth` |
@@ -61,3 +63,12 @@ are a measurement of one machine, not a promise.
 It does not know your costs unless they are in the file or typed in. It does not know about returns,
 stock value, or money not yet collected. It reads what the file says, shows where the file is thin,
 and never fills a gap with an assumption.
+
+## Recurring patterns (customers page)
+
+What keeps happening in the file, counted, not guessed. Exact definitions:
+
+- **Recurring loss (product):** only rows that have a cost. A product is listed when its profit is below zero overall, it appears in at least 3 months, and it lost money in at least half of those months. Shown with months losing / months seen, the loss in money, and its share of all listed losses.
+- **Customer drift:** the latest 3 months of the file against the 3 months before. A customer is listed when they bought in the earlier window and their spend fell by at least 50%. Two guards added in 0.70.2: customers whose earlier spend is under a quarter of the median earlier spend are skipped (too small to mean anything), and the shop-wide change is the baseline: a customer is listed only if their recent/earlier ratio is at most half of the whole shop's ratio, so a shop-wide fall does not flag everyone. Tested on stationary, injected-drop and shop-wide-drop synthetic data (tests/test_drift_baseline.py); not yet tested on real shop files. Shown with both amounts, the drop in money, and the share of the total drop.
+- Each table is labelled **Fact**. The page then separates **Likely explanation** and **Forecast**, and lists what the file cannot see (supplier prices, discounts agreed outside the file, who decides, problems outside sales).
+- Not built: repeated cleaning exclusions and repeated return reasons. The data frame keeps no change log and no reason column, so the app does not claim them. It does not detect process problems.
