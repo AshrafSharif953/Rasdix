@@ -87,12 +87,12 @@ def reports_page(c: Ctx) -> None:
         log("export_csv", f"{len(df):,}")
     if st.button(t("gen_brief"), width="stretch"):
         with st.spinner(t("creating")):
-            st.session_state["rep_brief"] = brief.build_brief(df, rl, cur, biz)
+            st.session_state["rep_brief"] = brief.build_brief(df, rl, cur, biz, excluded=excluded_note(df, rl))
     if S("rep_brief"):
         st.download_button(t("dl_brief"), S("rep_brief"), "rasdix_brief.pdf", "application/pdf", width="stretch")
     if st.button(t("dec_pdf"), width="stretch"):
         with st.spinner(t("creating")):
-            st.session_state["rep_dec"] = brief.build_decisions(df, rl, cur, S("raw"))
+            st.session_state["rep_dec"] = brief.build_decisions(df, rl, cur, S("raw"), excluded=excluded_note(df, rl))
     if S("rep_dec"):
         st.download_button(t("dec_pdf"), S("rep_dec"), "rasdix_decisions.pdf", "application/pdf", width="stretch")
     d1, d2, d3 = st.columns(3)

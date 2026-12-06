@@ -10,7 +10,8 @@ from . import health, i18n, insights, metrics as mt, products as prod
 from .reports import FONT_DIR, _rtl_wrap, _shape_ar
 
 
-def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business: str = "") -> bytes:
+def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business: str = "",
+                excluded: str = "") -> bytes:
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle
@@ -37,6 +38,7 @@ def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business
     pp = ParagraphStyle("p", fontName=font, fontSize=10, textColor=colors.HexColor("#1D2B44"), alignment=al, leading=15)
     sm = ParagraphStyle("s", fontName=font, fontSize=8, textColor=colors.HexColor("#5B6B85"), alignment=al, leading=11)
     kv = ParagraphStyle("k", fontName=bold, fontSize=15, textColor=NAVY, alignment=1, leading=20)
+    warn = ParagraphStyle("w", fontName=font, fontSize=8.5, textColor=colors.HexColor("#B3261E"), alignment=al, leading=12)
     kl = ParagraphStyle("kl", fontName=font, fontSize=8, textColor=colors.HexColor("#5B6B85"), alignment=1, leading=11)
 
     def clean(text):
@@ -54,7 +56,10 @@ def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business
     M = lambda v: i18n.fmt_money(v, currency, lang)
     k = mt.kpis(df)
     h = health.health_score(df)
-    story = [para(business or T("app_name"), h1), para(T("brief_sub"), sm), Spacer(1, 8)]
+    story = [para(business or T("app_name"), h1), para(T("brief_sub"), sm)]
+    if excluded:                      # the same line the full report carries: no number changed without a word
+        story.append(para(excluded, warn))
+    story.append(Spacer(1, 8))
     if h["score"] is not None:
         story += [para(T("health_title"), h2), para(f"{h['score']} / 100  -  {T('h_' + h['level'])}", pp)]
     ts = mt.time_series(df, "MS", "revenue", trim=True)
@@ -87,7 +92,8 @@ def build_brief(df: pd.DataFrame, lang: str = "ar", currency: str = "", business
     return buf.getvalue()
 
 
-def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw: pd.DataFrame | None = None) -> bytes:
+def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw: pd.DataFrame | None = None,
+                    excluded: str = "") -> bytes:
     """One page: the five things to look at first, ranked by the money at stake."""
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
@@ -115,6 +121,7 @@ def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw:
     h1 = ParagraphStyle("h1", fontName=bold, fontSize=19, textColor=NAVY, alignment=al, leading=25)
     pp = ParagraphStyle("p", fontName=font, fontSize=10.5, textColor=colors.HexColor("#1D2B44"), alignment=al, leading=16)
     sm = ParagraphStyle("s", fontName=font, fontSize=8, textColor=colors.HexColor("#5B6B85"), alignment=al, leading=11)
+    warn = ParagraphStyle("w", fontName=font, fontSize=8.5, textColor=colors.HexColor("#B3261E"), alignment=al, leading=12)
     T = lambda k, **kw: i18n.tr(lang, k, **kw)
 
     def clean(text):
@@ -125,7 +132,10 @@ def build_decisions(df: pd.DataFrame, lang: str = "ar", currency: str = "", raw:
         return P(_rtl_wrap(text, style, W) if rtl else escape(str(text)), style)
 
     brand = T("app_name") if rtl else "Rasdix"
-    story = [para(T("dec_title"), h1), para(brand + "  -  " + T("dec_sub"), sm), Spacer(1, 12)]
+    story = [para(T("dec_title"), h1), para(brand + "  -  " + T("dec_sub"), sm)]
+    if excluded:                      # the same line the full report carries
+        story.append(para(excluded, warn))
+    story.append(Spacer(1, 12))
     items = dec.rank(df, raw, 5)
     if not items:
         story.append(para(T("dec_empty"), pp))
