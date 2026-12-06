@@ -125,20 +125,23 @@ def one_currency(df: pd.DataFrame | None) -> pd.DataFrame | None:
     return df[keep] if keep.any() else df
 
 
-def excluded_note(df: pd.DataFrame | None = None) -> str:
+def excluded_note(df: pd.DataFrame | None = None, rl: str | None = None) -> str:
     """The lines the report and the workbook must carry: rows the currency choice leaves out, and rows
     whose amount was turned round because the status says returned.
 
     A report that silently drops rows reads as the whole truth, and a number that changed without a word
-    is worse. The return count describes the rows the figures come from, so a filtered report cannot
-    claim rows it left out.
+    is worse. Two bases, on purpose: the return count describes the rows the figures come from, so a
+    filtered report cannot claim rows it left out, while the currency line describes the file that was
+    loaded, because the rows it names are exactly the ones the report does not contain. The wording
+    follows the report's own language, not the language of the page it was asked from.
     """
     fa = frame_all()
-    note = uilabels.return_note(df if df is not None else fa, lang(), schema.RETURN_FIX_COL)
+    said = rl or lang()
+    note = uilabels.return_note(df if df is not None else fa, said, schema.RETURN_FIX_COL)
     if note:
         srcs = S("file_names") or []
         if len(srcs) == 1:
-            note += " " + t("rep_return_src", src=str(srcs[0]))
+            note += " " + i18n.tr(said, "rep_return_src", src=str(srcs[0]))
     if fa is None or "currency" not in fa or S("fx_on"):
         return note
     cur = S("currency", "")

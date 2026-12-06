@@ -76,11 +76,11 @@ def reports_page(c: Ctx) -> None:
     b1, b2, b3 = st.columns(3)
     if b1.button(t("gen_pdf"), type="primary", width="stretch"):
         with st.spinner(t("creating")):
-            st.session_state["rep_pdf"] = reports.build_pdf(df, rl, cur, biz, mask, period, excluded=excluded_note(df))
+            st.session_state["rep_pdf"] = reports.build_pdf(df, rl, cur, biz, mask, period, excluded=excluded_note(df, rl))
             log("export_pdf", f"{len(df):,} · {rl}")
     if b2.button(t("gen_xlsx"), width="stretch"):
         with st.spinner(t("creating")):
-            st.session_state["rep_xlsx"] = reports.build_excel(df, rl, cur, mask, excluded=excluded_note(df))
+            st.session_state["rep_xlsx"] = reports.build_excel(df, rl, cur, mask, excluded=excluded_note(df, rl))
             log("export_xlsx", f"{len(df):,} · {rl}")
     if b3.button(t("gen_csv"), width="stretch"):
         st.session_state["rep_csv"] = reports.build_csv(df, mask)
