@@ -1233,7 +1233,10 @@ def status_card(df, prev=None):
         return
     st.subheader(t("st_title"))
     st.caption(t("st_hint"))
-    st.code(status.status_text(lines), language=None)
+    # drawn as text, not as a code block: a code block is left-to-right, and these lines are Arabic first
+    with st.container(border=True):
+        for i, line in enumerate(lines, 1):
+            st.markdown(f"**{i}.** {line}")
 
 
 def health_card(df):

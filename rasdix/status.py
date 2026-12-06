@@ -1,15 +1,17 @@
 """Five lines that say where the business stands, short enough to send to someone.
 
 This is the block Ashraf asked for ("status in 5 lines") and the ready-to-copy message he wanted as a
-free alternative to a scheduled WhatsApp report. Every line is computed from the cleaned frame, so it
-says the same numbers as the pages above it, and a line that cannot be computed says so instead of
-printing a dash or a made-up figure.
+free alternative to a scheduled WhatsApp report. Every figure comes from `metrics.kpis`, the same
+function the KPI cards use, so the block cannot disagree with the page above it: cancelled orders stay
+out of revenue, and an order with several line items is still one order. A line that cannot be
+computed says so instead of printing a dash or a made-up figure.
 """
 from __future__ import annotations
 
 import pandas as pd
 
 from rasdix import i18n
+from rasdix import metrics as mt
 
 
 def _money(v, currency: str, lang: str) -> str:
@@ -24,65 +26,88 @@ def _pct(v, lang: str) -> str:
     return i18n.fmt_pct(float(v), 1, lang)
 
 
+def _repeat_share(df: pd.DataFrame) -> float:
+    """The share of customers who ordered more than once. Counts orders, not rows: one order with
+    three line items is still one purchase."""
+    if "customer" not in df or df["customer"].isna().all():
+        return float("nan")
+    live = df[~df["cancelled"]] if "cancelled" in df else df
+    live = live.dropna(subset=["customer"])
+    if live.empty:
+        return float("nan")
+    if "order_id" in live and live["order_id"].notna().any():
+        per_customer = live.groupby("customer")["order_id"].nunique()
+    else:
+        per_customer = live.groupby("customer").size()
+    buyers = len(per_customer)
+    if not buyers:
+        return float("nan")
+    return float((per_customer > 1).sum()) / buyers * 100
+
+
 def status_lines(df: pd.DataFrame, lang: str = "ar", currency: str = "",
                  prev: pd.DataFrame | None = None, issues: int | None = None) -> list[str]:
     """Exactly five lines: revenue, profit, orders, the best seller, and the customers."""
     t = lambda key, **kw: i18n.tr(lang, key, **kw)
     if df is None or len(df) == 0:
         return []
-
-    rev = float(df["revenue"].sum()) if "revenue" in df and df["revenue"].notna().any() else float("nan")
+    k = mt.kpis(df)
+    rev = k.get("revenue", float("nan"))
 
     # 1. what came in, and how that compares with the period before it
-    line = t("st_rev", rev=_money(rev, currency, lang))
-    grew = None
-    if prev is not None and len(prev) and "revenue" in prev and rev == rev:
-        before = float(prev["revenue"].sum())
-        if before:
-            grew = (rev - before) / abs(before) * 100
-    if grew is None:
-        line += t("st_vs_none")
-    elif grew >= 0:
-        line += t("st_vs_up", pct=_pct(abs(grew), lang))
+    if rev != rev:
+        line = t("st_no_revenue")
     else:
-        line += t("st_vs_down", pct=_pct(abs(grew), lang))
+        line = t("st_rev", rev=_money(rev, currency, lang))
+        before = None
+        if prev is not None and len(prev):
+            before = mt.kpis(prev).get("revenue", float("nan"))
+        if before is None or before != before:
+            line += t("st_vs_none")
+        elif before > 0:
+            grew = (rev - before) / abs(before) * 100
+            if abs(grew) < 0.05:
+                line += t("st_vs_flat")
+            elif grew > 0:
+                line += t("st_vs_up", pct=_pct(grew, lang))
+            else:
+                line += t("st_vs_down", pct=_pct(abs(grew), lang))
+        elif rev > 0:
+            line += t("st_vs_zero")       # a period with no revenue at all cannot be a percentage
+        else:
+            line += t("st_vs_none")
     lines = [line.strip()]
 
     # 2. what was left after cost
-    if "profit" in df and df["profit"].notna().any():
-        profit = float(df["profit"].sum())
-        margin = (profit / rev * 100) if rev == rev and rev else float("nan")
-        lines.append(t("st_profit", profit=_money(profit, currency, lang), margin=_pct(margin, lang)).strip())
-    else:
+    profit = k.get("profit", float("nan"))
+    if profit != profit:
         lines.append(t("st_no_profit").strip())
+    else:
+        lines.append(t("st_profit", profit=_money(profit, currency, lang),
+                       margin=_pct(k.get("margin", float("nan")), lang)).strip())
 
     # 3. how many orders, and what an average one is worth
-    orders = len(df)
-    aov = (rev / orders) if rev == rev and orders else float("nan")
-    lines.append(t("st_orders", orders=f"{orders:,}", aov=_money(aov, currency, lang)).strip())
+    orders = k.get("orders", 0)
+    lines.append(t("st_orders", orders=f"{int(orders):,}", aov=_money(k.get("aov", float("nan")), currency, lang)).strip())
 
     # 4. the product that brings in the most, and a word about the ones that lose money
+    by_product = mt.by_dimension(df, "product")
     line = ""
-    if "product" in df and "revenue" in df:
-        by_product = df.dropna(subset=["product"]).groupby("product")["revenue"].sum()
-        if len(by_product):
-            name = str(by_product.idxmax()).strip()
-            line = t("st_top", name="\u2068" + name + "\u2069", rev=_money(float(by_product.max()), currency, lang))
-    if "profit" in df and "product" in df:
-        losing = df.dropna(subset=["product"]).groupby("product")["profit"].sum()
-        count = int((losing < 0).sum())
-        if count:
-            line += t("st_losing", n=f"{count:,}")
+    if len(by_product):
+        name = str(by_product["product"].iloc[0]).strip()
+        if name and name.lower() not in ("nan", "none", "<na>"):
+            line = t("st_top", name="\u2068" + name + "\u2069", rev=_money(float(by_product["revenue"].iloc[0]), currency, lang))
+        if "profit" in by_product:
+            losing = int((by_product["profit"] < 0).sum())
+            if losing:
+                line += t("st_losing", n=f"{losing:,}")
     lines.append(line.strip() or t("st_no_products").strip())
 
     # 5. who bought, and whether the file itself needs work before the numbers can be trusted
     line = ""
-    if "customer" in df and df["customer"].notna().any():
-        people = df.dropna(subset=["customer"])
-        buyers = people["customer"].nunique()
-        if buyers:
-            repeat = float((people.groupby("customer").size() > 1).sum()) / buyers * 100
-            line = t("st_customers", n=f"{buyers:,}", pct=_pct(repeat, lang))
+    buyers = k.get("customers")
+    if buyers:
+        line = t("st_customers", n=f"{int(buyers):,}", pct=_pct(_repeat_share(df), lang))
     if issues is None:
         line += t("st_dq_unknown")
     elif issues:

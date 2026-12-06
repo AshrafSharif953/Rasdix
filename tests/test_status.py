@@ -49,16 +49,64 @@ def test_a_file_without_cost_says_profit_is_unknown_instead_of_printing_a_zero()
 
 def test_products_that_lose_money_are_counted():
     lines = status.status_lines(_frame(), "en", "", issues=0)
-    assert "1 product is losing money" in lines[3]
+    assert "Products losing money: 1" in lines[3]
 
 
 def test_the_losing_products_line_reads_right_for_one_and_for_many():
     one = status.status_lines(_frame(), "en", "", issues=0)[3]
-    assert "1 product is losing money" in one
+    assert "Products losing money: 1" in one
     extra = [{"date": "2025-01-10", "order_id": "o5", "customer": "B", "product": "Vase",
               "quantity": 1, "price": 20.0, "revenue": 20.0, "cost": 30.0, "profit": -10.0, "status": "completed"}]
     many = status.status_lines(_frame(extra), "en", "", issues=0)[3]
-    assert "2 products are losing money" in many
+    assert "Products losing money: 2" in many
+
+
+def test_a_cancelled_order_stays_out_of_revenue_like_the_cards_above_it():
+    rows = [{"date": "2025-01-11", "order_id": "o9", "customer": "A", "product": "Chair",
+             "quantity": 1, "price": 1000.0, "revenue": 1000.0, "cost": 500.0, "profit": 500.0,
+             "status": "cancelled"}]
+    lines = status.status_lines(_frame(rows), "en", "", issues=0)
+    assert "290" in lines[0]            # the cancelled 1,000 is not revenue
+    assert "70" in lines[1]
+
+
+def test_an_order_with_several_lines_is_still_one_order():
+    rows = [{"date": "2025-01-06", "order_id": "o1", "customer": "A", "product": "Desk",
+             "quantity": 1, "price": 30.0, "revenue": 30.0, "cost": 10.0, "profit": 20.0,
+             "status": "completed"}]
+    lines = status.status_lines(_frame(rows), "en", "", issues=0)
+    assert "Orders: 4" in lines[2]       # the extra line belongs to order o1
+
+
+def test_a_previous_period_with_no_revenue_is_not_a_percentage():
+    frame = _frame()
+    before = frame.copy()
+    before["revenue"] = 0.0
+    line = status.status_lines(frame, "en", "", prev=before, issues=0)[0]
+    assert i18n.tr("en", "st_vs_zero").strip() in line
+
+
+def test_a_file_without_revenue_says_so_instead_of_printing_a_dash():
+    frame = _frame().drop(columns=["revenue", "price"])
+    lines = status.status_lines(frame, "en", "", issues=0)
+    assert lines[0] == i18n.tr("en", "st_no_revenue")
+
+
+def test_repeat_buyers_are_counted_by_order_not_by_row():
+    """A second line item is not a second purchase: counting rows would call every buyer a repeat
+    buyer and make the line say the opposite of the truth."""
+    rows = [
+        {"date": "2025-01-06", "order_id": "o1", "customer": "A", "product": "Chair",
+         "quantity": 1, "price": 100.0, "revenue": 100.0, "cost": 60.0, "profit": 40.0, "status": "completed"},
+        {"date": "2025-01-06", "order_id": "o1", "customer": "A", "product": "Desk",
+         "quantity": 1, "price": 50.0, "revenue": 50.0, "cost": 30.0, "profit": 20.0, "status": "completed"},
+        {"date": "2025-01-07", "order_id": "o2", "customer": "B", "product": "Lamp",
+         "quantity": 1, "price": 40.0, "revenue": 40.0, "cost": 20.0, "profit": 20.0, "status": "completed"},
+    ]
+    frame = schema.standardize(pd.DataFrame(rows), schema.detect_mapping(pd.DataFrame(rows)))
+    lines = status.status_lines(frame, "en", "", issues=0)
+    assert "Orders: 2" in lines[2]
+    assert "0.0%" in lines[4]           # nobody ordered twice, even though A has two rows
 
 
 def test_customers_and_repeat_buyers():
