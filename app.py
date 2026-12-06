@@ -132,13 +132,11 @@ def excluded_note() -> str:
     """
     fa = frame_all()
     note = ""
-    if fa is not None and schema.RETURN_FIX_COL in fa:
-        fixed = int(fa[schema.RETURN_FIX_COL].fillna(False).sum())
-        if fixed:
-            note = t("rep_return_fixed", n=f"{fixed:,}")
-            srcs = S("file_names") or []
-            if len(srcs) == 1:
-                note += " " + t("rep_return_src", src=str(srcs[0]))
+    note = uilabels.return_note(fa, lang(), schema.RETURN_FIX_COL)
+    if note:
+        srcs = S("file_names") or []
+        if len(srcs) == 1:
+            note += " " + t("rep_return_src", src=str(srcs[0]))
     if fa is None or "currency" not in fa or S("fx_on"):
         return note
     cur = S("currency", "")
@@ -1262,6 +1260,9 @@ def quality_line(df):
     if end.day < last.day - 2:
         txt += t("q_partial", d=_iso(end.strftime("%Y-%m-%d")))
     st.caption("\u25c6 " + txt)
+    fixed = uilabels.return_note(df, lang(), schema.RETURN_FIX_COL)
+    if fixed:
+        st.caption("\u25c6 " + fixed)
 
 
 def health_card(df):

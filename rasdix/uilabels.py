@@ -70,3 +70,15 @@ def change_rows(log: list, lang: str) -> list:
                      i18n.tr(lang, "out_col"): col_label_field(col, lang) if col else "-",
                      i18n.tr(lang, "changed_count"): f"{int(n):,}" if n else ""})
     return rows
+
+
+def return_note(df, lang: str, col: str) -> str:
+    """How many rows had their amount turned round because the status says returned, or an empty string.
+
+    One function for both places that say it - the report line and the page - so the two can never
+    disagree about the count.
+    """
+    if df is None or col not in getattr(df, "columns", []):
+        return ""
+    n = int(df[col].fillna(False).sum())
+    return i18n.tr(lang, "rep_return_fixed", n=f"{n:,}") if n else ""

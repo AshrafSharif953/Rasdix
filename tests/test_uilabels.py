@@ -51,3 +51,15 @@ def test_every_language_has_the_words_these_labels_use(lang):
         assert key in table, (lang, key)
     for key in ("changed_step", "out_col", "changed_count", "out_clip", "out_median", "out_drop", "out_keep"):
         assert key in table, (lang, key)
+
+
+def test_the_return_note_counts_the_rows_and_says_nothing_when_there_are_none():
+    import pandas as pd
+    from rasdix import schema
+    df = pd.DataFrame({schema.RETURN_FIX_COL: [True, False, True]})
+    note = uilabels.return_note(df, "ar", schema.RETURN_FIX_COL)
+    assert "2" in note and i18n.tr("ar", "rep_return_fixed", n="2") == note
+    empty = pd.DataFrame({schema.RETURN_FIX_COL: [False, False]})
+    assert uilabels.return_note(empty, "ar", schema.RETURN_FIX_COL) == ""
+    assert uilabels.return_note(pd.DataFrame({"a": [1]}), "ar", schema.RETURN_FIX_COL) == ""
+    assert uilabels.return_note(None, "ar", schema.RETURN_FIX_COL) == ""
