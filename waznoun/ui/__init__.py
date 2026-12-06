@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Callable
 
+from .. import __version__, feedback, opens
+
 
 @dataclass
 class Ctx:
@@ -52,6 +54,43 @@ def privacy(c: Ctx) -> None:
                 unsafe_allow_html=True)
 
 
+def _report_made(log: Callable[..., None], kind: str) -> None:
+    """A report was built. That is the event that counts as use, and it may unlock the rating question."""
+    try:
+        feedback.report_made()
+    except Exception:
+        pass                      # a counter must never be the reason a report fails
+    try:
+        opens.record_report(__version__)
+    except Exception:
+        pass
+
+
+def _rating_box(st: Any, t: Callable[..., str], log: Callable[..., None]) -> None:
+    """The one rating question: after the first report, answered here, sent nowhere."""
+    if not feedback.should_ask():
+        return
+    st.divider()
+    st.subheader(t("rate_title"))
+    st.caption(t("rate_sub"))
+    left, right = st.columns([2, 3])
+    stars = left.radio(t("rate_q"), [5, 4, 3, 2, 1], format_func=lambda n: "★" * n, index=None,
+                       horizontal=True, key="rate_stars")
+    note = right.text_input(t("rate_note"), key="rate_note")
+    b1, b2 = st.columns(2)
+    if b1.button(t("rate_send"), type="primary", width="stretch"):
+        if not stars:
+            st.caption(t("rate_pick"))
+        else:
+            feedback.save_rating(int(stars), note)
+            log("rate_saved", f"{stars}/5")
+            st.success(t("rate_thanks"))
+            st.caption(t("rate_local"))
+    if b2.button(t("rate_later"), width="stretch"):
+        feedback.dismiss()
+        st.rerun()
+
+
 def reports_page(c: Ctx) -> None:
     st, t, lang, S = c.st, c.t, c.lang, c.S
     page_title, require, need_data = c.page_title, c.require, c.need_data
@@ -78,21 +117,26 @@ def reports_page(c: Ctx) -> None:
         with st.spinner(t("creating")):
             st.session_state["rep_pdf"] = reports.build_pdf(df, rl, cur, biz, mask, period, excluded=excluded_note(df, rl))
             log("export_pdf", f"{len(df):,} · {rl}")
+            _report_made(log, "pdf")
     if b2.button(t("gen_xlsx"), width="stretch"):
         with st.spinner(t("creating")):
             st.session_state["rep_xlsx"] = reports.build_excel(df, rl, cur, mask, excluded=excluded_note(df, rl))
             log("export_xlsx", f"{len(df):,} · {rl}")
+            _report_made(log, "xlsx")
     if b3.button(t("gen_csv"), width="stretch"):
         st.session_state["rep_csv"] = reports.build_csv(df, mask)
         log("export_csv", f"{len(df):,}")
+        _report_made(log, "csv")
     if st.button(t("gen_brief"), width="stretch"):
         with st.spinner(t("creating")):
             st.session_state["rep_brief"] = brief.build_brief(df, rl, cur, biz, excluded=excluded_note(df, rl))
+            _report_made(log, "brief")
     if S("rep_brief"):
         st.download_button(t("dl_brief"), S("rep_brief"), "waznoun_brief.pdf", "application/pdf", width="stretch")
     if st.button(t("dec_pdf"), width="stretch"):
         with st.spinner(t("creating")):
             st.session_state["rep_dec"] = brief.build_decisions(df, rl, cur, S("raw"), excluded=excluded_note(df, rl))
+            _report_made(log, "decisions")
     if S("rep_dec"):
         st.download_button(t("dec_pdf"), S("rep_dec"), "waznoun_decisions.pdf", "application/pdf", width="stretch")
     d1, d2, d3 = st.columns(3)
@@ -105,3 +149,4 @@ def reports_page(c: Ctx) -> None:
     if S("rep_pdf") or S("rep_xlsx") or S("rep_csv"):
         st.success(t("report_ready"))
     st.caption(t("rep_note"))
+    _rating_box(st, t, log)

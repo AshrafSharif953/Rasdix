@@ -1,23 +1,23 @@
 # جرد الـ200 ميزة مقابل الكود الحالي
 
-الجرد ده اتعمل بمراجعة الكود نفسه، مش تخمين: كل صف فيه اسم الملف والدالة اللي بتنفّذ الميزة، أو «—» لو مش موجودة. آخر مراجعة: 6 ديسمبر 2026، على كوميت `e97ae2e` (الإصدار 0.67.0).
+الجرد ده اتعمل بمراجعة الكود نفسه، مش تخمين: كل صف فيه اسم الملف والدالة اللي بتنفّذ الميزة، أو «—» لو مش موجودة. آخر مراجعة: 6 ديسمبر 2026، على كوميت `db7bbda` (الإصدار 0.68.0).
 
 الحالات: **كامل** = موجودة وشغالة وبتغطي اللي مكتوب · **جزئي** = موجودة بشكل ناقص (الناقص مكتوب في العمود الأخير) · **ناقص** = مش موجودة.
 
 ## الإجمالي
 
-- كامل: **111** من 200
+- كامل: **116** من 200
 - جزئي: **51**
-- ناقص: **38**
+- ناقص: **33**
 
 | القسم | كامل | جزئي | ناقص |
 |---|---|---|---|
 | 1. استيراد البيانات ومعالجة الملفات | 10 | 1 | 1 |
 | 2. تنظيف البيانات وجودتها | 13 | 3 | 2 |
-| 3. التحليل المالي | 11 | 6 | 1 |
-| 4. تحليل المنتجات والمبيعات | 8 | 3 | 4 |
-| 5. تحليل العملاء | 8 | 4 | 3 |
-| 6. اكتشاف المشاكل والتنبيهات | 4 | 5 | 3 |
+| 3. التحليل المالي | 12 | 6 | 0 |
+| 4. تحليل المنتجات والمبيعات | 10 | 3 | 2 |
+| 5. تحليل العملاء | 9 | 4 | 2 |
+| 6. اكتشاف المشاكل والتنبيهات | 5 | 5 | 2 |
 | 7. التوقعات والتحليل المستقبلي | 5 | 2 | 5 |
 | 8. مساعد الذكاء الاصطناعي | 10 | 2 | 0 |
 | 9. التقارير والتصدير | 10 | 5 | 1 |
@@ -86,7 +86,7 @@
 | 42 | Revenue Growth Rate | كامل | metrics.growth + kpi_deltas | — |
 | 43 | Profit Growth Rate | كامل | metrics.kpi_deltas | — |
 | 44 | Financial Period Comparison | كامل | waznoun/compare.py: compare_periods, headline | — |
-| 45 | Break-Even Analysis | ناقص | — | cash_outlook بيعرض تدفق مش نقطة تعادل |
+| 45 | Break-Even Analysis | كامل | `waznoun/breakeven.py` | نقطة التعادل بإجمالي الشهر، مع أساس الهامش والتغطية وحالة هامش صفر |
 | 46 | Revenue Contribution Analysis | كامل | metrics.by_dimension + products.product_table (share) | — |
 | 47 | Profit Contribution Analysis | كامل | products.product_table (profit share) | — |
 | 48 | Financial Performance Scorecard | جزئي | waznoun/health.py: health_score (كل نقطة مشروحة) | درجة صحة عامة، مش بطاقة مؤشرات مالية كاملة |
@@ -105,9 +105,9 @@
 | 56 | Product Seasonality Analysis | جزئي | waznoun/seasons.py (رمضان والعيدين) + weekday_pattern | موسمية لكل منتج لوحده مش موجودة |
 | 57 | Product Affinity Analysis | ناقص | — | — |
 | 58 | Product Cannibalization Detection | ناقص | — | — |
-| 59 | Sales Channel Analysis | ناقص | — | مفيش عمود قناة بيع في الـschema |
+| 59 | Sales Channel Analysis | كامل | `waznoun/channels.py` | عمود القناة بيتعرّف عليه من الملف، ومقارنة القنوات بالربح والهامش |
 | 60 | Branch Performance Analysis | جزئي | metrics.by_dimension (أي عمود، ومنه المدينة) | مفيش مفهوم فرع صريح ولا مقارنة فروع |
-| 61 | Salesperson Performance Analysis | ناقص | — | — |
+| 61 | Salesperson Performance Analysis | كامل | `waznoun/channels.py` | أداء البائع بالربح والهامش ومتوسط الفاتورة |
 | 62 | Sales Concentration Analysis | جزئي | insights: rec_concentration (أعلى 10 عملاء نسبة الإيراد) | على العملاء بس، مش على المنتجات، وتنبيه نصي |
 | 63 | Sales Decline Detection | كامل | products.declining, products.stalled | — |
 
@@ -117,7 +117,7 @@
 |---|---|---|---|---|
 | 64 | Customer Segmentation | كامل | customers.value_segments + rfm | — |
 | 65 | RFM Analysis | كامل | customers.rfm | — |
-| 66 | Customer Lifetime Value | ناقص | — | — |
+| 66 | Customer Lifetime Value | كامل | `waznoun/clv.py` | قيمة العميل على المدة اللي اتشاهدت، والفجوات محسوبة |
 | 67 | Customer Churn Detection | جزئي | customers.rfm (At risk / Lost) | تصنيف RFM، مفيش كشف توقف صريح بقاعدة زمنية |
 | 68 | New Customer Analysis | كامل | customers.new_vs_returning | — |
 | 69 | Returning Customer Analysis | كامل | customers.new_vs_returning, repeat_summary | — |
@@ -138,7 +138,7 @@
 | 79 | Unusual Revenue Drop Detection | كامل | anomaly.daily_revenue_anomalies | — |
 | 80 | Unexpected Profit Decline Detection | جزئي | anomaly.segment_changes + decisions.rank | مفيش كاشف مخصص لتراجع الربح |
 | 81 | Abnormal Return Rate Detection | جزئي | anomaly.cancellation_anomalies | على الإلغاء، مش على المرتجعات |
-| 82 | Unusual Discount Detection | ناقص | — | — |
+| 82 | Unusual Discount Detection | كامل | `waznoun/discounts.py` | قفزات الخصم مجمّعة على اليوم وبحد أدنى 5 نقاط |
 | 83 | Suspicious Transaction Detection | جزئي | anomaly.order_value_outliers | قيم شاذة، مفيش كشف احتيال/مراجعة |
 | 84 | Unusual Order Value Detection | كامل | anomaly.order_value_outliers | — |
 | 85 | Sales Pattern Change Detection | كامل | anomaly.segment_changes | — |

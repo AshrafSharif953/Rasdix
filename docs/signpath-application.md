@@ -12,7 +12,7 @@ A free code-signing certificate for the Waznoun Windows build, issued to SignPat
 
 > Waznoun is a free, offline-first business-analytics desktop application for small businesses. A shop or a small company exports its sales from whatever system it already uses (Excel or CSV), and Waznoun cleans the file, finds what is wrong with it, and answers the questions an owner actually asks: what did I sell, what did I earn after cost, which products lose money, which customers stopped buying, why revenue moved, and what is next month likely to look like. It produces an Arabic or English PDF/Excel report that can be handed to someone else.
 >
-> The application runs entirely on the user's own machine. There is no cloud account, no telemetry beyond one anonymous "the app was opened" counter that carries only the version and can be switched off, and no paid API. Data never leaves the device unless the user deliberately configures a read-only online source (Google Sheets, SQL, Shopify) or uses the optional hosted trial.
+> The application runs entirely on the user's own machine. There is no cloud account, no telemetry beyond two anonymous counters - one per device, sent once, and one per report the user builds - which carry only the version and can be switched off, and no paid API. Data never leaves the device unless the user deliberately configures a read-only online source (Google Sheets, SQL, Shopify) or uses the optional hosted trial.
 >
 > Written in Python with Streamlit, packaged for Windows with PyInstaller, built from source on GitHub Actions on every push to `main`. Interface in Arabic, English, French, Spanish and Turkish.
 
@@ -32,7 +32,7 @@ A free code-signing certificate for the Waznoun Windows build, issued to SignPat
 | --- | --- |
 | OSI-approved licence, no dual licensing | MIT in `LICENSE`; nothing in the repository is offered under another licence |
 | No proprietary or closed components | All application code is in `waznoun/` and `app.py`; dependencies are permissively licensed (Streamlit, pandas, numpy, reportlab, openpyxl) |
-| No malware, no potentially unwanted programs | No auto-update, no bundled installers, no adware. The only outbound request the app makes on its own is the anonymous open counter documented in the README, which can be disabled with `WAZNOUN_OPEN_COUNTER=off` |
+| No malware, no potentially unwanted programs | No auto-update, no bundled installers, no adware. The only outbound requests the app makes on its own are the two anonymous counters documented in the README (one per device, one per report), which can be disabled with `WAZNOUN_COUNTER=off` |
 | Actively maintained, with released versions | Public releases since v0.1; the version history is in the releases page and the repository log |
 | Documented functionality | README in two languages, user guides in both, architecture document, sample report and screenshots |
 | Verifiable automated builds from source | `.github/workflows/build-windows.yml` runs on `windows-latest`, runs the test suite and the page smoke test, builds the exe and zip from the tagged commit, and attaches them to a draft release; the maintainer is the only one who publishes a draft |

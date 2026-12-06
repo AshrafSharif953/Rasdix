@@ -6,7 +6,7 @@ Waznoun reads a CSV or Excel sales file (orders, products, quantities, prices, c
 
 Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light themes; free for internal business use.
 
-`Version 0.68.0` · `451 tests` · `Python 3.10+` · `Licence: MIT`
+`Version 0.69.0` · `464 tests` · `Python 3.10+` · `Licence: MIT`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
 Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
@@ -204,7 +204,7 @@ Reviews: if you have used Waznoun, tell us how it went through the [review form]
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 451 tests
+python -m pytest -q                      # 464 tests
 python scripts/apptest_all_pages.py ar en # every page renders in both languages
 ```
 
@@ -225,16 +225,23 @@ If you would rather check before running: the whole source is in this repository
 
 What is genuinely free: no free certificate makes SmartScreen trust a new unsigned exe. The one real free route for a project like this is the **SignPath Foundation** (https://signpath.org/), which signs open-source projects: an OSI-approved licence, a public repository, automated builds, MFA on the accounts, and at least one prior release. Acceptance is discretionary and every release is approved by hand. Waznoun has applied to the SignPath Foundation; until that is approved, the build stays unsigned and the steps above apply. The draft application is in `docs/signpath-application.md`.
 
-## The open counter
+## The counters
 
-The app sends one anonymous request when it starts, so the number of opens is a real number and not a guess. The request carries the app version in the user agent and nothing else: no file name, no file content, no customer, no name, no device id, no cookie, and no IP address is kept by us. It is sent once per run in a background thread, it is never retried in the same run, and every failure is swallowed, so the app behaves exactly the same with no internet or with the counter service down. The in-app privacy page says the same thing in all five languages.
+Two anonymous counters, and nothing else, so the usage numbers are real numbers and not guesses:
 
-It points at a free counter service (`https://abacus.jasoncameron.dev/hit/rasdix/opens`); the number is read from `https://abacus.jasoncameron.dev/get/waznoun/opens`. To turn it off, or to point it somewhere you control:
+- **devices**: sent once, the first time this copy of the app runs, and never again. That is the number of devices, so opening the app ten times a day still counts once.
+- **reports**: sent each time the user builds a report (PDF, Excel, CSV, the executive brief or the decisions page). A report made is the real measure of use; opening the app is not.
+
+Each request carries the app version in the user agent and nothing else: no file name, no file content, no customer, no name, no device id, no cookie, no session id, and no IP address is kept by us. The anonymous hash that lets the app recognise its own device stays on the machine and is never part of a request. Requests run in a background thread, are never retried in the same run, and every failure is swallowed, so the app behaves exactly the same with no internet or with the counter service down. The in-app privacy page says the same thing in all five languages.
+
+They point at a free counter service (`https://abacus.jasoncameron.dev/hit/rasdix/devices` and `.../reports`); the numbers are read from `https://abacus.jasoncameron.dev/get/rasdix/devices` and `.../get/rasdix/reports`. To turn them off, or to point them somewhere you control:
 
 ```
-set WAZNOUN_OPEN_COUNTER=off          # nothing is sent at all
-set WAZNOUN_OPEN_COUNTER_URL=         # an empty url also turns it off
-set WAZNOUN_OPEN_COUNTER_URL=https://your-own-endpoint/hit
+set WAZNOUN_COUNTER=off               # nothing is sent at all
+set WAZNOUN_COUNTER_BASE=             # an empty base also turns them off
+set WAZNOUN_COUNTER_BASE=https://your-own-endpoint/hit/rasdix
+set WAZNOUN_OPEN_COUNTER=off          # the older switch still works
+set WAZNOUN_OPEN_COUNTER_URL=         # the older override still works (device event only)
 ```
 
 ## Licence

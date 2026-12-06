@@ -29,6 +29,7 @@ from waznoun import charts, cleaning, compare, customers as cust, forecast as fc
 from waznoun import accounts, audit, backup, bridge, debt, decisions, fx, health, names, outliers, paths, peak, sources, store, trust, webmode
 from waznoun import status
 from waznoun import opens
+from waznoun import feedback
 from waznoun import profiles, targets, discounts, channels, breakeven, clv
 from waznoun import autodash
 from waznoun import dashboards as dash
@@ -2723,6 +2724,13 @@ def page_settings():
         st.caption(t("llm_off"))
     st.subheader(t("privacy_title"))
     st.write(t("privacy_text", mb=loader.MAX_BYTES // (1024 * 1024), rows=f"{loader.MAX_ROWS:,}"))
+    _fb = feedback.load()
+    if _fb.get("stars"):
+        st.subheader(t("rate_saved_title"))
+        st.caption(t("rate_saved", stars=_fb["stars"]))
+        if _fb.get("note"):
+            st.caption(t("rate_saved_note", note=_fb["note"]))
+        st.caption(t("rate_local"))
     st.subheader(t("saved_title"))
     if webmode.is_web():
         st.caption(t("web_no_save"))
@@ -2832,9 +2840,9 @@ def _pick(g):
 def main():
     init_state()
     if not S("_open_counted"):
-        # one anonymous count per run, in the background, and nothing happens if it fails
+        # one anonymous count per device, once ever, in the background: nothing happens if it fails
         st.session_state["_open_counted"] = True
-        opens.record_open(__version__)
+        opens.record_device(__version__)
     data_folder_banner()
     if not webmode.is_web() and not S("_wk_checked"):
         st.session_state["_wk_checked"] = True          # once per session: an import that came due while the app was closed
