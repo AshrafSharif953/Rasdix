@@ -150,14 +150,21 @@ def compare_months(df: pd.DataFrame, months: dict | None = None) -> pd.DataFrame
     return out.sort_values("month").reset_index(drop=True)
 
 
-def set_fixed_cost(value: float) -> Path:
-    """The fixed cost of the period, for the break-even figure. Zero means "not typed yet"."""
+def set_fixed_cost(value: float, period: tuple | None = None) -> Path:
+    """The fixed cost of the period, for the break-even figure. Zero means "not typed yet".
+
+    The period it was typed for is kept with it: the same rent does not apply to a week and to a year, and
+    the page says which window the number belongs to instead of quietly reusing it everywhere.
+    """
     data = load()
     try:
         f = float(value)
     except (TypeError, ValueError):
         f = 0.0
     data["fixed_cost"] = f if math.isfinite(f) and f > 0 else 0.0
+    if period and len(period) == 2 and all(pd.notna(x) for x in period):
+        data["fixed_cost_period"] = [pd.Timestamp(period[0]).strftime("%Y-%m-%d"),
+                                     pd.Timestamp(period[1]).strftime("%Y-%m-%d")]
     return _write(data)
 
 
@@ -166,3 +173,14 @@ def fixed_cost() -> float:
         return float(load().get("fixed_cost") or 0.0)
     except (TypeError, ValueError):
         return 0.0
+
+
+def fixed_cost_period() -> tuple | None:
+    """The window the stored fixed cost was typed for, or None when it was never recorded."""
+    raw = load().get("fixed_cost_period")
+    if not isinstance(raw, (list, tuple)) or len(raw) != 2:
+        return None
+    try:
+        return (pd.Timestamp(raw[0]), pd.Timestamp(raw[1]))
+    except (ValueError, TypeError):
+        return None

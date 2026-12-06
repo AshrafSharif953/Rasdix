@@ -1422,6 +1422,9 @@ def channel_card(df):
     st.markdown("---")
     st.subheader(t("ch_title"))
     st.caption(t("ch_hint"))
+    _cov = channels.coverage(df, "channel")
+    if not np.isnan(_cov) and _cov < 99.5:
+        st.caption(t("ch_partial", share=P(_cov)))
     c1, c2 = st.columns([3, 2])
     with c1:
         tbl(ch, money=("revenue", "profit", "aov"), pct=("margin_pct", "share"))
@@ -1437,6 +1440,9 @@ def salesperson_card(df):
     st.markdown("---")
     st.subheader(t("sp_title"))
     st.caption(t("sp_hint"))
+    _cov = channels.coverage(df, "salesperson")
+    if not np.isnan(_cov) and _cov < 99.5:
+        st.caption(t("sp_partial", share=P(_cov)))
     tbl(sp, money=("revenue", "profit", "aov"), pct=("margin_pct", "share"))
     chart(charts.bars(sp, "name", "revenue", t("sp_title"), dark(), rtl(), top=10), "sp_bars")
 
@@ -1447,9 +1453,13 @@ def breakeven_card(df):
     st.subheader(t("be_title"))
     st.caption(t("be_hint"))
     cur = targets.fixed_cost()
+    _lo, _hi = (df["date"].min(), df["date"].max()) if "date" in df and df["date"].notna().any() else (None, None)
     val = st.number_input(t("be_fixed"), value=float(cur), min_value=0.0, step=1000.0, format="%.0f", key="be_fixed_in")
     if val != cur:
-        targets.set_fixed_cost(val)
+        targets.set_fixed_cost(val, period=(_lo, _hi))
+    _stored = targets.fixed_cost_period()
+    if _stored and _lo is not None and (abs((_stored[0] - _lo).days) > 1 or abs((_stored[1] - _hi).days) > 1):
+        st.caption(t("be_period", period=f"{_stored[0]:%d/%m/%Y} - {_stored[1]:%d/%m/%Y}"))
     res = breakeven.analyse(df, val)
     if not res["has_cost"]:
         st.caption(t("be_no_cost"))
@@ -1457,6 +1467,11 @@ def breakeven_card(df):
     if not val:
         st.caption(t("be_none"))
         return
+    if res["no_margin"]:
+        st.caption(t("be_no_margin"))
+        return
+    if not np.isnan(res["coverage_pct"]) and res["coverage_pct"] < 99.5:
+        st.caption(t("be_coverage", share=P(res["coverage_pct"])))
     cols = st.columns(3)
     with cols[0]:
         kpi_card(t("be_need"), M(res["break_even_revenue"]), None, t("k_margin") + ": " + P(res["margin_pct"]), "money")
@@ -1484,6 +1499,9 @@ def clv_card(df):
         with cols[2]:
             kpi_card(t("clv_top"), P(s["top10_share"]), None, "", "chart")
     st.caption(t("clv_note"))
+    _no_est = int(table["clv_12m"].isna().sum())
+    if _no_est:
+        st.caption(t("clv_no_estimate", n=_no_est))
     st.subheader(t("clv_table"))
     tbl(table.head(15), money=("revenue", "avg_order", "clv_12m"))
 

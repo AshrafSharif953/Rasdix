@@ -45,6 +45,8 @@ def analyse(df: pd.DataFrame, fixed_costs: float) -> dict:
     margin = margin_pct(df)
     need = break_even_revenue(fixed_costs, margin)
     gap = (actual - need) if (actual == actual and need == need) else float("nan")
+    with_cost = float(live.loc[live["profit"].notna(), "revenue"].sum()) if "profit" in live.columns else 0.0
+    coverage = (with_cost / actual * 100) if actual and actual == actual else float("nan")
     return {
         "fixed_costs": float(fixed_costs or 0.0),
         "margin_pct": margin,
@@ -53,4 +55,7 @@ def analyse(df: pd.DataFrame, fixed_costs: float) -> dict:
         "gap": gap,
         "covered": bool(gap == gap and gap >= 0),
         "has_cost": bool(not np.isnan(margin)),
+        "revenue_with_cost": with_cost,
+        "coverage_pct": coverage,
+        "no_margin": bool(not np.isnan(margin) and margin <= 0),
     }

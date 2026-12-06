@@ -2210,3 +2210,21 @@ EN.update({
 AR.update({
     'be_none': 'اكتب التكاليف الثابتة فوق وهتلاقي الإيراد المطلوب هنا.',
 })
+
+EN.update({
+    'ch_partial': 'About {share} of the revenue has a channel recorded. The rest is not in this table.',
+    'sp_partial': 'About {share} of the revenue has a salesperson recorded. The rest is not in this table.',
+    'be_coverage': 'The margin here comes from the {share} of the revenue that carries a cost. The rest has no cost filled in.',
+    'be_no_margin': 'The margin on this file is zero or negative, so no amount of extra selling reaches break-even. Fix the margin first.',
+    'be_period': 'The fixed cost you typed was for {period}.',
+    'clv_no_estimate': 'Customers with too little history for an estimate: {n}.',
+})
+
+AR.update({
+    'ch_partial': 'حوالي {share} من الإيراد اللي عليه قناة بيع مسجّلة. الباقي مش في الجدول ده.',
+    'sp_partial': 'حوالي {share} من الإيراد اللي عليه مندوب مسجّل. الباقي مش في الجدول ده.',
+    'be_coverage': 'الهامش هنا محسوب من {share} من الإيراد اللي عليه تكلفة. الباقي عمود التكلفة بتاعه فاضي.',
+    'be_no_margin': 'الهامش في الملف ده صفر أو أقل، فمفيش كمية بيع توصل لنقطة التعادل. صلّح الهامش الأول.',
+    'be_period': 'التكاليف الثابتة اللي كتبتها كانت لفترة {period}.',
+    'clv_no_estimate': 'عملاء تاريخهم مش كفاية لتقدير القيمة: {n}.',
+})

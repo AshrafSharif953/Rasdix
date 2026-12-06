@@ -202,7 +202,13 @@ def discount_outliers(df: pd.DataFrame, z_cut: float = 3.5, min_share: float = 1
     d = live[(live["revenue"] > 0) & live["date"].notna()]
     if d.empty:
         return []
-    daily = d.groupby("date").agg(discount=("discount", "sum"), revenue=("revenue", "sum"))
+    known = d[d["discount"].notna()]          # a blank discount is unknown, not zero
+    if known.empty:
+        return []
+    day_total = d.groupby("date")["revenue"].sum()
+    daily = known.groupby("date").agg(discount=("discount", "sum"), revenue=("revenue", "sum"))
+    # only days where most of the sale carries a known discount: otherwise the share is a guess
+    daily = daily[daily["revenue"] >= 0.5 * day_total.reindex(daily.index)]
     daily = daily[daily["revenue"] > 0]
     if len(daily) < 10:
         return []

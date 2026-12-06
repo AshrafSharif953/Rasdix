@@ -1183,3 +1183,12 @@ ES.update({
 ES.update({
     'be_none': 'Escriba los costes fijos arriba y aquí aparecerá el ingreso de equilibrio.',
 })
+
+ES.update({
+    'ch_partial': 'Cerca del {share} de los ingresos tiene canal registrado. El resto no está en esta tabla.',
+    'sp_partial': 'Cerca del {share} de los ingresos tiene vendedor registrado. El resto no está en esta tabla.',
+    'be_coverage': 'El margen sale del {share} de los ingresos que lleva coste. El resto no tiene coste.',
+    'be_no_margin': 'El margen de este archivo es cero o negativo, así que ninguna cantidad de ventas alcanza el equilibrio. Arregle primero el margen.',
+    'be_period': 'Los costes fijos que escribió eran para {period}.',
+    'clv_no_estimate': 'Clientes con historial insuficiente para estimar: {n}.',
+})

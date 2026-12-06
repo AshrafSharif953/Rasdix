@@ -1178,3 +1178,12 @@ FR.update({
 FR.update({
     'be_none': "Saisissez les charges fixes ci-dessus et le chiffre d'affaires d'équilibre apparaîtra ici.",
 })
+
+FR.update({
+    'ch_partial': "Environ {share} du chiffre d'affaires a un canal enregistré. Le reste n'est pas dans ce tableau.",
+    'sp_partial': "Environ {share} du chiffre d'affaires a un vendeur enregistré. Le reste n'est pas dans ce tableau.",
+    'be_coverage': "La marge vient des {share} du chiffre d'affaires qui porte un coût. Le reste n'a pas de coût.",
+    'be_no_margin': "La marge de ce fichier est nulle ou négative : aucune quantité de ventes n'atteint l'équilibre. Corrigez d'abord la marge.",
+    'be_period': 'Les charges fixes saisies concernaient {period}.',
+    'clv_no_estimate': "Clients avec trop peu d'historique pour une estimation : {n}.",
+})

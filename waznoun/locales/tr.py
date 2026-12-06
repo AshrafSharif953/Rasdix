@@ -1183,3 +1183,12 @@ TR.update({
 TR.update({
     'be_none': 'Yukarıya sabit maliyetleri yazın, başa baş cirosu burada görünecek.',
 })
+
+TR.update({
+    'ch_partial': 'Cironun yaklaşık {share} kadarınde kanal kayıtlı. Geri kalanı bu tabloda yok.',
+    'sp_partial': 'Cironun yaklaşık {share} kadarınde temsilci kayıtlı. Geri kalanı bu tabloda yok.',
+    'be_coverage': 'Buradaki marj, maliyeti olan cironun {share} kadarından geliyor. Geri kalanında maliyet yok.',
+    'be_no_margin': 'Bu dosyada marj sıfır veya negatif; ne kadar satarsanız satın başabaş tutmaz. Önce marjı düzeltin.',
+    'be_period': 'Yazdığınız sabit maliyetler {period} dönemi içindi.',
+    'clv_no_estimate': 'Tahmin için geçmişi yetersiz müşteriler: {n}.',
+})

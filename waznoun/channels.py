@@ -26,7 +26,10 @@ def _table(df: pd.DataFrame, dim: str) -> pd.DataFrame:
     g = live.groupby(dim)
     out = pd.DataFrame({"revenue": g["revenue"].sum()})
     if "order_id" in live.columns and live["order_id"].notna().any():
-        out["orders"] = g["order_id"].nunique()
+        # a row with no order id is still a sale: it counts as one order, not as none
+        known = g["order_id"].nunique()
+        missing = live[live["order_id"].isna()].groupby(dim).size()
+        out["orders"] = known.add(missing, fill_value=0).astype(int)
     else:
         out["orders"] = g.size()
     out["aov"] = np.where(out["orders"] > 0, out["revenue"] / out["orders"], np.nan)
@@ -52,3 +55,18 @@ def channel_table(df: pd.DataFrame) -> pd.DataFrame:
 def salesperson_table(df: pd.DataFrame) -> pd.DataFrame:
     """Revenue, profit, margin, orders, average order and share, per salesperson."""
     return _table(df, "salesperson")
+
+
+def coverage(df: pd.DataFrame, dim: str) -> float:
+    """The share of revenue, in percent, whose row actually carries this column.
+
+    A table that leaves rows out must say so: a manager reading "online 40%" needs to know whether the
+    missing 60% is another channel or nothing at all.
+    """
+    if df is None or df.empty or dim not in df.columns or "revenue" not in df.columns:
+        return float("nan")
+    live = _live(df)
+    total = float(live["revenue"].sum())
+    if not total:
+        return float("nan")
+    return float(live.loc[live[dim].notna(), "revenue"].sum()) / total * 100

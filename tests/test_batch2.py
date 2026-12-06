@@ -194,3 +194,52 @@ def test_the_discount_outlier_reads_as_a_percentage():
     assert title == "Discount jump"
     assert "40" in why and "8" in why and "320" in why
     assert i18n.render_anomaly("ar", a, "جنيه")[0] != "an_discount_outlier"
+
+
+# ---------------------------------------------------------------- review round: what a reviewer would ask
+
+def test_a_row_with_no_order_id_still_counts_as_an_order():
+    df = _sales()
+    df.loc[2, "order_id"] = np.nan            # one shop sale with no order id
+    t = channels.channel_table(df)
+    shop = t[t["name"] == "shop"].iloc[0]
+    assert shop["revenue"] == 700.0
+    assert shop["orders"] == 2                # both shop sales, not just the one with an id
+    assert shop["aov"] == pytest.approx(350.0)
+
+
+def test_coverage_says_how_much_revenue_carries_the_column():
+    df = _sales()
+    df.loc[3, "channel"] = None               # 400 of 1000 has no channel
+    assert channels.coverage(df, "channel") == pytest.approx(60.0)
+    assert np.isnan(channels.coverage(df, "nothing_like_this"))
+
+
+def test_break_even_says_how_much_of_the_revenue_the_margin_covers():
+    df = _sales()
+    res = breakeven.analyse(df, 100.0)
+    assert res["revenue_with_cost"] == pytest.approx(600.0)
+    assert res["coverage_pct"] == pytest.approx(60.0)
+
+
+def test_a_margin_of_zero_is_its_own_state_not_a_missing_number():
+    df = _sales()
+    df["profit"] = 0.0
+    res = breakeven.analyse(df, 100.0)
+    assert res["has_cost"] is True and res["no_margin"] is True
+    assert np.isnan(res["break_even_revenue"])
+    assert res["covered"] is False
+
+
+def test_a_blank_discount_is_unknown_not_zero():
+    df = _discount_days()
+    df.loc[df.index[12], "discount"] = np.nan     # the day of the jump has no discount recorded
+    assert anomaly.discount_outliers(df) == []
+
+
+def test_the_fixed_cost_remembers_the_period_it_was_typed_for():
+    targets.set_fixed_cost(5000.0, period=(pd.Timestamp("2025-01-01"), pd.Timestamp("2025-01-31")))
+    per = targets.fixed_cost_period()
+    assert per[0] == pd.Timestamp("2025-01-01") and per[1] == pd.Timestamp("2025-01-31")
+    targets.set_fixed_cost(0.0)
+    assert targets.fixed_cost() == 0.0
