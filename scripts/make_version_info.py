@@ -28,7 +28,7 @@ TEMPLATE = """VSVersionInfo(
         StringStruct('FileDescription', 'Rasdix - See Your Business Clearly'),
         StringStruct('FileVersion', '{version}'),
         StringStruct('InternalName', 'Rasdix'),
-        StringStruct('LegalCopyright', 'All rights reserved - Copyright (c) 2026 Ashraf Sharif'),
+        StringStruct('LegalCopyright', 'Copyright (c) 2026 Ashraf Sharif - MIT License'),
         StringStruct('OriginalFilename', 'Rasdix.exe'),
         StringStruct('ProductName', 'Rasdix'),
         StringStruct('ProductVersion', '{version}')
