@@ -45,16 +45,16 @@ def preview(c: PreviewCtx) -> None:
     kind, conf = schema.detect_kind(raw.columns)
     if conf >= 0.5:
         st.info(t("kind_line", kind=t("kind_" + kind)) + (" " + t("kind_note") if kind != "sales" else ""))
-    c = st.columns(4)
-    with c[0]:
+    cols = st.columns(4)
+    with cols[0]:
         kpi_card(t("rows"), f"{len(frame()):,}", ic="db")
-    with c[1]:
+    with cols[1]:
         kpi_card(t("columns"), f"{len(raw.columns)}", ic="sliders")
-    with c[2]:
+    with cols[2]:
         rng = (f"\u2066{frame()['date'].min():%Y-%m-%d} \u2192 {frame()['date'].max():%Y-%m-%d}\u2069"
                if "date" in frame() and frame()["date"].notna().any() else "-")
         kpi_card(t("date_range"), f'<span style="font-size:1.05rem">{rng}</span>', ic="calendar")
-    with c[3]:
+    with cols[3]:
         color = "bl-up" if score >= 85 else ("bl-flat" if score >= 65 else "bl-down")
         kpi_card(t("health"), f'<span class="{color}">{score}/100</span>', ic="pulse")
     with st.expander(t("health"), expanded=False):
