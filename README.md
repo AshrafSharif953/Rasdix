@@ -9,7 +9,7 @@ Arabic-first (RTL) with English, French, Spanish and Turkish; dark and light the
 `Version 0.68.0` · `451 tests` · `Python 3.10+` · `Licence: MIT`
 
 **تحليل مبيعات** من ملف Excel أو CSV، تقرير مبيعات جاهز، ويعمل أوفلاين. Sales analysis and Excel sales reports for small business.
-Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://waznoun-app.onrender.com/
+Landing page: https://ashrafsharif953.github.io/Waznoun/ · Online trial: https://rasdix-app.onrender.com/
 
 ![Home page, Arabic](docs/screenshots/home_ar.png)
 
@@ -126,7 +126,7 @@ streamlit run app.py
 
 ### Online (trial)
 - Streamlit Community Cloud: https://rasdix.streamlit.app/
-- Render: https://waznoun-app.onrender.com/ (free instance, first load can take up to a minute)
+- Render: https://rasdix-app.onrender.com/ (free instance, first load can take up to a minute)
 
 The online build is for looking, not for real company data: the file goes to the server and is kept only for the session. It saves nothing and needs no account. See [docs/DEPLOY.md](docs/DEPLOY.md).
 
@@ -265,7 +265,7 @@ Waznoun بيحوّل ملف مبيعاتك (إكسل أو CSV) لإجابات و
 
 **تشغيل ويندوز**: من صفحة [Releases](https://github.com/AshrafSharif953/Waznoun/releases/latest) نزّل `Waznoun-Setup-<version>.exe` ودوس عليه دبل كليك، أو نزّل الـ zip وفكّه وشغّل `Waznoun.exe`. البرنامج بيشتغل أوفلاين وبيحتفظ بالملف على جهازك.
 
-**أونلاين للتجربة**: https://rasdix.streamlit.app/ أو https://waznoun-app.onrender.com/ — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ.
+**أونلاين للتجربة**: https://rasdix.streamlit.app/ أو https://rasdix-app.onrender.com/ — الملف بيروح للسيرفر للجلسة بس، ومفيش حاجة بتتحفظ.
 
 **الحدود**: نسخة ويندوز اتجربت على جهاز ويندوز حقيقي يوم 5 ديسمبر (التنصيب اشتغل والبرنامج فتح واشتغل)، وأي نسخة أحدث بتتنشر قبل ما حد يفتحها — وكل إصدار بيقول إيه اللي اتجرب وإيه اللي لسه. الملفات مش موقّعة (ويندوز هيطلع تحذير أول مرة). التوقعات تقديرات إحصائية مش ضمانات.
 
